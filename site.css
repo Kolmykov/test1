@@ -37,6 +37,7 @@ a:hover .arr{transform:translateX(4px)}
 .nav a[aria-current]::after,.nav a:hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--green)}
 .tel{font-size:16px;font-weight:500;line-height:20px;white-space:nowrap}
 .req{height:48px;display:flex;align-items:center;padding:0 24px;border-radius:24px;background:var(--ink);color:#fff;font-size:16px;font-weight:500;line-height:20px;white-space:nowrap}
+
 @media (max-width:1400px){.hdr .tel{display:none}}
 
 /* главная: один городок на всю историю, камера едет по скроллу (мир 1920 × 1080, камера = transform) */
@@ -258,3 +259,9 @@ a.svc__row .arr{font-size:24px;justify-self:end}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .tag{opacity:1}.stage .place .ln{stroke-dashoffset:0}.steps::after{transform:none}.place__lbl{opacity:1}
 }
+/* правки 30.11 вечер: ряды из 3–5 колонок, пустые факты */
+.nums.nums--3{grid-template-columns:repeat(3,1fr)}.nums.nums--4{grid-template-columns:repeat(4,1fr)}
+.steps.steps--3{grid-template-columns:repeat(3,1fr)}.steps.steps--5{grid-template-columns:repeat(5,1fr)}
+.hrdirs .link{display:inline-block;margin-top:8px}
+.steps .todo{margin-top:12px}
+.facts:empty{display:none}
