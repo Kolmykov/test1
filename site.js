@@ -39,16 +39,10 @@
     var ins = $$('.w-in', city), cases = $$('.city__case[data-i]', city), fin = $('.city__fin', city);
     var hero = $('.city__hero', city), more = $('.more', city), tags = $$('.tagpos', city);
     var line = $('.w-fin .ln', city), place = $('.w-fin .pl', city);
-    var SEG = [
-      { k: 'hold', v: 'hero', len: 0.35 },
-      { k: 'in', a: 'hero', b: 's0', i: 0, len: 1.3 },
-      { k: 'hold', v: 's0', i: 0, len: 1.0 },
-      { k: 'out', a: 's0', b: 'ov', i: 0, len: 0.7 },
-      { k: 'in', a: 'ov', b: 's1', i: 1, len: 0.8 },
-      { k: 'hold', v: 's1', i: 1, len: 1.0 },
-      { k: 'fin', a: 's1', b: 'fin', i: 1, len: 1.3 },
-      { k: 'hold', v: 'fin', len: 1.0 }
-    ];
+    // по остановке на каждое здание: наезд → пауза → отъезд над городом → следующий наезд; в конце отъезд к пустому месту
+    var N = ins.length, SEG = [{ k: 'hold', v: 'hero', len: 0.35 }, { k: 'in', a: 'hero', b: 's0', i: 0, len: 1.3 }, { k: 'hold', v: 's0', i: 0, len: 0.9 }];
+    for (var n = 1; n < N; n++) SEG.push({ k: 'out', a: 's' + (n - 1), b: 'ov', i: n - 1, len: 0.7 }, { k: 'in', a: 'ov', b: 's' + n, i: n, len: 0.8 }, { k: 'hold', v: 's' + n, i: n, len: 0.9 });
+    SEG.push({ k: 'fin', a: 's' + (N - 1), b: 'fin', i: N - 1, len: 1.3 }, { k: 'hold', v: 'fin', len: 1.0 });
     var TOTAL = SEG.reduce(function (s, x) { return s + x.len; }, 0);
     var W = 0, H = 0, V = {}, y0 = 0, raf = 0, heroLim = 1;
     function sm(a, b, t) { t = Math.min(1, Math.max(0, (t - a) / (b - a))); return t * t * (3 - 2 * t); }
@@ -85,7 +79,7 @@
     }
     function toScreen(v, x, y) { var s = W / v.w; return [(x - v.x) * s, (y - v.y) * s]; }
     function state(u) {
-      var st = { town: 1, ins: [0, 0], cases: [0, 0], fin: 0, line: 0, tags: 0 }, acc = 0, seg = SEG[SEG.length - 1], t = 1;
+      var st = { town: 1, ins: ins.map(function () { return 0; }), cases: ins.map(function () { return 0; }), fin: 0, line: 0, tags: 0 }, acc = 0, seg = SEG[SEG.length - 1], t = 1;
       for (var j = 0; j < SEG.length; j++) { if (u < acc + SEG[j].len) { seg = SEG[j]; t = (u - acc) / SEG[j].len; break; } acc += SEG[j].len; }
       var te = RM ? (t < 0.5 ? 0 : 1) : ease(t);
       if (seg.k === 'hold') {
