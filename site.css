@@ -311,3 +311,17 @@ a.svc__row .arr{font-size:24px;justify-self:end}
 .bot__in button{width:44px;height:44px;border-radius:22px;border:0;background:var(--ink);color:#fff;font-size:18px;cursor:pointer}
 .bot{transition:opacity .25s var(--ease),transform .25s var(--ease)}.bot.is-away{opacity:0;transform:translateY(12px);pointer-events:none}
 .calc__r .big{color:var(--ink)}
+/* временный персонал: кто что берёт на себя */
+.duties{margin-top:clamp(48px,4.2vw,72px);display:grid;grid-template-columns:8fr 4fr;gap:clamp(32px,3.3vw,64px)}
+.duty__h{display:flex;align-items:center;gap:12px;padding-bottom:20px;border-bottom:3px solid var(--ink)}
+.duty__h b{font-size:24px;line-height:32px;font-weight:600}
+.duty--you .duty__h{border-color:rgba(5,20,15,.3)}
+.duty--you .duty__h b{color:var(--mut)}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 8px;border-radius:14px;background:var(--ink);color:#fff;font-size:14px;font-weight:600}
+.duty--you .cnt{background:rgba(5,20,15,.12);color:var(--ink)}
+.duty ul{display:grid;column-gap:clamp(24px,2.2vw,40px)}
+.duty--us ul{grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto)}
+.duty li{padding:16px 0;border-bottom:1px solid var(--line);font-size:18px;line-height:26px;font-weight:500}
+.duty--you li{color:var(--mut);font-weight:400}
+.duties__note{margin-top:24px;font-size:14px;line-height:20px;color:var(--soft);max-width:720px}
+.econ__btn{margin-top:32px}
