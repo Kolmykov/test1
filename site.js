@@ -37,7 +37,7 @@
   if (city) cityApi = (function () {
     var pin = $('.city__pin', city), world = $('.world', city), town = $('.w-town', city);
     var ins = $$('.w-in', city), cases = $$('.city__case[data-i]', city), fin = $('.city__fin', city);
-    var hero = $('.city__hero', city), more = $('.more', city), tags = $$('.tagpos', city);
+    var hero = $('.city__hero', city), more = $('.more', city), moreFin = $('.more--fin', city), tags = $$('.tagpos', city);
     var line = $('.w-fin .ln', city), place = $('.w-fin .pl', city);
     // по остановке на каждое здание: наезд → пауза → отъезд над городом → следующий наезд; в конце отъезд к пустому месту
     var N = ins.length, SEG = [{ k: 'hold', v: 'hero', len: 0.35 }, { k: 'in', a: 'hero', b: 's0', i: 0, len: 1.3 }, { k: 'hold', v: 's0', i: 0, len: 0.9 }];
@@ -125,6 +125,7 @@
       place.style.opacity = sm(0.6, 1, st.line);
       fin.style.transform = 'translateY(calc(-50% + ' + ((1 - st.fin) * 16).toFixed(1) + 'px))';
       fin.style.opacity = st.fin; fin.classList.toggle('is-live', st.fin > 0.5);
+      if (moreFin) { moreFin.style.opacity = sm(0.5, 1, st.fin); moreFin.classList.toggle('is-live', st.fin > 0.5); }
     }
     function req() { if (!raf) raf = requestAnimationFrame(update); }
     window.addEventListener('scroll', req, { passive: true });
@@ -222,7 +223,7 @@
       });
     });
   }
-  function val(group) { var c = $('.chip[aria-pressed=true]', group); return c ? c.textContent : ''; }
+  function val(group) { var c = $('.chip[aria-pressed=true]', group); return c ? c.textContent.replace(/\u00a0/g, ' ') : ''; }
   function toRequest(text, chip) {
     var m = $('#f-msg'); if (m) m.value = text;
     $$('#zayavka .chip').forEach(function (c) { if (c.textContent === chip) c.setAttribute('aria-pressed', 'true'); });
@@ -233,19 +234,33 @@
   // кнопка предложения сезона: переносит в заявку с темой
   $$('[data-req]').forEach(function (b) { b.addEventListener('click', function (ev) { ev.preventDefault(); toRequest(b.dataset.req + ': хочу узнать условия.', ''); }); });
 
+  // срок подбора (слово Славы 03.12): специалист ≈14 дней, руководитель и ИТР ≈25, линейный 4–5; несколько человек складываем, за каждого следующего минус 5 дней.
+  // Линейный персонал ищем параллельно: на 1–5 человек тот же срок (наше допущение, ждёт подтверждения Славы). Более 5 и вахта: срок на переговорах.
   var cp = $('#calc-podbor');
   if (cp) {
-    var who = $('[data-g=who]', cp), where = $('[data-g=where]', cp), n = $('input[type=range]', cp), out = $('output', cp);
+    var who = $('[data-g=who]', cp), cnt = $('[data-g=cnt]', cp), where = $('[data-g=where]', cp), sal = $('.salary', cp);
+    var BASE = { 'Специалист': [14, 14], 'Руководитель': [25, 25], 'Инженер или ИТР': [25, 25], 'Линейный персонал': [4, 5] };
+    var K = [0.8, 1.2]; // пример: доля месячной зарплаты за одного человека. Коэффициенты ждём от Славы
+    function days(b, n) { return b + Math.max(0, b - 5) * (n - 1); }
+    function r5k(x) { return Math.round(x / 5000) * 5000; }
     function upd() {
-      out.textContent = n.value;
-      var w = val(who), big = $('.big', cp), note = $('.note', cp);
-      if (w === 'Специалист') { big.textContent = '≈ 20 дней'; big.classList.remove('is-text'); note.textContent = 'Средний срок закрытия одной вакансии у SPS.'; }
-      else if (w === 'Инженер или ИТР') { big.textContent = '3–6 недель'; big.classList.remove('is-text'); note.textContent = 'Средний срок подбора одного инженера в SPS-ПРОМ, по всей России и на вахту. На вакансию смотрим больше 20 резюме.'; }
-      else { big.textContent = 'Срок назовём после разговора'; big.classList.add('is-text'); note.textContent = 'Для этой задачи срок зависит от должности и рынка.'; }
-      $('.sum', cp).textContent = w + ' · ' + n.value + ' ' + plural(+n.value, 'человек', 'человека', 'человек') + ' · ' + val(where);
+      var w = val(who), c = val(cnt), n = parseInt(c, 10), big = $('.big', cp), note = $('.note', cp), wh = val(where);
+      if (c === 'Более 5') { big.textContent = 'Срок обсудим на переговорах'; big.classList.add('is-text'); note.textContent = 'Для команды больше 5 человек срок зависит от договорённостей: сколько людей ищем параллельно и с какого дня нужны.'; }
+      else if (wh === 'Вахта') { big.textContent = 'Зависит от региона'; big.classList.add('is-text'); note.textContent = 'Срок для вахты назовём, когда узнаем регион и график.'; }
+      else {
+        var b = BASE[w], d0 = days(b[0], n), d1 = days(b[1], n);
+        big.textContent = '≈ ' + (d0 === d1 ? d0 : d0 + '–' + d1) + ' ' + plural(d1, 'день', 'дня', 'дней'); big.classList.remove('is-text');
+        note.textContent = n === 1 ? 'Средний срок поиска одного человека. Воронеж и другие регионы одинаково.'
+          : (w === 'Линейный персонал' ? 'Линейный персонал ищем параллельно, поэтому срок почти не растёт.' : 'Ищем параллельно: за каждого следующего человека срок меньше примерно на 5 дней.');
+      }
+      var z = parseInt((sal.value || '').replace(/\D/g, ''), 10), cost = $('.cost', cp), cn = $('.cost-note', cp);
+      if (c === 'Более 5') { cost.textContent = 'Назовём в предложении'; cn.textContent = 'Для команды считаем отдельно.'; }
+      else if (!z) { cost.textContent = '—'; cn.textContent = 'Укажите зарплату: покажем вилку стоимости.'; }
+      else { cost.textContent = r5k(z * K[0] * n).toLocaleString('ru-RU') + ' – ' + r5k(z * K[1] * n).toLocaleString('ru-RU') + ' ₽'; cn.textContent = 'Вилка за весь проект. Точную цену назовём в предложении.'; }
+      $('.sum', cp).textContent = w + ' · ' + c + ' ' + plural(n || 6, 'человек', 'человека', 'человек') + ' · ' + wh + (z ? ' · зарплата ' + z.toLocaleString('ru-RU') + ' ₽' : '');
     }
-    single(who, upd); single(where, upd); n.addEventListener('input', upd); upd();
-    $('.to-req', cp).addEventListener('click', function () { toRequest('Подбор: ' + $('.sum', cp).textContent + '. Ориентир: ' + $('.big', cp).textContent + '.', 'Подбор персонала'); });
+    single(who, upd); single(cnt, upd); single(where, upd); sal.addEventListener('input', function () { var z = sal.value.replace(/\D/g, ''); sal.value = z ? (+z).toLocaleString('ru-RU') : ''; upd(); }); upd();
+    $('.to-req', cp).addEventListener('click', function () { toRequest('Подбор: ' + $('.sum', cp).textContent + '. Срок: ' + $('.big', cp).textContent + '. Стоимость: ' + $('.cost', cp).textContent + '.', 'Подбор персонала'); });
   }
 
   var cs = $('#calc-smena');
@@ -268,5 +283,54 @@
     }
     [obj, sh, hr, term].forEach(function (g) { single(g, upd2); }); pp.addEventListener('input', upd2); upd2();
     $('.to-req', cs).addEventListener('click', function () { toRequest('Временный персонал: ' + $('.sum', cs).textContent + '.', 'Временный персонал'); });
+  }
+
+  // ---------- помощник: частые вопросы, ответы по фактам сайта; чего нет в ответах, передаём менеджеру через заявку ----------
+  var bot = $('#bot');
+  if (bot) {
+    var win = $('.bot__win', bot), log = $('.bot__log', bot), open = $('.bot__open', bot), form = $('.bot__in', bot), inp = $('input', form);
+    var QA = [
+      { q: 'Сколько стоит подбор?', k: /стои|цен|сколько.*(руб|₽)|прайс|оплат/i, a: 'Стоимость зависит от должности, зарплаты и числа людей. Ориентир покажет расчёт на странице подбора, точную цену назовём в предложении.', go: ['Рассчитать', 'podbor.html#raschet'] },
+      { q: 'Как быстро найдёте сотрудника?', k: /срок|быстр|сколько.*(дн|врем)|когда/i, a: 'В среднем специалиста ищем около 14 дней, руководителя и инженера около 25, линейный персонал 4–5 дней. Срок зависит от зарплаты, региона и условий.', go: ['Рассчитать срок', 'podbor.html#raschet'] },
+      { q: 'Какие гарантии?', k: /гарант|замен|не подойд|не подош/i, a: 'Гарантийная замена сотрудника до 180 дней. Оплата частями, с финансовой гарантией за невыполненные показатели. Кандидат проходит у вас стажировку 2–3 дня.', go: ['Условия подбора', 'podbor.html'] },
+      { q: 'Работаете с НДС?', k: /ндс|безнал|договор/i, a: 'Да. Работаем с НДС или без НДС, как удобно заказчику.' },
+      { q: 'Нужны люди на смену', k: /смен|времен|аутстаф|аутсор|склад|производ/i, a: 'Выводим персонал на смены на производство, склад, в торговлю и гостиницы. Замена за 5 часов, пустую смену вы не оплачиваете.', go: ['Временный персонал', 'personal.html'] },
+      { q: 'Нужна уборка объекта', k: /убор|клин|чист/i, a: 'Убираем торговые, офисные и производственные объекты по чек-листу и переделываем по замечанию. Сейчас обслуживаем больше 20 объектов.', go: ['Клининг', 'kliring.html'] },
+      { q: 'Я ищу работу', k: /работ[уы]|ваканс|резюме|устро/i, a: 'Открытые вакансии SPS и наших клиентов собраны в разделе «Вакансии».', go: ['Смотреть вакансии', 'index.html#vakansii'] }
+    ];
+    function say(who, text, go) {
+      var m = document.createElement('div'); m.className = 'bot__msg bot__msg--' + who; m.textContent = text;
+      if (go) { var a = document.createElement('a'); a.className = 'link'; a.href = go[1]; a.textContent = go[0] + ' →'; m.appendChild(document.createElement('br')); m.appendChild(a); }
+      log.appendChild(m); log.scrollTop = log.scrollHeight;
+    }
+    function quick() {
+      var old = $('.bot__quick', log); if (old) old.remove();
+      var box = document.createElement('div'); box.className = 'bot__quick';
+      QA.forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = x.q; b.onclick = function () { ask(x.q, x); }; box.appendChild(b); });
+      var h = document.createElement('button'); h.type = 'button'; h.className = 'chip'; h.textContent = 'Связаться с менеджером'; h.onclick = function () { human(''); }; box.appendChild(h);
+      log.appendChild(box); log.scrollTop = log.scrollHeight;
+    }
+    function human(text) {
+      say('me', text || 'Связаться с менеджером');
+      say('bot', 'Оставьте телефон в заявке: менеджер перезвонит за 30 минут в рабочее время. Ваш вопрос я перенёс в заявку.', ['К заявке', '#zayavka']);
+      var m = $('#f-msg'); if (m && text) m.value = text;
+      quick();
+    }
+    function ask(text, x) {
+      x = x || QA.filter(function (y) { return y.k.test(text); })[0];
+      if (!x) return human(text);
+      say('me', text); say('bot', x.a, x.go); quick();
+    }
+    function toggle(on) {
+      win.hidden = !on; open.setAttribute('aria-expanded', on); bot.classList.toggle('is-open', on);
+      if (on && !log.children.length) { say('bot', 'Здравствуйте! Подскажу по срокам, гарантиям и условиям SPS. Выберите вопрос или напишите свой.'); quick(); }
+      if (on) inp.focus();
+    }
+    open.addEventListener('click', function () { toggle(win.hidden); });
+    // на главной первый экран держит одно действие: помощник появляется, когда человек начал листать
+    if ($('.city')) { var away = function () { bot.classList.toggle('is-away', window.scrollY < 80 && win.hidden); }; window.addEventListener('scroll', away, { passive: true }); away(); }
+    $('.bot__x', bot).addEventListener('click', function () { toggle(false); open.focus(); });
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); var t = inp.value.trim(); if (!t) return; inp.value = ''; ask(t); });
+    log.addEventListener('click', function (ev) { if (ev.target.closest('a[href="#zayavka"]')) toggle(false); });
   }
 })();
