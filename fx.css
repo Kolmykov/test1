@@ -1,0 +1,231 @@
+/* SPS v7: блоки из кадров Figma 1 в 1 (холст 1440 по центру, ниже 1440 секция уменьшается целиком).
+   Движение по документу «SPS: дизайн-система и движение», свечение зелёных кнопок переливается (08.12, 21:05). */
+:root{--z:1;--cw:100vw;--fx-ink:#05140F;--fx-mut:#5E6863;--fx-acc:#429C39;--fx-page:#FAFBF8;--fx-line:rgba(5,20,15,.14)}
+.fx-main{display:block}
+.fx{position:relative;display:block;zoom:var(--z);overflow:hidden;margin:0;padding:0}
+.fx__c{position:relative;width:1440px;height:100%;margin:0 auto}
+.fx__bleed{position:absolute;left:0;right:0}
+.fx .n,.fx .t{position:absolute;margin:0;padding:0;box-sizing:border-box}
+.fx .t{line-height:normal;font-kerning:normal;font-feature-settings:normal}
+.fx .v svg{display:block;width:100%;height:100%}
+.fx p,.fx h3,.fx figure,.fx nav,.fx form{margin:0;padding:0}
+.fx a{color:inherit;text-decoration:none}
+.fx button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;-webkit-appearance:none;appearance:none}
+.fx-form{position:absolute;inset:0}
+
+/* ---------- кнопки ---------- */
+.fx-btn{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color var(--dur-state,200ms) var(--ease-out),box-shadow var(--dur-state,200ms) var(--ease-out),transform var(--dur-press,120ms) var(--ease-out)}
+.fx-btn .t{pointer-events:none}
+.fx-btn [data-n=button__icon],.fx-btn--flow svg{transition:transform var(--dur-state,200ms) var(--ease-out)}
+.fx-btn--ico:hover [data-n=button__icon],.fx-btn--flow:hover svg{transform:translateX(4px)}
+/* кнопки с обводкой: при наведении заливка INK, подпись и значок белые (Вова 21:47: «заливка в чёрный во всех таких кнопках») */
+.fx-btn .t{transition:color var(--dur-state,200ms) var(--ease-out)}
+.fx-btn svg path{transition:stroke var(--dur-state,200ms) var(--ease-out)}
+.fx .fx-btn--outline:hover,.fx .fx-btn--round:hover{background-color:var(--fx-ink);color:var(--fx-page)}
+.fx .fx-btn--outline:hover .t,.fx .fx-btn--round:hover .t{color:var(--fx-page)!important}
+.fx .fx-btn--outline:hover svg path,.fx .fx-btn--round:hover svg path{stroke:var(--fx-page)}
+.fx-btn--ink:hover{background-color:#22302B}
+.fx-btn:active{transform:scale(.98)}
+.fx-btn:focus-visible,.fx-chip:focus-visible,.fx-row:focus-visible,.fx-pill:focus-visible,.fx-check:focus-visible,.fx-dir__head:focus-visible,.fx-step-btn:focus-visible,.fx-link:focus-visible{outline:2px solid var(--fx-ink);outline-offset:3px}
+.fx--zayavka .fx-btn:focus-visible,.fx--zayavka .fx-chip:focus-visible,.fx--zayavka .fx-check:focus-visible{outline-color:var(--fx-page)}
+.fx-btn[disabled]{cursor:default}
+.fx-btn--flow{position:relative;display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 32px 0 40px;margin:25px 0 34px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--fx-ink);font:500 20px/26px Onest,system-ui,sans-serif;color:var(--fx-ink);white-space:nowrap}
+
+/* ---------- свечение зелёных кнопок: два пятна света из Figma, переливаются навстречу друг другу ----------
+   слой вдвое шире кнопки, двигается transform (без перерисовки); в нулевой точке совпадает с кадром Figma */
+.fx-glow,.btn:not(.btn--dark):not(.btn--line){position:relative;overflow:hidden;isolation:isolate;background-color:var(--fx-acc)}
+.fx-glow::before,.fx-glow::after,.btn:not(.btn--dark):not(.btn--line)::before,.btn:not(.btn--dark):not(.btn--line)::after{content:"";position:absolute;top:0;bottom:0;left:-50%;width:200%;pointer-events:none;z-index:-1;will-change:transform}
+.fx-glow::before,.btn:not(.btn--dark):not(.btn--line)::before{background:radial-gradient(21% 211% at 17% 180%,rgba(180,255,110,.5) 0%,rgba(180,255,110,.45) 20%,rgba(180,255,110,.32) 40%,rgba(180,255,110,.18) 60%,rgba(180,255,110,.05) 80%,rgba(180,255,110,0) 100%);animation:fx-glow-a 4.2s var(--ease-in-out,cubic-bezier(.65,0,.35,1)) infinite}
+.fx-glow::after,.btn:not(.btn--dark):not(.btn--line)::after{background:radial-gradient(27.5% 277% at 75% -40%,rgba(0,110,40,.6) 0%,rgba(0,110,40,.54) 20%,rgba(0,110,40,.39) 40%,rgba(0,110,40,.21) 60%,rgba(0,110,40,.06) 80%,rgba(0,110,40,0) 100%);animation:fx-glow-b 4.2s var(--ease-in-out,cubic-bezier(.65,0,.35,1)) infinite}
+.fx-glow>*{z-index:1}
+
+.fx-glow:hover,.btn:not(.btn--dark):not(.btn--line):hover{background-color:#48A63E}
+/* тень в цвет кнопки (Вова 21:54): только зелёный, без серого; в Figma эффект shadow/button-primary */
+.fx-glow,.btn:not(.btn--dark):not(.btn--line){box-shadow:0 12px 28px -12px rgba(66,156,57,.6),0 4px 10px -4px rgba(66,156,57,.32)}
+.fx-glow:hover,.btn:not(.btn--dark):not(.btn--line):hover{box-shadow:0 16px 32px -12px rgba(66,156,57,.7),0 4px 10px -4px rgba(66,156,57,.4)}
+.fx-glow[disabled]{box-shadow:none}
+@keyframes fx-glow-a{0%,100%{transform:translateX(0)}50%{transform:translateX(24%)}}
+@keyframes fx-glow-b{0%,100%{transform:translateX(0)}50%{transform:translateX(-18%)}}
+/* круглая кнопка чата: на уровне кнопки шапки (правый край холста минус 64), зелёная со свечением, значок белый */
+.bot{right:calc((var(--cw) - 1440px * var(--z)) / 2 + 64px * var(--z));bottom:24px}
+@media (max-width:1439px){.bot{right:calc(64px * var(--z))}}
+/* кнопка чата (Вова 22:14 «до сих пор зелёная»): везде чёрная обводка и чёрный значок, без зелёного, свечения и тени.
+   Над картинками городка подложка цвета страницы, над зелёной заявкой прозрачная; при наведении заливка чёрным, как у всех кнопок с обводкой */
+.bot__open{background-color:var(--fx-page);color:var(--fx-ink);box-shadow:inset 0 0 0 1px var(--fx-ink);-webkit-backdrop-filter:none;backdrop-filter:none}
+.bot__open .chev{stroke:var(--fx-ink)}
+.bot__open:hover,.bot__open:focus-visible{background-color:var(--fx-ink);color:var(--fx-page);box-shadow:inset 0 0 0 1px var(--fx-ink)}
+.bot__open:hover .chev,.bot__open:focus-visible .chev{stroke:var(--fx-page)}
+.bot__open{transition:background-color var(--dur-state,200ms) var(--ease-out),box-shadow var(--dur-state,200ms) var(--ease-out),color var(--dur-state,200ms) var(--ease-out),gap var(--dur-state,200ms) var(--ease-out),padding var(--dur-state,200ms) var(--ease-out)}
+.bot__open .chev{transition:stroke var(--dur-state,200ms) var(--ease-out)}
+.bot.is-on-acc .bot__open{background-color:transparent}
+.bot.is-on-acc .bot__open:hover,.bot.is-on-acc .bot__open:focus-visible{background-color:var(--fx-ink)}
+
+/* ---------- чипсы, поля, галочка ---------- */
+.fx-chip{border-radius:999px;transition:background-color var(--dur-state,200ms) var(--ease-out),color var(--dur-state,200ms) var(--ease-out)}
+.fx-chip .t{color:inherit!important}
+.fx .fx-chip--light{box-shadow:inset 0 0 0 1px var(--fx-ink);color:var(--fx-ink)}
+.fx .fx-chip--light:hover,.fx .fx-chip--light.is-on{background-color:var(--fx-ink);color:var(--fx-page)}
+.fx .fx-chip--acc{box-shadow:inset 0 0 0 1px var(--fx-page);color:var(--fx-page)}
+.fx .fx-chip--acc:hover,.fx .fx-chip--acc.is-on{background-color:var(--fx-page);color:var(--fx-ink)}
+.fx-in{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;outline:0;background:transparent;font-family:Onest,system-ui,sans-serif;font-weight:400;line-height:normal;color:var(--fx-ink);box-sizing:border-box;resize:none;-webkit-appearance:none;appearance:none}
+textarea.fx-in{overflow:hidden}
+.fx-in::placeholder{color:var(--fx-mut);opacity:1}
+.fx-in--num{inset:auto;padding:0}
+.fx-field:focus-within{outline:2px solid var(--fx-ink);outline-offset:-2px}
+.fx-field.is-bad{outline:2px solid var(--fx-ink);outline-offset:2px}
+.fx-step-btn{transition:background-color var(--dur-state,200ms) var(--ease-out)}
+.fx-step-btn:hover{background-color:rgba(5,20,15,.06)}
+.fx-check{cursor:pointer}
+.fx-check__i{position:absolute;inset:0;opacity:0;transition:opacity var(--dur-state,200ms) var(--ease-out)}
+.fx-check[aria-checked=true] .fx-check__i{opacity:1}
+[data-n=consent__text]{cursor:pointer}
+.fx-check.is-bad{outline:2px solid var(--fx-ink);outline-offset:3px}
+
+/* ---------- строки, плашки, ссылки ---------- */
+.fx-row{display:block;cursor:pointer}
+.fx-row__hover{position:absolute;left:0;top:0;width:100%;background:rgba(5,20,15,.06);opacity:0;transition:opacity var(--dur-state,200ms) var(--ease-out)}
+.fx-row:hover .fx-row__hover{opacity:1}
+[data-ico]{transition:transform var(--dur-state,200ms) var(--ease-out)}
+.fx-row:hover [data-ico],.fx-pill:hover [data-ico]{transform:translateX(4px)}
+.fx-pill{display:block;cursor:pointer}
+.fx-link{cursor:pointer;transition:color var(--dur-state,200ms) var(--ease-out)}
+a.fx-link:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.fx-crumbs a.fx-link{color:inherit}
+
+/* ---------- направления: аккордеон и смена сцены ---------- */
+.fx-dirs{position:absolute}
+.fx-dir{position:relative;border-bottom:1px solid var(--fx-line)}
+.fx-dir__head{position:relative;display:block;width:100%;height:88px;cursor:pointer}
+.fx-dir__num{position:absolute;left:0;top:36px;font:500 14px/17px 'Fira Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--fx-mut);transition:color var(--dur-state,200ms) var(--ease-out)}
+.fx-dir__name{position:absolute;left:64px;top:16px;font:500 44px/56px Onest,system-ui,sans-serif;letter-spacing:-.03em;color:var(--fx-mut);white-space:nowrap;transition:color var(--dur-state,200ms) var(--ease-out)}
+.fx-dir__ico{position:absolute;right:0;top:34px;width:20px;height:20px;color:var(--fx-mut);transition:color var(--dur-state,200ms) var(--ease-out)}
+.fx-dir__ico svg{display:block}
+.fx-dir__head:hover .fx-dir__num,.fx-dir__head:hover .fx-dir__name,.fx-dir.is-open .fx-dir__num,.fx-dir.is-open .fx-dir__name,.fx-dir.is-open .fx-dir__ico{color:var(--fx-ink)}
+.fx-dir__body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease-out)}
+.fx-dir.is-open .fx-dir__body{grid-template-rows:1fr}
+.fx-dir__in{overflow:hidden;min-height:0;padding-left:64px}
+.fx-dir__text{width:560px;font:400 16px/20px Onest,system-ui,sans-serif;color:var(--fx-ink)}
+.fx-dir:not(.is-open) .fx-dir__in{visibility:hidden;transition:visibility 0s .45s}
+.fx-dirs__img{overflow:hidden}
+.fx-dirs__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.fx-dirs__img img.is-on{opacity:1;z-index:1}
+.fx-dirs__img img.is-enter{opacity:1;z-index:2;animation:fx-scene 1s var(--ease-out) both}
+@keyframes fx-scene{from{clip-path:inset(100% 0 0 0);transform:scale(1.06)}to{clip-path:inset(0 0 0 0);transform:none}}
+
+/* ---------- кейсы ---------- */
+.fx-case__steps{position:absolute;left:0;top:0;width:644px}
+.fx-cstep{position:relative;padding:25px 0 39px 334px;border-bottom:1px solid var(--fx-line)}
+.fx-mono{position:absolute;left:0;top:19px;font:500 14px/17px 'Fira Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--fx-ink)}
+.fx-cstep__b{width:310px;font:400 16px/20px Onest,system-ui,sans-serif;color:var(--fx-ink)}
+.fx-cstep--res{border:0;min-height:193px;padding-bottom:0}
+.fx-cstep__num{position:absolute;left:0;top:44px;font:500 112px/143px Onest,system-ui,sans-serif;letter-spacing:-.04em;color:var(--fx-ink);white-space:nowrap}
+.fx-soft{color:var(--fx-mut)}
+.fx-med{font-weight:500}
+.fx-case.is-swap .fx-case__steps,.fx-cases.is-swap .c-q,.fx-cases.is-swap .c-dir{animation:fx-swap .5s var(--ease-out) both}
+@keyframes fx-swap{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fx-roll{display:inline-block;overflow:hidden;vertical-align:top;height:1.2em;line-height:1.2em}
+.fx-roll>span{display:block}
+
+/* ---------- бегущая строка логотипов ---------- */
+.fx-mq{overflow:hidden;z-index:1}
+.fx-mq__track{display:flex;width:max-content;height:100%;animation:fx-mq 280s linear infinite}
+.fx-mq:hover .fx-mq__track{animation-play-state:paused}
+.fx-mq__set{display:flex;align-items:center;gap:64px;padding-right:64px}
+.fx-mq__i{display:flex;align-items:center;height:80px}
+.fx-mq__i img{display:block;mix-blend-mode:multiply}
+@keyframes fx-mq{to{transform:translateX(-50%)}}
+
+/* ---------- фон заявки: пятна света медленно плывут ---------- */
+.fx-drift{will-change:transform}
+.fx-drift--a{animation:fx-drift-a 7s var(--ease-in-out,cubic-bezier(.65,0,.35,1)) infinite alternate}
+.fx-drift--b{animation:fx-drift-b 9s var(--ease-in-out,cubic-bezier(.65,0,.35,1)) infinite alternate}
+@keyframes fx-drift-a{0%{transform:translate(0,0) scale(1);opacity:1}50%{transform:translate(380px,-150px) scale(1.18);opacity:.75}100%{transform:translate(720px,-60px) scale(1.05);opacity:1}}
+@keyframes fx-drift-b{0%{transform:translate(0,0) scale(1);opacity:1}50%{transform:translate(-360px,180px) scale(.86);opacity:.7}100%{transform:translate(-640px,60px) scale(1.1);opacity:1}}
+
+/* ---------- появление при прокрутке (классы ставит fx.js; без скрипта и при «уменьшить движение» всё на месте) ---------- */
+.fx-probe{position:absolute;visibility:hidden;pointer-events:none}
+.fx-rv{opacity:0;transform:translateY(16px)}
+.fx-rv.is-in{opacity:1;transform:none;transition:opacity var(--dur-reveal,900ms) var(--ease-out) calc(var(--i,0) * 80ms),transform var(--dur-reveal,900ms) var(--ease-out) calc(var(--i,0) * 80ms)}
+.fx-rise{overflow:hidden}
+.fx-rise>span{display:inline-block;transform:translateY(105%)}
+.fx-rise.is-in>span{transform:none;transition:transform var(--dur-reveal,900ms) var(--ease-out) calc(var(--i,0) * 80ms)}
+.fx-pic.fx-wait{clip-path:inset(100% 0 0 0)}
+.fx-pic.fx-wait.is-in{clip-path:inset(0 0 0 0);transition:clip-path var(--dur-picture,1000ms) var(--ease-out)}
+.fx-pic.fx-wait.is-in{animation:fx-pic-scale var(--dur-picture,1000ms) var(--ease-out) both}
+@keyframes fx-pic-scale{from{transform:scale(1.06)}to{transform:none}}
+.fx-draw.fx-wait{transform:scaleX(0);transform-origin:0 50%}
+.fx-draw.fx-wait.is-in{transform:none;transition:transform var(--dur-draw,1200ms) var(--ease-in-out)}
+.fx-pop.fx-wait{opacity:0;transform:scale(.6)}
+.fx-pop.fx-wait.is-in{opacity:1;transform:none;transition:opacity .6s var(--ease-out) calc(var(--i,0) * 80ms),transform .6s var(--ease-out) calc(var(--i,0) * 80ms)}
+
+@media (prefers-reduced-motion:reduce){
+  .fx-glow::before,.fx-glow::after,.btn:not(.btn--dark):not(.btn--line)::before,.btn:not(.btn--dark):not(.btn--line)::after,.fx-drift,.fx-mq__track{animation:none!important}
+  .fx-dir__body,.fx-dirs__img img.is-enter{transition:none;animation:none}
+}
+
+/* ---------- выделение текста фирменным зелёным (Вова 21:51); на зелёной заявке наоборот ---------- */
+.fx--zayavka ::selection{background:var(--fx-page);color:var(--fx-ink)}
+.fx--zayavka .fx-in::selection{background:var(--fx-acc);color:var(--fx-page)}
+
+/* ---------- городок по кадрам Figma 365:2 (сцены 365:25 … 366:98), 1 в 1 при 1440 × 900, ниже 1440 всё × --z ---------- */
+.city{--cl:calc((var(--cw) - 1440px * var(--z)) / 2)}
+.city .hero{padding-top:calc(9px * var(--z))}
+.city .hero h1{font-size:calc(84px * var(--z));line-height:calc(107px * var(--z));letter-spacing:-.04em;font-weight:500;color:var(--fx-ink)}
+.city .hero .sub{margin-top:calc(14px * var(--z));font-size:calc(20px * var(--z));line-height:calc(26px * var(--z));font-weight:400;color:var(--fx-mut)}
+.city .hero .sub .m{font-weight:500;color:var(--fx-ink)}
+.city .btn{height:calc(56px * var(--z));padding:0 calc(40px * var(--z));border-radius:999px;font-size:calc(20px * var(--z));line-height:calc(26px * var(--z));font-weight:500}
+.city .hero .btn{margin-top:calc(30px * var(--z))}
+/* кейсы: колонка x 64, ширина 376; отступы между строками из каждой сцены */
+.city .city__case{left:calc(var(--cl) + 64px * var(--z));width:calc(376px * var(--z));margin-top:calc(16.5px * var(--z))}
+.city .city__case[data-i="0"]{--m1:10px;--m2:6px;--m3:-4px;--m4:33px}
+.city .city__case[data-i="1"]{--m1:15px;--m2:11px;--m3:-3px;--m4:34px}
+.city .city__case[data-i="2"]{--m1:15px;--m2:11px;--m3:-4px;--m4:33px}
+.city .city__case[data-i="3"]{--m1:12px;--m2:9px;--m3:-4px;--m4:33px}
+.city .city__fin{--m1:0px;--m3:11px;--m4:34px;margin-top:calc(-55px * var(--z))}
+.city .city__case .case__dir{display:flex;align-items:center;gap:calc(8px * var(--z));margin:0;font:500 calc(14px * var(--z))/calc(17px * var(--z)) 'Fira Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--fx-ink)}
+.city .city__case .case__dir .mono{font:inherit;letter-spacing:inherit}
+.city .city__case .case__dir .dot7{width:calc(8px * var(--z));height:calc(8px * var(--z));background:var(--fx-acc)}
+.city .city__case .case__q{margin-top:calc(var(--m1) * var(--z));font-size:calc(32px * var(--z));line-height:calc(41px * var(--z));letter-spacing:-.03em;font-weight:500;color:var(--fx-ink)}
+.city .city__case .case__num{margin-top:calc(var(--m2) * var(--z));font-size:calc(96px * var(--z));line-height:calc(122px * var(--z));letter-spacing:-.05em;font-weight:500;color:var(--fx-ink)}
+.city .city__case .case__unit{margin-top:calc(var(--m3) * var(--z));font-size:calc(20px * var(--z));line-height:calc(26px * var(--z));font-weight:400;color:var(--fx-ink)}
+.city .city__case .case__unit .m{font-weight:500}
+.city .city__case .city__go,.city .city__fin .btn{margin-top:calc(var(--m4) * var(--z))}
+/* кнопка с обводкой (button / Style=Outline, Size=L, Icon=True): 56, отступы 40 и 32, промежуток 12 */
+.city .city__go{display:inline-flex;align-items:center;gap:calc(12px * var(--z));height:calc(56px * var(--z));padding:0 calc(32px * var(--z)) 0 calc(40px * var(--z));border-radius:999px;box-shadow:inset 0 0 0 1px var(--fx-ink);font:500 calc(20px * var(--z))/calc(26px * var(--z)) Onest,system-ui,sans-serif;color:var(--fx-ink);white-space:nowrap;text-decoration:none;transition:background-color var(--dur-state,200ms) var(--ease-out),color var(--dur-state,200ms) var(--ease-out)}
+.city .city__go svg{flex:none;width:calc(20px * var(--z));height:calc(20px * var(--z));transition:transform var(--dur-state,200ms) var(--ease-out)}
+.city .city__go:hover{background-color:var(--fx-ink);color:var(--fx-page)}
+.city .city__go:hover svg{transform:translateX(4px)}
+.city .city__go:focus-visible{outline:2px solid var(--fx-ink);outline-offset:3px}
+/* шкала этапов (stagebar): дорожка 972 от x 234, подписи на своих местах, активная тёмная с зелёной точкой */
+.city .city__bar{left:calc(var(--cl) + 234px * var(--z));right:auto;width:calc(972px * var(--z));height:calc(31px * var(--z));bottom:calc(24px * var(--z))}
+.city .city__bar-in{display:block;position:relative;height:100%}
+.city .city__bar a{position:absolute;top:0;padding:0;font:500 calc(14px * var(--z))/calc(17px * var(--z)) 'Fira Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--fx-mut);white-space:nowrap}
+.city .city__bar a .mono{font:inherit;letter-spacing:inherit}
+.city .city__bar a.is-on,.city .city__bar a.is-hover,.city .city__bar a:hover{color:var(--fx-ink)}
+.city .city__bar a .dot7{left:calc(-16px * var(--z));top:calc(4.5px * var(--z));width:calc(8px * var(--z));height:calc(8px * var(--z));background:var(--fx-acc)}
+.city .city__bar a[data-bar="h"]{left:0}
+.city .city__bar a[data-bar="0"]{left:calc(126px * var(--z))}
+.city .city__bar a[data-bar="1"]{left:calc(262px * var(--z))}
+.city .city__bar a[data-bar="2"]{left:calc(519px * var(--z))}
+.city .city__bar a[data-bar="3"]{left:calc(665px * var(--z))}
+.city .city__bar a[data-bar="f"]{left:calc(871px * var(--z))}
+.city .city__bar-tr{position:absolute;left:0;top:calc(30px * var(--z));width:100%;height:1px;border-radius:1px;background:var(--fx-line)}
+/* отметки финала (mark-label): плашка #FAFBF8, линия 10 %, при наведении 24 % и цифра тем же начертанием */
+.city .mark__lab{padding:7px 14px;border-radius:16px;font-size:14px;line-height:18px;background:var(--fx-page);box-shadow:inset 0 0 0 1px rgba(5,20,15,.1)}
+.city .mark__lab b{font-weight:500}
+.city .markpos.is-on .mark__lab{padding:6px 14px;background:var(--fx-page);color:var(--fx-ink);box-shadow:inset 0 0 0 1px rgba(5,20,15,.24)}
+.city .mark__more{margin-left:.28em;font-weight:500;color:var(--fx-ink)}
+.city .markpos.is-on .mark__more{color:var(--fx-ink)}
+.city .mark__more .chev{margin-left:8px;stroke:var(--fx-mut)}
+
+/* строки-ссылки (вакансии, новости): подсветка со скруглением 12, линия под строкой и над ней при наведении пропадает (Вова 22:15) */
+.fx-row__hover{border-radius:12px}
+.fx-row [data-n$="__line"]{transition:opacity var(--dur-state,200ms) var(--ease-out)}
+.fx-row:hover [data-n$="__line"],.fx-row:focus-visible [data-n$="__line"],.fx-row:has(+ .fx-row:hover) [data-n$="__line"],.fx-row:has(+ .fx-row:focus-visible) [data-n$="__line"]{opacity:0!important}
+
+/* плашки-ссылки с обводкой («Производство, склад, логистика»…): при наведении заливка чёрным, текст и стрелка белые (Вова 22:16) */
+.fx .fx-pill{transition:background-color var(--dur-state,200ms) var(--ease-out)}
+.fx .fx-pill .t{transition:color var(--dur-state,200ms) var(--ease-out)}
+.fx .fx-pill:hover,.fx .fx-pill:focus-visible{background-color:var(--fx-ink)}
+.fx .fx-pill:hover .t,.fx .fx-pill:focus-visible .t{color:var(--fx-page)!important}
+.fx .fx-pill:hover svg path,.fx .fx-pill:focus-visible svg path{stroke:var(--fx-page)}
