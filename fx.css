@@ -229,3 +229,9 @@ a.fx-link:hover{text-decoration:underline;text-underline-offset:3px;text-decorat
 .fx .fx-pill:hover,.fx .fx-pill:focus-visible{background-color:var(--fx-ink)}
 .fx .fx-pill:hover .t,.fx .fx-pill:focus-visible .t{color:var(--fx-page)!important}
 .fx .fx-pill:hover svg path,.fx .fx-pill:focus-visible svg path{stroke:var(--fx-page)}
+
+/* 09.12 Вова: линия над подвалом нужна, кроме случая, когда прямо над подвалом зелёная заявка */
+main:has(> #zayavka:last-child) + .fx--footer > .fx__bleed[data-n="footer__line"]{display:none}
+.fx-anchor{position:absolute;top:0;left:0}
+/* маленький логотип в конце подвала ведёт на главную */
+.fx-flogo{display:block}

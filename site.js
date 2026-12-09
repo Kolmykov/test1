@@ -354,7 +354,8 @@
   function val(group) { var c = $('.chip[aria-pressed=true]', group); return c ? c.textContent.replace(/\u00a0/g, ' ').replace(/\u2060/g, '') : ''; }
   function toRequest(text, chip) {
     var m = $('#f-msg'); if (m) m.value = text;
-    $$('#zayavka .chip').forEach(function (c) { if (c.textContent.replace(/[\u00a0\u2060]/g, function (x) { return x === '\u2060' ? '' : ' '; }) === chip) c.setAttribute('aria-pressed', 'true'); });
+    $$('#zayavka .chip, #zayavka .fx-chip').forEach(function (c) { if (c.textContent.replace(/[\u00a0\u2060]/g, function (x) { return x === '\u2060' ? '' : ' '; }) === chip) { c.setAttribute('aria-pressed', 'true'); c.classList.add('is-on'); } });
+    if (m && m._grow) m._grow();
     jump(targetTop($('#zayavka')));
   }
   function plural(n, a, b, c) { var m10 = n % 10, m100 = n % 100; if (m10 === 1 && m100 !== 11) return a; if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return b; return c; }
@@ -368,7 +369,7 @@
   if (cp) {
     var who = $('[data-g=who]', cp), cnt = $('[data-g=cnt]', cp), where = $('[data-g=where]', cp), sal = $('.salary', cp);
     var BASE = { 'Специалист': [14, 14], 'Руководитель': [25, 25], 'Инженер или ИТР': [25, 25], 'Линейный персонал': [4, 5] };
-    var K = [0.8, 1.2]; // пример: доля месячной зарплаты за одного человека. Коэффициенты ждём от Славы
+    var K = [0.8, 1.2]; // доля месячной зарплаты за одного человека (v5; Слава 09.12: вилка адекватная, вернуть)
     function days(b, n) { return b + Math.max(0, b - 5) * (n - 1); }
     function r5k(x) { return Math.round(x / 5000) * 5000; }
     function upd() {

@@ -30,7 +30,8 @@ a:hover .arr{transform:translateX(4px)}
 
 /* шапка */
 .hdr{position:sticky;top:0;z-index:20;height:var(--hdr);background:var(--bg);display:flex;align-items:center;gap:24px;padding:0 clamp(32px,4.4vw,120px);padding:0 round(clamp(32px,4.4vw,120px),4px);transition:box-shadow .2s}
-.hdr.is-scrolled{box-shadow:0 1px 0 var(--line)}
+/* 09.12 Вова: «у хедера тоже не должно быть бордера»: при прокрутке линии под шапкой нет */
+.hdr.is-scrolled{box-shadow:none}
 .logo{width:134px;height:40px;color:var(--logo);flex:none}.logo svg{display:block}
 .nav{display:flex;gap:clamp(16px,1.6vw,36px);gap:round(clamp(16px,1.6vw,36px),4px);font-size:16px;font-weight:500;line-height:20px;white-space:nowrap;margin:0 auto}
 .nav a{position:relative;padding:6px 0}
@@ -548,24 +549,29 @@ html.is-jump main,html.is-jump .ftr{opacity:0}
 .ch7__meta{white-space:nowrap;justify-self:end;text-align:right}
 /* шапка: широкая панель «Услуги» (15:20, пример AngelList): колонки разделов, кейс справа; без подложки у кейса (база: подложек нет) */
 .nav__svc{position:static}
-.nav__drop{left:max(var(--g7),calc((100% - 1312px) / 2));right:max(var(--g7),calc((100% - 1312px) / 2));top:calc(100% - 8px);padding-top:8px}
-.mega{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px;padding:32px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line),0 24px 48px rgba(5,20,15,.08);white-space:normal}
-.mega__h{display:inline-flex;align-items:center;gap:4px;color:var(--soft);padding:0!important}
-.mega__h .chev{width:16px;height:16px}
-a.mega__h:hover{color:var(--ink)}
-.mega__links{display:grid;gap:8px;margin-top:16px}
-.mega__links a{padding:0!important;font-size:18px;line-height:24px;font-weight:500;color:var(--ink)}
-.mega__links a:hover{color:var(--gtext)}
-.mega__grp+.mega__grp{margin-top:32px}
+.nav__drop{left:max(var(--g7),calc((100% - 1312px) / 2));right:max(var(--g7),calc((100% - 1312px) / 2));top:calc(100% - 8px);padding-top:16px}
+.mega{display:grid;grid-template-columns:minmax(0,1fr) 292px;column-gap:24px;padding:32px;border-radius:16px;background:#fff;box-shadow:0 24px 48px rgba(5,20,15,.08);white-space:normal}
+/* 09.12 (Figma 533:483): только четыре направления, два ряда по два; наведение: подложка 6% чёрного со скруглением 12, стрелка на 4 вправо */
+.mega__dirs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:8px;align-items:start}
+.mega a.mega__item{display:flex;flex-direction:column;gap:8px;padding:24px!important;border-radius:12px;color:var(--ink);transition:background-color .2s var(--ease)}
+.mega a.mega__item:hover,.mega a.mega__item:focus-visible{background:rgba(5,20,15,.06)}
+.mega__head{display:flex;align-items:center;gap:8px}
+.mega__title{font-size:24px;line-height:31px;font-weight:500}
+.mega__head .chev{width:20px;height:20px;flex:none;transition:transform .2s var(--ease)}
+.mega__item:hover .mega__head .chev,.mega__item:focus-visible .mega__head .chev{transform:translateX(4px)}
+.mega__text{font-size:16px;line-height:20px;font-weight:400;color:var(--mut)}
+.mega__terms{font-size:16px;line-height:20px;font-weight:400;color:var(--ink)}
+.mega__terms b{font-weight:500;white-space:nowrap}
+.mega__h{display:inline-flex;align-items:center;gap:4px;color:var(--mut);padding:0!important;line-height:17px}
 .mega a::after{display:none!important}
-.mega__feat{border-left:1px solid var(--line);padding-left:24px}
+.mega__feat{border-left:1px solid var(--ink);padding-left:24px}
 .mega__case{display:block;margin-top:16px;padding:0!important}
-.mega__case img{display:block;width:100%;height:auto;aspect-ratio:2/1;background:var(--band);border-radius:8px}
-.mega__q{display:block;margin-top:16px;font-size:18px;line-height:24px;font-weight:500;color:var(--ink)}
-.mega__case .mono{display:block;margin-top:8px}
+.mega__case img{display:block;width:100%;height:auto;aspect-ratio:2/1;border-radius:8px}
+.mega__q{display:block;margin-top:16px;font-size:18px;line-height:23px;font-weight:500;color:var(--ink)}
 .mega__case:hover .mega__q{color:var(--gtext)}
-.mega__meta{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
-.mega__case .mega__meta .mono{display:inline;margin:0}
+.mega__meta{display:flex;flex-direction:column;gap:16px;margin-top:16px}
+.mega__case .mega__meta .mono{display:block;margin:0;line-height:17px}
+.mega__case .mega__meta .mono.soft{color:var(--mut)}
 @media (max-width:1400px){.hdr .tel{display:block}}
 /* заявка в фирменном зелёном логотипа (Вова 15:27) со светлым текстом (Вова 15:46: тёмный не смотрится).
    Светлый на этом зелёном 3,3:1: крупный текст держит норму 3:1, мелкие подписи ниже 4,5:1 (сказано Вове) */
