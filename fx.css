@@ -24,7 +24,7 @@
 .fx .fx-btn--outline:hover,.fx .fx-btn--round:hover{background-color:var(--fx-ink);color:var(--fx-page)}
 .fx .fx-btn--outline:hover .t,.fx .fx-btn--round:hover .t{color:var(--fx-page)!important}
 .fx .fx-btn--outline:hover svg path,.fx .fx-btn--round:hover svg path{stroke:var(--fx-page)}
-.fx-btn--ink:hover{background-color:#22302B}
+.fx .fx-btn--ink:hover{background-color:var(--fx-page)!important}.fx .fx-btn--ink:hover .t{color:var(--fx-ink)!important}.fx .fx-btn--ink:hover svg path{stroke:var(--fx-ink)}
 .fx-btn:active{transform:scale(.98)}
 .fx-btn:focus-visible,.fx-chip:focus-visible,.fx-row:focus-visible,.fx-pill:focus-visible,.fx-check:focus-visible,.fx-dir__head:focus-visible,.fx-step-btn:focus-visible,.fx-link:focus-visible{outline:2px solid var(--fx-ink);outline-offset:3px}
 .fx--zayavka .fx-btn:focus-visible,.fx--zayavka .fx-chip:focus-visible,.fx--zayavka .fx-check:focus-visible{outline-color:var(--fx-page)}
@@ -89,7 +89,7 @@ textarea.fx-in{overflow:hidden}
 .fx-row:hover [data-ico],.fx-pill:hover [data-ico]{transform:translateX(4px)}
 .fx-pill{display:block;cursor:pointer}
 .fx-link{cursor:pointer;transition:color var(--dur-state,200ms) var(--ease-out)}
-a.fx-link:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+a.fx-link{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;text-decoration-thickness:2px;transition:color var(--dur-state,200ms) var(--ease-out),text-decoration-color var(--dur-state,200ms) var(--ease-out)}a.fx-link:hover{text-decoration-color:var(--fx-acc)}.fx--zayavka a.fx-link:hover{text-decoration-color:var(--fx-page)}
 .fx-crumbs a.fx-link{color:inherit}
 
 /* ---------- направления: аккордеон и смена сцены ---------- */
