@@ -67,8 +67,9 @@
   // ---------- кейсы: стрелки листают, счётчик прокручивается ----------
   var data = $('#cases-data'), sec = $('.fx-cases');
   if (data && sec) {
-    var all = JSON.parse(data.textContent), SKIP = [2, 8];
-    var list = all.filter(function (c, k) { return SKIP.indexOf(k) < 0; });
+    // на странице направления только его кейсы (data-tags), на главной все, кроме двух
+    var all = JSON.parse(data.textContent), SKIP = [2, 8], TAGS = sec.getAttribute('data-tags');
+    var list = TAGS ? all.filter(function (c) { return TAGS.split(',').indexOf(c.tag) >= 0; }) : all.filter(function (c, k) { return SKIP.indexOf(k) < 0; });
     var i = 0, cnt = $('.fx-cnt', sec);
     var CHIP = { podbor: 'Подбор персонала', prom: 'Подбор персонала', hr: 'HR-консалтинг' };
     function two(t) { var m = /^(.+?[.!?])\s+(.+)$/.exec(t || ''); return m ? esc(m[1]) + ' <span class="fx-soft">' + esc(m[2]) + '</span>' : esc(t || ''); }
@@ -88,7 +89,8 @@
     }
     function show(dir) {
       var c = list[i];
-      $('.c-dir', sec).innerHTML = esc(c.dir) + (c.ind ? ' <span style="color:#5E6863">' + esc(c.ind) + '</span>' : '');
+      if (TAGS) { var dd = c.ind || c.dir; $('.c-dir', sec).textContent = dd.charAt(0).toUpperCase() + dd.slice(1); }
+      else $('.c-dir', sec).innerHTML = esc(c.dir) + (c.ind ? ' <span style="color:#5E6863">' + esc(c.ind) + '</span>' : '');
       $('.c-q', sec).textContent = c.q;
       $('.c-task', sec).innerHTML = two(c.task);
       $('.c-did', sec).innerHTML = two(c.did);
@@ -136,6 +138,56 @@
       var per = parseInt(calc.value, 10) || 1;
       var t = 'Расчёт смен: ' + pick(0).toLowerCase() + ', ' + per + ' ' + plural(per, 'человек', 'человека', 'человек') + ' на смену, ' + pick(1) + ' по ' + pick(2) + ', срок: ' + pick(3).toLowerCase() + '. Получилось ' + clean($('#calc-people').textContent) + ' ' + plural(per * (num(pick(1)) || 1), 'человек', 'человека', 'человек') + ' в сутки и ' + clean($('#calc-hours').textContent) + ' ч в месяц.';
       toRequest(t, 'Временный персонал');
+    });
+  }
+
+  // ---------- калькулятор подбора (кадр 546:809): срок по средним срокам SPS, вилка стоимости по зарплате (формула v5, Слава 09.12) ----------
+  var sal = $('#calc-sal');
+  if (sal) {
+    var psec = sal.closest('.fx'), pg = $$('.fx-group', psec);
+    var BASE = { 'Специалист': [14, 14], 'Руководитель': [25, 25], 'Инженер или ИТР': [25, 25], 'Линейный персонал': [4, 5] };
+    var G1 = { 'Специалист': 'специалиста', 'Руководитель': 'руководителя', 'Инженер или ИТР': 'инженера', 'Линейный персонал': 'сотрудника' };
+    var G2 = { 'Специалист': 'специалистов', 'Руководитель': 'руководителей', 'Инженер или ИТР': 'инженеров', 'Линейный персонал': 'сотрудников' };
+    var lastDays = '', lastCost = '';
+    function ppick(k) { var c = $('.fx-chip.is-on', pg[k]); return c ? clean(c.textContent) : ''; }
+    function pdays(b, n) { return b + Math.max(0, b - 5) * (n - 1); }
+    function r5k(x) { return Math.round(x / 5000) * 5000; }
+    function pfmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, NB); }
+    function pm(t) { return '<span style="font-weight:500">' + t + '</span>'; }
+    function pupd() {
+      var w = ppick(0), cs = ppick(1), n = parseInt(cs, 10), wh = ppick(2), z = parseInt((sal.value || '').replace(/\D/g, ''), 10) || 0;
+      var dN = $('#pb-days'), dU = $('#pb-days-u'), cN = $('#pb-cost'), cU = $('#pb-cost-u');
+      if (cs === 'Более 5') { dN.textContent = '—'; dU.innerHTML = pm('Срок обсудим') + ': для команды больше 5' + NB + 'человек он зависит от' + NB + 'договорённостей'; lastDays = 'обсудим на переговорах'; }
+      else if (wh === 'Вахта') { dN.textContent = '—'; dU.innerHTML = pm('Срок назовём') + ', когда узнаем регион и' + NB + 'график вахты'; lastDays = 'назовём, когда узнаем регион и график'; }
+      else {
+        var b = BASE[w] || BASE['Специалист'], d0 = pdays(b[0], n), d1 = pdays(b[1], n), dd = d0 === d1 ? String(d0) : d0 + '–' + d1;
+        dN.textContent = dd;
+        dU.innerHTML = pm(plural(d1, 'день', 'дня', 'дней')) + (n === 1 ? ' в' + NB + 'среднем на' + NB + 'поиск одного ' + G1[w] : ' на' + NB + 'поиск ' + n + NB + G2[w] + ': ищем параллельно');
+        lastDays = dd + ' ' + plural(d1, 'день', 'дня', 'дней');
+      }
+      if (cs === 'Более 5') { cN.textContent = '—'; cU.innerHTML = pm('Назовём в' + NB + 'предложении') + ': для команды считаем отдельно'; lastCost = ''; }
+      else if (!z) { cN.textContent = '—'; cU.innerHTML = pm('Укажите зарплату') + ': покажем вилку стоимости'; lastCost = ''; }
+      else {
+        var lo = r5k(z * 0.8 * n), hi = r5k(z * 1.2 * n), mln = hi >= 1e6;
+        var f = function (v) { return mln ? String(Math.round(v / 1e5) / 10).replace('.', ',') : pfmt(v / 1000); };
+        cN.textContent = f(lo) + '–' + f(hi);
+        cU.innerHTML = pm((mln ? 'млн' : 'тыс.') + NB + '₽') + ' за' + NB + 'проект при зарплате ' + pfmt(z) + NB + '₽: ориентир стоимости';
+        lastCost = f(lo) + '–' + f(hi) + ' ' + (mln ? 'млн' : 'тыс.') + ' ₽';
+      }
+    }
+    pg.forEach(function (g) {
+      $$('.fx-chip', g).forEach(function (c) {
+        c.addEventListener('click', function () { $$('.fx-chip', g).forEach(function (o) { o.classList.toggle('is-on', o === c); o.setAttribute('aria-pressed', o === c); }); pupd(); });
+      });
+    });
+    sal.addEventListener('input', function () { var d = sal.value.replace(/\D/g, '').slice(0, 7); sal.value = d ? pfmt(+d) : ''; pupd(); });
+    var pgo = $('[data-calc-go]', psec);
+    if (pgo) pgo.addEventListener('click', function () {
+      pupd();
+      var cs = ppick(1), n = parseInt(cs, 10), wh = ppick(2), z = clean(sal.value);
+      var t = 'Подбор: ' + ppick(0).toLowerCase() + ', ' + (cs === 'Более 5' ? 'более 5 человек' : n + ' ' + plural(n, 'человек', 'человека', 'человек')) + ', ' + (wh === 'Воронеж' ? wh : wh.toLowerCase()) +
+        (z ? ', зарплата ' + z + ' ₽' : '') + '. Срок: ' + lastDays + (lastCost ? '. Стоимость: ' + lastCost : '') + '.';
+      toRequest(t, 'Подбор персонала');
     });
   }
 

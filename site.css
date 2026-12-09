@@ -564,7 +564,7 @@ html.is-jump main,html.is-jump .ftr{opacity:0}
 .mega__terms b{font-weight:500;white-space:nowrap}
 .mega__h{display:inline-flex;align-items:center;gap:4px;color:var(--mut);padding:0!important;line-height:17px}
 .mega a::after{display:none!important}
-.mega__feat{border-left:1px solid var(--ink);padding-left:24px}
+.mega__feat{border-left:1px solid var(--line);padding-left:24px}
 .mega__case{display:block;margin-top:16px;padding:0!important}
 .mega__case img{display:block;width:100%;height:auto;aspect-ratio:2/1;border-radius:8px}
 .mega__q{display:block;margin-top:16px;font-size:18px;line-height:23px;font-weight:500;color:var(--ink)}

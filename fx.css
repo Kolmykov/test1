@@ -235,3 +235,8 @@ main:has(> #zayavka:last-child) + .fx--footer > .fx__bleed[data-n="footer__line"
 .fx-anchor{position:absolute;top:0;left:0}
 /* маленький логотип в конце подвала ведёт на главную */
 .fx-flogo{display:block}
+
+/* 09.12 «Подбор»: карточки направлений ведут на страницы пунктов, стрелка сдвигается, как в меню */
+.fx-task{display:block;cursor:pointer;color:inherit;text-decoration:none}
+.fx-task:hover [data-ico],.fx-task:focus-visible [data-ico]{transform:translateX(4px)}
+.fx-task:focus-visible{outline:2px solid var(--fx-ink);outline-offset:3px}
