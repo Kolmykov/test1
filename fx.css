@@ -240,3 +240,511 @@ main:has(> #zayavka:last-child) + .fx--footer > .fx__bleed[data-n="footer__line"
 .fx-task{display:block;cursor:pointer;color:inherit;text-decoration:none}
 .fx-task:hover [data-ico],.fx-task:focus-visible [data-ico]{transform:translateX(4px)}
 .fx-task:focus-visible{outline:2px solid var(--fx-ink);outline-offset:3px}
+
+/* 09.12 17:40 Вова: градиент в кнопках убираем, кнопка плоская */
+.fx-glow::before,.fx-glow::after,.btn:not(.btn--dark):not(.btn--line)::before,.btn:not(.btn--dark):not(.btn--line)::after{display:none}
+/* 09.12 17:44 Вова: свечение под кнопкой убираем */
+.fx-glow,.btn:not(.btn--dark):not(.btn--line),.fx-glow:hover,.btn:not(.btn--dark):not(.btn--line):hover{box-shadow:none!important}
+/* 09.12 17:57 Вова: городок в первом экране «в облаке», а не просто блюр (Figma 365:25 gorod__cloud) */
+.city .w-town-blur{display:none}
+.city .city__stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(img/cloud.svg) 0 0/100% 100% no-repeat;opacity:0;transition:opacity .6s var(--ease-out,ease-out)}
+.city.is-hero .city__stage::after{opacity:1}
+/* 17:40 дополнение: у .btn градиент был ещё в background-image самой кнопки */
+.fx-glow,.btn:not(.btn--dark):not(.btn--line){background-image:none!important}
+/* 09.12 18:57 Вова: текст первого экрана как в стиле exactly (Figma 365:25) */
+.city .hero h1{font-size:calc(64px * var(--z));line-height:calc(82px * var(--z));letter-spacing:0}
+.city .hero h1 .h1__2{color:rgba(5,20,15,.56)}
+.city .hero .sub{margin-top:calc(20px * var(--z))}
+.city .hero__btns{margin-top:calc(40px * var(--z));display:flex;justify-content:center;gap:calc(8px * var(--z))}
+.city .hero__btns .btn{margin-top:0}
+.city .hero .btn2{display:inline-flex;align-items:center;height:calc(56px * var(--z));padding:0 calc(40px * var(--z));border-radius:999px;background:rgba(5,20,15,.06);font:500 calc(20px * var(--z))/calc(26px * var(--z)) Onest,system-ui,sans-serif;color:var(--fx-ink);white-space:nowrap;text-decoration:none;transition:background-color var(--dur-state,200ms) var(--ease-out),color var(--dur-state,200ms) var(--ease-out)}
+.city .hero .btn2:hover{background-color:var(--fx-ink);color:var(--fx-page)}
+/* 18:57 «Оставить заявку» в шапке зелёная */
+.hdr__cta.req{background:var(--fx-acc);border-color:var(--fx-acc);color:#FAFBF8}
+.hdr__cta.req:hover{background:#48A63E;border-color:#48A63E;color:#FAFBF8}
+/* 18:58 кнопок с обводкой больше нет: второстепенная = серая заливка ink 6% */
+.fx .fx-btn--outline,.fx .fx-btn--round,.fx-btn--flow,.city .city__go{box-shadow:none!important;background-color:rgba(5,20,15,.06)}
+.fx--sezon .fx-btn--outline{background-color:rgba(5,20,15,.08)}
+.fx .fx-btn--outline:hover,.fx .fx-btn--round:hover{background-color:var(--fx-ink)}
+/* 19:00 заявка панелью r40 с отступом 8 по краям (Figma 586:1261) */
+.fx--zayavka{margin-left:8px;margin-right:8px;border-radius:40px}
+/* 19:05 Вова: серые кнопки без стрелки, просто текст */
+.fx .fx-btn--outline.fx-btn--ico [data-n=button__icon]{display:none}
+.fx-btn--flow svg,.city .city__go svg{display:none}
+.fx-btn--flow{padding:0 40px}
+.city .city__go{padding:0 calc(40px * var(--z))}
+/* 19:30 проверка: круглые стрелки кейсов на старых страницах (ПРОМ, пункты услуг) тоже серые, без обводки */
+.cases__nav .prev,.cases__nav .next{border-color:transparent!important;background-color:rgba(5,20,15,.06)}
+.cases__nav .prev:hover,.cases__nav .next:hover{background-color:var(--fx-ink);color:var(--fx-page)}
+/* 19:31 Вова (карточка): пилюли отраслей и кнопка чата серые, без обводки */
+.bot__open,.bot.is-on-acc .bot__open{background-color:#EBEDEA!important;box-shadow:none!important}
+.bot__open:hover,.bot__open:focus-visible,.bot.is-on-acc .bot__open:hover,.bot.is-on-acc .bot__open:focus-visible{background-color:var(--fx-ink)!important;box-shadow:none!important;color:var(--fx-page)}
+.fx-pill{box-shadow:none!important;background-color:rgba(5,20,15,.06)}
+.fx-pill:hover{background-color:var(--fx-ink)}
+/* 10.12 раскадровка 628:1303: сцена направления при наведении */
+.fx-dirs__img img{transition:opacity 240ms var(--ease-out)}
+.fx-dirs__img.is-peeking img.is-peek{opacity:1;z-index:3}
+/* 10.12 лист «Сезона» наезжает на «Направления» (только главная, без «уменьшить движение») */
+.fx-stack .fx-stack__under{transform-origin:50% 50%;will-change:transform}
+.fx-stack .fx-stack__under::after{content:"";position:absolute;inset:0;background:#05140F;opacity:var(--shade,0);pointer-events:none;z-index:5}
+.fx-stack .fx-stack__sheet{position:relative;z-index:2;background:var(--fx-page);border-radius:40px 40px 0 0}
+.fx-stack .fx-stack__next{position:relative;z-index:2;background:var(--fx-page)}
+@media (prefers-reduced-motion: reduce){.fx-dirs__img img{transition:none}}
+/* 10.12 новости и вакансии строками как в MINT (Figma 637:1668, 637:1694) */
+.fx-mrows{display:block}
+.fx-mrow{position:relative;display:grid;grid-template-columns:96px 548px 1fr 56px;grid-template-rows:auto auto;align-content:center;padding:0 24px;box-sizing:border-box;height:120px;border-radius:24px;color:var(--fx-ink);text-decoration:none;transition:background-color var(--dur-state,200ms) var(--ease-out),color var(--dur-state,200ms) var(--ease-out)}
+.fx-mrow--job{height:136px}
+.fx-mrow::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(5,20,15,.14);transition:opacity var(--dur-state,200ms) var(--ease-out)}
+.fx-mrow__num{grid-row:1;grid-column:1;font-family:'Fira Mono';font-weight:500;font-size:14px;line-height:46px;letter-spacing:.12em;color:rgba(5,20,15,.56);transition:color var(--dur-state,200ms) var(--ease-out)}
+.fx-mrow__title{grid-row:1;grid-column:2;max-width:520px;font-family:Onest;font-weight:500;font-size:36px;line-height:46px}
+.fx-mrow__sub{grid-row:2;grid-column:2;max-width:520px;margin-top:8px;font-family:Onest;font-size:16px;line-height:20px;color:rgba(5,20,15,.56);transition:color var(--dur-state,200ms) var(--ease-out)}
+.fx-mrow__chips{grid-row:1/span 2;grid-column:3;align-self:center;display:flex;gap:8px}
+.fx-mrow__chip{padding:8px 16px;border-radius:999px;background:rgba(5,20,15,.06);font-family:Onest;font-size:14px;line-height:18px;white-space:nowrap;transition:background-color var(--dur-state,200ms) var(--ease-out)}
+.fx-mrow__chip--b{font-weight:500}
+.fx-mrow__go{grid-row:1/span 2;grid-column:4;align-self:center;width:56px;height:56px;border-radius:50%;background:rgba(5,20,15,.06);color:var(--fx-ink);display:grid;place-items:center;transition:background-color var(--dur-state,200ms) var(--ease-out)}
+.fx-mrow:hover,.fx-mrow:focus-visible{background-color:#429C39;color:var(--fx-page)}
+.fx-mrow:hover::after,.fx-mrow:focus-visible::after,.fx-mrow:has(+ .fx-mrow:hover)::after,.fx-mrow:has(+ .fx-mrow:focus-visible)::after{opacity:0}
+.fx-mrow:hover .fx-mrow__num,.fx-mrow:hover .fx-mrow__sub,.fx-mrow:focus-visible .fx-mrow__num,.fx-mrow:focus-visible .fx-mrow__sub{color:rgba(250,251,248,.72)}
+.fx-mrow:hover .fx-mrow__chip,.fx-mrow:focus-visible .fx-mrow__chip{background-color:rgba(250,251,248,.16)}
+.fx-mrow:hover .fx-mrow__go,.fx-mrow:focus-visible .fx-mrow__go{background-color:var(--fx-page)}
+.fx-mrow:focus-visible{outline:2px solid var(--fx-ink);outline-offset:3px}
+/* 10.12 «Куда выводим персонал» облаком (Figma 637:1757) */
+.fx .fx-kuda__title{font-family:Onest;font-weight:500;font-size:64px;line-height:82px;letter-spacing:-.02em;color:var(--fx-ink);white-space:nowrap}
+.fx-kuda__dot{color:#429C39}
+.fx .fx-kuda__lead{font-family:Onest;font-size:20px;line-height:30px;color:rgba(5,20,15,.56)}
+.fx .fx-kuda__sub{font-family:'Fira Mono';font-weight:500;font-size:14px;line-height:17px;letter-spacing:.12em;text-transform:uppercase;color:rgba(5,20,15,.56);white-space:pre}
+.fx-kuda__sub span{color:#327B2C}
+.fx .fx-cloud{font-family:Onest;font-weight:500;font-size:48px;line-height:61px;letter-spacing:-.02em;color:var(--fx-ink)}
+.fx-cloud__sep{color:#429C39}
+a.fx-cloud__w{color:inherit;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:8px;transition:text-decoration-color var(--dur-state,200ms) var(--ease-out),color 160ms linear}
+a.fx-cloud__w:hover,a.fx-cloud__w:focus-visible{text-decoration-color:#429C39}
+a.fx-cloud__w:focus-visible{outline:2px solid var(--fx-ink);outline-offset:3px}
+/* 10.12 шапки: лид прижат к правой линии (Figma 367:8, 639:1693); «Куда выводим»: лид и кнопка справа */
+.fx .fx-lead-r{left:auto;right:0;white-space:nowrap}
+.fx-kuda__side{position:absolute;right:64px;width:max-content}
+.fx .fx-kuda__lead{position:static;margin:0;white-space:nowrap}
+.fx-kuda__side .fx-btn{position:relative;display:block;margin-top:32px}
+/* 10.12 09:52 вжатие как на exactly.ai (разбор 09.12 17:38): круглая кнопка строки при наведении уменьшается до 95% и бледнеет до 80% за 250 мс; при нажатии так же */
+.fx .fx-mrow__go{transition:background-color var(--dur-state,200ms) var(--ease-out),transform 250ms var(--ease-out),opacity 250ms var(--ease-out)}
+.fx-mrow:hover .fx-mrow__go,.fx-mrow:focus-visible .fx-mrow__go{transform:scale(.9);opacity:.8}
+/* 10.12 09:56 «не вижу изменений»: вжимается вся строка, как карточка; при нажатии ещё глубже */
+.fx .fx-mrow{transition:background-color var(--dur-state,200ms) var(--ease-out),color var(--dur-state,200ms) var(--ease-out),transform 250ms var(--ease-out)}
+.fx-mrow:hover,.fx-mrow:focus-visible{transform:scale(.98)}
+.fx-mrow:active{transform:scale(.96)}
+.fx-mrow:active .fx-mrow__go{transform:scale(.85)}
+@media (prefers-reduced-motion: reduce){.fx-mrow,.fx-mrow *,.fx-mrow::after{transition:none!important}}
+/* 10.12 09:58 Вова: «была анимация вжатия, как я кидал» (exactly.ai, разбор 09.12 17:38). Все кнопки сайта при наведении и нажатии вжимаются до 95% и бледнеют до 80% за 250 мс, цвет не меняется. Кнопка чата и шаги калькулятора не тронуты. */
+.fx-btn,.btn,.btn2,.hdr__cta,.city .city__go{transition:transform 250ms var(--ease-out),opacity 250ms var(--ease-out)!important}
+.fx-btn:hover,.fx-btn:focus-visible,.fx-btn:active,.btn:hover,.btn:focus-visible,.btn:active,.btn2:hover,.btn2:focus-visible,.btn2:active,.hdr__cta:hover,.hdr__cta:focus-visible,.hdr__cta:active,.city .city__go:hover,.city .city__go:focus-visible,.city .city__go:active{transform:scale(.95)!important;opacity:.8}
+.fx .fx-btn--outline:hover,.fx .fx-btn--round:hover,.fx .fx-btn--flow:hover,.city .hero .btn2:hover,.city .city__go:hover{background-color:rgba(5,20,15,.06)!important;color:var(--fx-ink)!important}
+.fx--sezon .fx-btn--outline:hover{background-color:rgba(5,20,15,.08)!important}
+.fx .fx-btn--outline:hover .t,.fx .fx-btn--round:hover .t{color:var(--fx-ink)!important}
+.fx .fx-btn--outline:hover svg path,.fx .fx-btn--round:hover svg path,.fx-btn--flow:hover svg path{stroke:var(--fx-ink)!important}
+.fx-glow:hover,.btn:not(.btn--dark):not(.btn--line):hover,.hdr__cta.req:hover{background-color:#429C39!important;border-color:#429C39!important;color:#FAFBF8!important}
+.fx .fx-btn--ink:hover{background-color:var(--fx-ink)!important}.fx .fx-btn--ink:hover .t{color:var(--fx-page)!important}.fx .fx-btn--ink:hover svg path{stroke:var(--fx-page)!important}
+.fx-btn--ico:hover [data-n=button__icon],.fx-btn--flow:hover svg,.city .city__go:hover svg{transform:none!important}
+@media (prefers-reduced-motion: reduce){.fx-btn,.btn,.btn2,.hdr__cta,.city .city__go{transition:none!important}}
+
+/* 10.12 10:05 листы-разделы: лист = сам цветной раздел, без белой подложки */
+.fx-stack .fx-stack__under{position:relative;transform-origin:50% 50%;will-change:transform}
+.fx-stack .fx-stack__under::after{content:"";position:absolute;inset:0;background:#05140F;opacity:var(--shade,0);pointer-events:none;z-index:5}
+.fx-stack .fx-stack__sheet{position:relative;z-index:2;background:none;border-radius:0}
+.fx-stack #sezon.fx-stack__sheet{background:linear-gradient(to bottom,transparent 120px,var(--fx-page) 120px)}
+.fx-stack #zayavka.fx-stack__sheet{background:#327B2C;border-radius:40px}
+.fx-stack .fx-stack__next{position:relative;z-index:2;background:var(--fx-page)}
+[data-n="sezon__panel"]{background:#F0F2EF!important}
+
+/* 10.12 10:38 метки городка без стрелки */
+.city .mark__more .chev,.mark__more .chev{display:none}
+
+/* 10.12 10:41 «мягкие блоки» (Figma 658:2366), только главная.
+   Белая страница; каждый раздел после «Направлений» — лист: скругление 40 сверху, мягкая тень вверх, нахлёст 40.
+   Сезон: сам лист залит мягким зелёным градиентом, без карточки внутри. Кейс: нейтральная карточка r32 под картинкой.
+   Серые и круглые кнопки: белые с двумя мягкими тенями. */
+:root:has(#gorod){--fx-page:#FFFFFF;--bg:#FFFFFF}
+html:has(#gorod) body,html:has(#gorod) .hdr,html:has(#gorod) .menu{background-color:#FFFFFF}
+html:has(#gorod) main>section.fx:not(#napravleniya),html:has(#gorod) .fx--footer{position:relative;z-index:2;margin-top:-40px;padding-top:40px;border-radius:40px 40px 0 0;background:#FFFFFF;box-shadow:0 -12px 40px rgba(30,36,28,.06)}
+html:has(#gorod) .fx-stack .fx-stack__sheet,html:has(#gorod) .fx-stack .fx-stack__next{border-radius:40px 40px 0 0;background:#FFFFFF}
+html:has(#gorod) main>#sezon.fx,html:has(#gorod) .fx-stack #sezon.fx-stack__sheet{background:linear-gradient(to bottom,#F7FBF6 0,#D6EAD3 calc(100% - 40px),#D6EAD3 100%)}
+html:has(#gorod) main>#zayavka.fx,html:has(#gorod) .fx-stack #zayavka.fx-stack__sheet{margin-left:0;margin-right:0;background:#327B2C;border-radius:40px 40px 0 0;overflow:hidden}
+html:has(#gorod) [data-n="sezon__panel"]{background:transparent!important;border-radius:0!important}
+html:has(#gorod) .fx-dirs__img{border-radius:32px;overflow:hidden}
+html:has(#gorod) [data-n="case__img"]{border-radius:32px;background-size:86% auto!important}
+html:has(#gorod) [data-n="case__img"]::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,#F6F6F5,#EBECEA);z-index:-1}
+html:has(#gorod) .btn2,html:has(#gorod) .city__go,html:has(#gorod) .fx-btn--outline,html:has(#gorod) .fx-btn--round,html:has(#gorod) .fx-mrow__go{background-color:#FFFFFF!important;box-shadow:0 2px 6px rgba(5,20,15,.05),0 10px 28px -4px rgba(5,20,15,.08)!important}
+/* 10.12 10:41 правки «мягких блоков»: фоны сезона, заявки и подвала сильнее общего правила листа, линия над подвалом снята (как в Figma 658:2366) */
+html:has(#gorod) main>#sezon.fx{background:linear-gradient(to bottom,#F7FBF6 0,#D6EAD3 calc(100% - 40px),#D6EAD3 100%)!important}
+html:has(#gorod) main>#zayavka.fx{background:#327B2C!important}
+html:has(#gorod) .fx--footer{background:#FFFFFF!important}
+html:has(#gorod) .fx--footer>[data-n="footer__line"]{display:none}
+/* 10.12 10:43 Вова поправил кейс в Figma 658:2480: заголовок кейса начинается с колонки текста кейса (x 732), ширина 644, не прижат вправо */
+html:has(#gorod) #kejsy .fx-cq-r{right:0!important;left:auto!important;width:calc(100% * 644 / 1312)!important;text-align:left}
+/* 10.12 10:45 кнопка помощи и окно как на exactly.ai, в цветах SPS, на всех страницах.
+   Кнопка: белый круг 56 со значком чата и мягкой многослойной тенью, без подписи и без чёрной заливки при наведении.
+   Окно: скругление 32, сверху зелёный SPS, книзу мягко переходит в белый; приветствие и две белые карточки;
+   кнопка «развернуть» делает окно широким; «Задать вопрос» открывает прежний чат с частыми вопросами. */
+.bot .bot__open,.bot.is-on-acc .bot__open{width:56px;min-width:56px;height:56px;padding:0!important;gap:0!important;border-radius:50%;justify-content:center;background-color:#FFFFFF!important;color:#05140F!important;box-shadow:0 .6px 1.6px -.6px rgba(5,20,15,.08),0 1.8px 4.7px -1.2px rgba(5,20,15,.08),0 4.8px 12.4px -1.9px rgba(5,20,15,.08),0 15px 39px -2.5px rgba(5,20,15,.08)!important;-webkit-backdrop-filter:none;backdrop-filter:none;transition:transform 250ms cubic-bezier(.22,1,.36,1),opacity 250ms cubic-bezier(.22,1,.36,1)}
+.bot .bot__open:hover,.bot .bot__open:focus-visible,.bot.is-on-acc .bot__open:hover,.bot.is-on-acc .bot__open:focus-visible{background-color:#FFFFFF!important;color:#05140F!important;transform:scale(.95);opacity:.8}
+.bot .bot__open .bot__lbl{display:none}
+.bot .bot__open .chev{fill:#05140F;stroke:none}
+.bot .bot__win{position:relative;width:min(400px,calc(100vw - 48px));height:min(600px,calc(100vh - 120px));border-radius:32px;background:linear-gradient(180deg,#327B2C 0,#327B2C 24%,#4A9A41 42%,#A9D2A3 62%,#E9F4E7 76%,#FFFFFF 88%);box-shadow:0 2px 6px rgba(5,20,15,.06),0 24px 64px -8px rgba(5,20,15,.24);transition:width 300ms cubic-bezier(.22,1,.36,1),height 300ms cubic-bezier(.22,1,.36,1)}
+.bot .bot__win.is-wide{width:min(720px,calc(100vw - 48px));height:min(640px,calc(100vh - 120px))}
+.bot .bot__win.is-chat{background:#FFFFFF}
+.bot .bot__win .bot__head{display:none}
+.bot__bar{display:flex;align-items:center;gap:4px;padding:24px 20px 0 32px;flex:none}
+.bot__logo{display:block;width:88px;height:27px;color:#FFFFFF;margin-right:auto}
+.bot__title{display:none;margin-right:auto;font-size:16px;line-height:24px;font-weight:500;color:#05140F}
+.bot__ic{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:none;cursor:pointer;color:rgba(255,255,255,.72);transition:color 200ms cubic-bezier(.22,1,.36,1),background-color 200ms cubic-bezier(.22,1,.36,1)}
+.bot__ic:hover,.bot__ic:focus-visible{color:#FFFFFF;background:rgba(255,255,255,.12)}
+.bot__ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bot__back{display:none;margin-left:-12px}
+.bot__wide .i-in{display:none}.is-wide .bot__wide .i-in{display:block}.is-wide .bot__wide .i-out{display:none}
+.bot__home{flex:1;display:flex;flex-direction:column;padding:80px 24px 24px;overflow:auto}
+.bot__hi{margin:0 8px 32px;font-size:28px;line-height:36px;font-weight:500;letter-spacing:-.02em;color:#FFFFFF;text-shadow:0 0 24px rgba(5,20,15,.16)}
+.bot__hi span{display:block;color:rgba(255,255,255,.64)}
+.bot__card{display:flex;align-items:center;gap:16px;width:100%;margin:0 0 12px;padding:20px 24px;border:0;border-radius:16px;background:#FFFFFF;color:#05140F;text-align:left;text-decoration:none;font:inherit;cursor:pointer;box-shadow:0 1px 2px rgba(5,20,15,.06),0 8px 24px -6px rgba(5,20,15,.14);transition:transform 250ms cubic-bezier(.22,1,.36,1),opacity 250ms cubic-bezier(.22,1,.36,1)}
+.bot__card:hover,.bot__card:focus-visible{transform:scale(.98);opacity:.9}
+.bot__card b{display:block;font-size:16px;line-height:24px;font-weight:500}
+.bot__card small{display:block;margin-top:2px;font-size:14px;line-height:20px;color:#5E6863}
+.bot__card span{flex:1}
+.bot__card svg{flex:none;width:24px;height:24px}
+.bot__card .i-chat{fill:#429C39}
+.bot__card .i-go{fill:none;stroke:#429C39;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bot .bot__win:not(.is-chat) .bot__log,.bot .bot__win:not(.is-chat) .bot__in{display:none}
+.bot .bot__win.is-chat .bot__home{display:none}
+.bot .bot__win.is-chat .bot__logo{display:none}
+.bot .bot__win.is-chat .bot__title,.bot .bot__win.is-chat .bot__back{display:inline-flex}
+.bot .bot__win.is-chat .bot__bar{padding:16px 16px 12px 24px;border-bottom:1px solid rgba(5,20,15,.08)}
+.bot .bot__win.is-chat .bot__ic{color:rgba(5,20,15,.56)}
+.bot .bot__win.is-chat .bot__ic:hover,.bot .bot__win.is-chat .bot__ic:focus-visible{color:#05140F;background:rgba(5,20,15,.06)}
+.bot .bot__win .bot__in{border-top:0;padding:12px 16px 16px}
+@media (prefers-reduced-motion:reduce){.bot .bot__win,.bot__card,.bot .bot__open{transition:none}}
+/* 10.12 10:47 «не в грязном зелёном»: верх окна помощи фирменный #429C39 (не тёмный #327B2C), к низу светлеет до белого без серых тонов */
+.bot .bot__win:not(.is-chat){background:linear-gradient(180deg,#429C39 0,#429C39 22%,#5BAE51 38%,#9ED296 56%,#D7EED3 72%,#FFFFFF 86%)}
+.bot__hi{text-shadow:0 0 24px rgba(30,90,25,.24)}
+/* 10.12 10:48 нахлёст листа 40 не съедает низ раздела: каждому разделу главной +40 снизу */
+html:has(#gorod) main>section.fx{padding-bottom:40px}
+/* 10.12 10:49 нахлёст как в Figma: раздел под листом длиннее на 40 снизу (их и закрывает лист), сам лист без отступа сверху */
+html:has(#gorod) main>section.fx{box-sizing:content-box;padding-bottom:40px}
+html:has(#gorod) main>section.fx:not(#napravleniya),html:has(#gorod) .fx--footer{padding-top:0}
+html:has(#gorod) main>section.fx:last-of-type{padding-bottom:40px}
+/* 10.12 10:51 «тень не должна быть цвета блока?»: тень листа в цвете самого листа. Сезон и заявка зелёные, белые листы нейтральные */
+html:has(#gorod) main>#sezon.fx{box-shadow:0 -12px 40px rgba(66,156,57,.16)}
+html:has(#gorod) main>#zayavka.fx{box-shadow:0 -12px 40px rgba(66,156,57,.24)}
+/* 10.12 10:51 то же сильнее общего правила листа */
+html:has(#gorod) main>#sezon.fx{box-shadow:0 -12px 40px rgba(66,156,57,.16)!important}
+html:has(#gorod) main>#zayavka.fx{box-shadow:0 -12px 40px rgba(66,156,57,.24)!important}
+/* 10.12 10:53 «что за чёрная залитая клякса»: значок чата на кнопке помощи контурный, линия 1.6, как на exactly.ai */
+.bot .bot__open .chev{fill:none!important;stroke:#05140F!important;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;width:22px;height:22px}
+.bot__card .i-chat{fill:none;stroke:#429C39;stroke-width:1.6;stroke-linejoin:round}
+/* 10.12 10:57 «что за кнопка назад? Она вообще не в тему»: плавающая «Назад» после перехода по якорю убрана на всех страницах (переход с затуханием остаётся) */
+.back{display:none!important}
+/* 10.12 10:58 «у нас вообще не постилю. Вот как у них выглядит» (переписка exactly.ai): шапка с логотипом и подписью,
+   сообщения пузырями с именем и временем, варианты белыми таблетками без обводки, поле ввода блоком с круглой кнопкой внутри. */
+.bot .bot__win.is-chat .bot__bar{padding:16px 12px 16px 16px;gap:4px;border-bottom:1px solid rgba(5,20,15,.08)}
+.bot .bot__win.is-chat .bot__back{margin-left:0}
+.bot__ava{display:none;flex:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:#429C39}
+.bot__ava svg{width:28px;height:12px;fill:#FFFFFF}
+.bot .bot__win.is-chat .bot__bar>.bot__ava{display:inline-flex;margin:0 8px 0 4px}
+.bot .bot__win.is-chat .bot__title{display:flex;flex-direction:column;justify-content:center;font-size:18px;line-height:24px;font-weight:500;color:#05140F}
+.bot__title small{font-size:14px;line-height:20px;font-weight:400;color:#5E6863}
+.bot .bot__win.is-chat .bot__ic{color:#05140F}
+.bot .bot__log{padding:24px 24px 16px;gap:16px}
+.bot__grp{display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:88%}
+.bot__who{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:20px;font-weight:500;color:#5E6863}
+.bot__who .bot__ava{display:inline-flex;width:28px;height:28px;border-radius:50%}
+.bot__who .bot__ava svg{width:18px;height:8px}
+.bot .bot__msg{max-width:none;font-size:16px;line-height:24px;color:#05140F}
+.bot .bot__msg--bot{background:#F2F2F2;border-radius:24px;padding:14px 20px}
+.bot .bot__msg--me{max-width:80%;background:rgba(66,156,57,.12);border-radius:24px;padding:14px 20px}
+.bot .bot__msg .link{margin-top:8px;text-decoration:underline 2px #429C39;text-underline-offset:4px}
+.bot__time{font-size:14px;line-height:20px;color:#5E6863}
+.bot .bot__quick{gap:8px}
+.bot .bot__quick .chip{height:40px;padding:0 16px;border:0;border-radius:20px;background:#FFFFFF;color:#05140F;font-size:14px;line-height:20px;font-weight:500;box-shadow:0 2px 6px rgba(5,20,15,.05),0 10px 28px -4px rgba(5,20,15,.08);transition:transform 250ms cubic-bezier(.22,1,.36,1),opacity 250ms cubic-bezier(.22,1,.36,1)}
+.bot .bot__quick .chip:hover,.bot .bot__quick .chip:focus-visible,.bot .bot__quick .chip:active{transform:scale(.95);opacity:.8}
+.bot .bot__win .bot__in{display:flex;flex-direction:column;gap:12px;margin:0 16px 16px;padding:16px 12px 12px 20px;border:1px solid rgba(5,20,15,.1);border-radius:24px;background:#FFFFFF;cursor:text;transition:border-color 200ms cubic-bezier(.22,1,.36,1)}
+.bot .bot__win .bot__in:focus-within{border-color:rgba(5,20,15,.24)}
+.bot .bot__in input{flex:none;width:100%;height:24px;padding:0;border:0;border-radius:0;font-size:16px;line-height:24px;background:none;color:#05140F}
+.bot .bot__in input::placeholder{color:#5E6863}
+.bot .bot__in button{align-self:flex-end;width:44px;height:44px;border-radius:50%;background:rgba(5,20,15,.06);color:rgba(5,20,15,.4);transition:background-color 200ms cubic-bezier(.22,1,.36,1),color 200ms cubic-bezier(.22,1,.36,1),transform 250ms cubic-bezier(.22,1,.36,1),opacity 250ms cubic-bezier(.22,1,.36,1)}
+.bot .bot__in.has-text button{background:#429C39;color:#FFFFFF}
+.bot .bot__in button:hover,.bot .bot__in button:focus-visible,.bot .bot__in button:active{transform:scale(.95);opacity:.8}
+.bot .bot__in button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){.bot .bot__quick .chip,.bot .bot__in button,.bot .bot__win .bot__in{transition:none}}
+/* 10.12 11:02 «с каких пор у моделек не белый фон как на всей странице? Он не должен отличаться»: на главной (страница белая с v7.13)
+   картинки городка и «Направлений» взяты в копиях -w (фон #FAFBF8 переведён в #FFFFFF уровнями), облако героя тоже белое */
+html:has(#gorod) .city .city__stage::after{background-image:url(img/cloud-w.svg)}
+/* 10.12 11:04 «слишком грязная тень. Она не должна так светить»: тень листа короче и прижата к краю (0 −4 24, −4), цвет прежний:
+   зелёные листы 12 %, белые нейтральные 6 %. Одно значение на все листы главной */
+html:has(#gorod) main>section.fx:not(#napravleniya),html:has(#gorod) .fx--footer{box-shadow:0 -4px 24px -4px rgba(30,36,28,.06)!important}
+html:has(#gorod) main>section#sezon.fx:not(#napravleniya),html:has(#gorod) main>section#zayavka.fx:not(#napravleniya){box-shadow:0 -4px 24px -4px rgba(66,156,57,.12)!important}
+
+/* ===== 10.12 11:21 разделы 02–09 в стиле главной (gen/build.py) =====
+   Общее с главной: белая страница, листы r40 с наездом, заголовки 112, строки, цифры, мягкие белые кнопки.
+   Своё у раздела: комната на первом экране «было → стало» при прокрутке, свой зелёный лист, своё движение. */
+html:not(:has(#gorod)){--fx-page:#FFFFFF;--bg:#FFFFFF}
+html:not(:has(#gorod)) body,html:not(:has(#gorod)) .hdr,html:not(:has(#gorod)) .menu{background-color:#FFFFFF}
+.pg-main .pg{height:auto}
+.pg .fx__c{height:auto;padding:0 64px;box-sizing:border-box}
+.pg :where(p,h1,h2,ol,ul,li){margin:0;padding:0}
+.pg :where(ol,ul){list-style:none}
+.pg b{font-weight:500}
+.pg-soft{color:#5E6863}
+
+/* метка раздела: точка + моно */
+.pg-label{display:flex;align-items:center;gap:8px;font:500 14px/17px 'Fira Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#05140F}
+.pg-label::before{content:"";flex:none;width:8px;height:8px;border-radius:4px;background:#429C39}
+.pg-lead{font:400 24px/31px Onest,system-ui,sans-serif;color:#05140F}
+
+/* ---------- первый экран ---------- */
+.pg-hero .fx__c{padding-top:32px;padding-bottom:96px}
+.pg-crumbs{display:flex;flex-wrap:wrap;gap:8px;font:500 14px/17px 'Fira Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#5E6863}
+.pg-crumbs a{color:#5E6863;text-decoration:none;transition:color var(--dur-state,200ms) var(--ease-out)}
+.pg-crumbs a:hover,.pg-crumbs a:focus-visible{color:#05140F}
+.pg-crumbs [aria-current]{color:#05140F}
+.pg-h1{margin:24px 0 0 -6px!important;font:500 112px/143px Onest,system-ui,sans-serif;letter-spacing:-.04em;color:#05140F;max-width:1320px}
+.pg-hero__row{display:grid;grid-template-columns:604px 644px;column-gap:64px;margin-top:40px;align-items:start}
+.pg-hero__l{display:flex;flex-direction:column;gap:24px;padding-top:7px}
+.pg-hero__num{font:500 96px/122px Onest,system-ui,sans-serif;letter-spacing:-.05em;color:#05140F;margin-top:-8px!important}
+.pg-hero__unit{font:400 20px/26px Onest,system-ui,sans-serif;color:#05140F;max-width:520px;margin-top:-16px!important}
+.pg-facts{display:flex;flex-wrap:wrap;gap:8px}
+/* факт — метка, не кнопка: плоская, без тени (белая с тенью читалась бы как нажимаемая) */
+.pg-fact{padding:8px 16px;border-radius:999px;background:rgba(5,20,15,.06);font:400 16px/20px Onest,system-ui,sans-serif;color:#05140F}
+.pg-acts{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:32px}
+.pg .pg-btn{height:56px;padding:0 40px;border-radius:999px;font:500 20px/26px Onest,system-ui,sans-serif;color:#FFFFFF;text-decoration:none}
+.pg-soft-btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 40px;border-radius:999px;background:#FFFFFF;color:#05140F;text-decoration:none;font:500 20px/26px Onest,system-ui,sans-serif;white-space:nowrap;box-shadow:0 2px 6px rgba(5,20,15,.05),0 10px 28px -4px rgba(5,20,15,.08);transition:transform 250ms var(--ease-out),opacity 250ms var(--ease-out)}
+.pg-lead .pg-soft{display:inline;height:auto;padding:0;background:none;box-shadow:none;font:inherit;color:#5E6863;white-space:normal}
+.pg-acts .pg-soft-btn:hover,.pg-acts .pg-soft-btn:focus-visible,.pg-more .pg-soft-btn:hover,.pg-more .pg-soft-btn:focus-visible,.pg .pg-btn:hover,.pg .pg-btn:focus-visible{transform:scale(.95);opacity:.8}
+.pg-acts .pg-soft-btn:active,.pg-more .pg-soft-btn:active,.pg .pg-btn:active{transform:scale(.95);opacity:.8}
+
+/* комната раздела: «было» серым, при прокрутке «стало» с зелёным */
+/* комната от края до края экрана (на 1920 тоже), высота 4:9 от ширины: на 1440 это 640 */
+.pg-stage{position:relative;width:calc(var(--cw) / var(--z));height:calc(var(--cw) / var(--z) * 4 / 9);margin:48px 0 0 calc(-64px - (var(--cw) / var(--z) - 1440px) / 2);overflow:hidden}
+.pg-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.pg-stage__g{transform:scale(var(--s,1));transform-origin:50% 55%;will-change:transform}
+.pg-stage__e{opacity:var(--p,0);transform:scale(var(--s,1));transform-origin:50% 55%;will-change:opacity,transform}
+.pg-stage--close img{object-position:50% 62%}
+.pg-stage--close{--s0:1.35}
+.pg-stage--blur .pg-stage__e{opacity:var(--p,0)}
+.pg-stage--zoom{height:540px;width:1440px;margin-left:-64px}
+.pg-stage--zoom img{object-fit:contain}
+
+/* ---------- разделы-листы ---------- */
+.pg-sec .fx__c{padding-top:57px;padding-bottom:96px}
+.pg-title{margin:0 0 0 -6px!important;font:500 112px/143px Onest,system-ui,sans-serif;letter-spacing:-.04em;color:#05140F;max-width:1320px}
+.pg-head{display:grid;grid-template-columns:604px 644px;column-gap:64px;margin-top:32px;align-items:start}
+.pg-head .pg-label{margin-top:7px}
+.pg-title+.pg-rows,.pg-title+.pg-list,.pg-title+.pg-steps,.pg-title+.pg-faq,.pg-title+.pg-roles{margin-top:48px}
+.pg-head+*{margin-top:64px}
+.pg-sec--nums .fx__c{padding-top:80px}
+.pg-top{padding-top:19px}
+.pg-top+.pg-nums{margin-top:24px}
+.pg-more{display:flex;justify-content:flex-end;margin-top:48px}
+
+/* строки как «Новости»: номер, название, коротко справа, круглая стрелка у строки-ссылки */
+.pg-mrow{height:auto;min-height:120px;padding:24px;grid-template-rows:auto}
+.pg-mrow .fx-mrow__num{align-self:center;line-height:46px}
+.pg-mrow .fx-mrow__title{align-self:center}
+.pg-mrow__d{grid-row:1;grid-column:3;align-self:center;max-width:520px;font:400 18px/26px Onest,system-ui,sans-serif;color:#5E6863;transition:color var(--dur-state,200ms) var(--ease-out)}
+.pg-mrow .fx-mrow__go{grid-row:1}
+.fx-mrow.pg-mrow:hover .pg-mrow__d,.fx-mrow.pg-mrow:focus-visible .pg-mrow__d{color:rgba(255,255,255,.8)}
+.pg-mrow--static{cursor:default}
+.fx-mrow.pg-mrow--static:hover{background-color:transparent;color:#05140F;transform:none}
+.fx-mrow.pg-mrow--static:hover .fx-mrow__num{color:rgba(5,20,15,.56)}
+.fx-mrow.pg-mrow--static:hover .pg-mrow__d{color:#5E6863}
+.fx-mrow.pg-mrow--static:hover::after{opacity:1}
+
+/* цифры как «SPS в цифрах» */
+.pg-num{display:grid;grid-template-columns:668px 1fr;align-items:baseline;padding:9px 0 17px;border-bottom:1px solid rgba(5,20,15,.14)}
+.pg-num b{font:500 112px/143px Onest,system-ui,sans-serif;letter-spacing:-.04em;color:#05140F;white-space:nowrap}
+.pg-num span{font:400 24px/31px Onest,system-ui,sans-serif;color:#5E6863;max-width:644px}
+
+/* перечень: название слева, пояснение справа */
+.pg-li{display:grid;grid-template-columns:604px 644px;column-gap:64px;padding:32px 0;border-bottom:1px solid rgba(5,20,15,.14)}
+.pg-li b{font:500 32px/41px Onest,system-ui,sans-serif;letter-spacing:-.02em;color:#05140F}
+.pg-li span{font:400 20px/28px Onest,system-ui,sans-serif;color:#5E6863;align-self:center}
+.pg-list--big .pg-li b{font-size:36px;line-height:46px}
+.pg-link{display:block;margin-top:12px;color:#05140F;font-weight:500;text-decoration:underline;text-decoration-color:#429C39;text-decoration-thickness:2px;text-underline-offset:6px}
+.pg-link:hover,.pg-link:focus-visible{color:#429C39}
+
+/* этапы: линия прорисовывается при прокрутке, точки загораются по одной */
+.pg-steps{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);column-gap:32px;padding-top:56px}
+.pg-steps::before,.pg-steps::after{content:"";position:absolute;left:0;right:0;top:11px;height:2px;border-radius:1px}
+.pg-steps::before{background:rgba(5,20,15,.14)}
+.pg-steps::after{background:#429C39;transform:scaleX(var(--d,0));transform-origin:0 50%}
+.pg-step{position:relative;display:flex;flex-direction:column;gap:12px}
+.pg-step::before{content:"";position:absolute;left:0;top:-56px;width:20px;height:20px;margin-top:2px;border-radius:50%;background:#FFFFFF;box-shadow:inset 0 0 0 2px rgba(5,20,15,.24);transition:background-color 300ms var(--ease-out),box-shadow 300ms var(--ease-out)}
+.pg-step.is-on::before{background:#429C39;box-shadow:inset 0 0 0 2px #429C39}
+.pg-step i{font:500 14px/17px 'Fira Mono',monospace;letter-spacing:.12em;font-style:normal;color:rgba(5,20,15,.56)}
+.pg-step b{font:500 24px/31px Onest,system-ui,sans-serif;color:#05140F}
+.pg-step span{font:400 16px/22px Onest,system-ui,sans-serif;color:#5E6863}
+
+/* вопросы */
+.pg-q{border-bottom:1px solid rgba(5,20,15,.14)}
+.pg-q summary{display:grid;grid-template-columns:1fr 56px;column-gap:24px;align-items:center;padding:24px 0;cursor:pointer;list-style:none}
+.pg-q summary::-webkit-details-marker{display:none}
+.pg-q__t{font:500 32px/41px Onest,system-ui,sans-serif;letter-spacing:-.02em;color:#05140F}
+.pg-q__go{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#FFFFFF;color:#05140F;box-shadow:0 2px 6px rgba(5,20,15,.05),0 10px 28px -4px rgba(5,20,15,.08);transition:transform 250ms var(--ease-out),opacity 250ms var(--ease-out)}
+.pg-q__go svg{transition:transform 250ms var(--ease-out)}
+.pg-q[open] .pg-q__go svg{transform:rotate(45deg)}
+.pg-q summary:hover .pg-q__go{transform:scale(.9);opacity:.8}
+.pg-q__a{margin:0 0 32px 668px!important;max-width:644px;font:400 20px/28px Onest,system-ui,sans-serif;color:#5E6863}
+.pg-q summary:focus-visible{outline:2px solid #05140F;outline-offset:3px;border-radius:8px}
+
+/* роли SPS-ПРОМ: две колонки по пять */
+.pg-roles{display:grid;grid-template-columns:604px 644px;column-gap:64px}
+.pg-roles li{display:grid;grid-template-columns:64px 1fr;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(5,20,15,.14)}
+.pg-roles i{font:500 14px/17px 'Fira Mono',monospace;letter-spacing:.12em;font-style:normal;color:rgba(5,20,15,.56)}
+.pg-roles span{font:500 24px/31px Onest,system-ui,sans-serif;color:#05140F}
+
+/* свой зелёный лист раздела: мягкий фирменный градиент, как «Сезон» на главной */
+.pg-main>section.pg-green{background:linear-gradient(to bottom,#F7FBF6 0,#D6EAD3 calc(100% - 40px),#D6EAD3 100%)!important;box-shadow:0 -4px 24px -4px rgba(66,156,57,.12)!important}
+.pg-green .pg-num,.pg-green .pg-li,.pg-green .pg-roles li,.pg-green .fx-mrow::after{border-color:rgba(5,20,15,.12)}
+.pg-green .fx-mrow.pg-mrow--static:hover{background-color:transparent}
+
+/* ---------- листы: каждый раздел после первого экрана наезжает на предыдущий ---------- */
+html:not(:has(#gorod)) .pg-main>section:not(:first-child),html:not(:has(#gorod)) .fx--footer{position:relative;z-index:2;margin-top:-40px;border-radius:40px 40px 0 0;background:#FFFFFF;box-shadow:0 -4px 24px -4px rgba(30,36,28,.06)}
+html:not(:has(#gorod)) .pg-main>section.fx:not(.pg){box-sizing:content-box;padding-bottom:40px}
+html:not(:has(#gorod)) .pg-main>section.pg .fx__c{padding-bottom:136px}
+html:not(:has(#gorod)) .pg-main>section.pg-hero .fx__c{padding-bottom:136px}
+html:not(:has(#gorod)) .pg-main>#zayavka.fx{background:#327B2C!important;box-shadow:0 -4px 24px -4px rgba(66,156,57,.12)!important;margin-left:0;margin-right:0;overflow:hidden}
+html:not(:has(#gorod)) .fx--footer{background:#FFFFFF!important}
+html:not(:has(#gorod)) .fx--footer>[data-n="footer__line"]{display:none}
+html:not(:has(#gorod)) .fx-stack .pg-main>section.fx-stack__sheet:not(#zayavka):not(.pg-green),html:not(:has(#gorod)) .fx-stack .fx--footer.fx-stack__sheet{background:#FFFFFF}
+html:not(:has(#gorod)) .fx-stack #zayavka.fx-stack__sheet{border-radius:40px 40px 0 0}
+
+/* разделы из Figma на белом: полоса и серые карточки уходят */
+html:not(:has(#gorod)) .pg-main [data-n="zadachi__band"]{display:none}
+/* расчёт: выбор — белые таблетки с тенью, выбранная зелёная; поле без обводки */
+.pg-main .fx--raschet .fx-chip--light{background:#FFFFFF;box-shadow:0 2px 6px rgba(5,20,15,.05),0 8px 20px -4px rgba(5,20,15,.08);color:#05140F;transition:background-color var(--dur-state,200ms) var(--ease-out),color var(--dur-state,200ms) var(--ease-out),transform 250ms var(--ease-out)}
+.pg-main .fx--raschet .fx-chip--light:hover{background:#FFFFFF;color:#05140F;transform:scale(.95)}
+.pg-main .fx .fx--raschet .fx-chip--light.is-on,.pg-main .fx--raschet .fx-chip--light.is-on{background:#429C39;color:#FFFFFF;box-shadow:0 8px 20px -8px rgba(66,156,57,.6)}
+.pg-main .fx--raschet input,.pg-main .fx--raschet [data-n*="input"],.pg-main .fx--raschet [data-n*="field"]{box-shadow:0 2px 6px rgba(5,20,15,.05),0 8px 20px -4px rgba(5,20,15,.08)!important;border-color:transparent!important;background-color:#FFFFFF!important}
+.pg-main .fx--raschet .fx-btn--outline,.pg-main .fx--kuda .fx-btn--outline,.pg-main .fx--kejsy .fx-btn--round,.pg-main .fx-btn--round{background-color:#FFFFFF!important;box-shadow:0 2px 6px rgba(5,20,15,.05),0 10px 28px -4px rgba(5,20,15,.08)!important}
+.pg-main .fx-btn--outline:hover,.pg-main .fx-btn--round:hover{background-color:#FFFFFF!important;color:#05140F}
+.pg-main .fx-btn--outline:hover .t,.pg-main .fx-btn--round:hover .t{color:#05140F!important}
+.pg-main .fx-btn--outline:hover svg path,.pg-main .fx-btn--round:hover svg path{stroke:#05140F}
+.pg-main .fx--kejsy [data-n="case__img"]{border-radius:32px}
+
+@media (prefers-reduced-motion: reduce){.pg-stage img{transform:none!important}.pg-stage__e{opacity:1!important}.pg-steps::after{transform:none!important}}
+.pg-sec--nlead .pg-head{margin-top:0}
+.pg-sec--nlead .pg-head+.pg-nums{margin-top:40px}
+
+/* ---------- 10.12 12:00–12:03 Вова: «что за обрезки? глянь на тень», «то же при наведении», «почему ушло за объект?», «кнопки сделать больше» ---------- */
+/* Расчёт: раскладка потоком вместо координат из кадра. Контейнеры больше не режут тени (overflow:hidden у каждой группы),
+   кнопки выбора 48 px с текстом 18, сумма стоит отдельной строкой во всю ширину колонки и не обрезается. */
+.pg-main .fx--raschet{height:auto!important}
+.pg-main .fx--raschet>.fx__c{height:auto!important;box-sizing:border-box;padding:80px 64px 136px;display:grid;grid-template-columns:604px 644px;column-gap:64px;align-items:start}
+.pg-main .fx--raschet [data-n=row],
+.pg-main .fx--raschet [data-n=calc__form],
+.pg-main .fx--raschet [data-n=calc__group],
+.pg-main .fx--raschet [data-n=calc__result],
+.pg-main .fx--raschet [data-n=calc__head],
+.pg-main .fx--raschet [data-n=calc__stats],
+.pg-main .fx--raschet [data-n=calc__stat],
+.pg-main .fx--raschet .fx-group,
+.pg-main .fx--raschet .fx-chip,
+.pg-main .fx--raschet .fx-field,
+.pg-main .fx--raschet .fx-btn{position:relative!important;left:auto!important;top:auto!important;overflow:visible!important}
+.pg-main .fx--raschet [data-n=row]{grid-column:1/-1;grid-row:1;width:auto!important}
+.pg-main .fx--raschet [data-n=calc__form]{grid-column:1;grid-row:1/span 2;margin-top:84px;width:auto!important;height:auto!important;display:flex;flex-direction:column;gap:40px}
+.pg-main .fx--raschet [data-n=calc__result]{grid-column:2;grid-row:2;margin-top:48px;width:auto!important;height:auto!important;display:flex;flex-direction:column;align-items:flex-start;gap:40px}
+.pg-main .fx--raschet [data-n=calc__group]{width:auto!important;height:auto!important;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.pg-main .fx--raschet [data-n=calc__label],
+.pg-main .fx--raschet [data-n=calc__num],
+.pg-main .fx--raschet [data-n=calc__unit],
+.pg-main .fx--raschet [data-n=calc__disc],
+.pg-main .fx--raschet .fx-chip__l{position:static!important}
+.pg-main .fx--raschet .fx-group{width:auto!important;height:auto!important;display:flex;flex-wrap:wrap;gap:12px}
+.pg-main .fx--raschet .fx-chip{width:auto!important;height:48px!important;padding:0 24px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
+.pg-main .fx--raschet .fx-chip__l{font-size:18px!important;line-height:24px!important}
+.pg-main .fx--raschet [data-n=calc__head]{width:auto!important;height:auto!important;display:flex;flex-direction:column;gap:24px;align-self:stretch}
+.pg-main .fx--raschet [data-n=calc__stats]{width:auto!important;height:auto!important;display:flex;flex-direction:column;gap:32px}
+.pg-main .fx--raschet [data-n=calc__stat]{width:auto!important;height:auto!important;display:flex;flex-direction:column;gap:8px}
+.pg-main .fx--raschet [data-n=calc__num]{white-space:nowrap!important;line-height:104px!important}
+.pg-main .fx--raschet [data-n=calc__unit]{width:auto!important;max-width:644px;height:auto!important}
+.pg-main .fx--raschet [data-n=calc__disc]{width:auto!important;max-width:644px;margin-top:-16px}
+/* поле: белое с тенью только само поле; ввод и разделитель внутри без своей тени и заливки */
+.pg-main .fx--raschet .fx-field{background-color:#FFFFFF!important;border-color:transparent!important;box-shadow:0 2px 6px rgba(5,20,15,.05),0 8px 20px -4px rgba(5,20,15,.08)!important}
+.pg-main .fx--raschet .fx-field input{box-shadow:none!important;background-color:transparent!important}
+.pg-main .fx--raschet [data-n=field__divider]{box-shadow:none!important;background-color:rgba(5,20,15,.12)!important}
+
+/* Заявка: кнопки выбора того же размера, 48 px, текст 18; стоят потоком в своей полосе (gen/fix1012u.py) */
+.fx--zayavka .fx-chips-flow{display:flex;flex-wrap:wrap;gap:12px;height:auto}
+.fx--zayavka .fx-chips-flow .fx-chip{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:48px!important;padding:0 24px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
+.fx--zayavka .fx-chips-flow .fx-chip__l{position:static!important;font-size:18px!important;line-height:24px!important}
+
+/* ---------- 10.12 11:58 «опять пустое пространство»: первый экран без метки и фактов ---------- */
+.pg-hero__row--side{grid-template-columns:604px 644px;align-items:end;margin-top:24px}
+.pg-hero__row--side .pg-h1{margin:0 0 0 -6px!important}
+.pg-hero__row--side .pg-hero__r{padding-bottom:24px}
+.pg-hero__row--stack{grid-template-columns:644px;margin-top:24px}
+/* анкета: первый экран короче, чтобы начало анкеты было видно сразу */
+html:not(:has(#gorod)) .pg-main>section.pg-hero--bare .fx__c{padding-bottom:104px}
+.pg-form .pg-anketa-grid{padding-top:0}
+
+/* ---------- 10.12 11:58 своя анкета соискателя (anketa.html) ---------- */
+/* слева закреплённое оглавление анкеты (где я и сколько осталось), справа блоки полей */
+.pg-form{overflow:clip}
+.pg-anketa-grid{display:grid;grid-template-columns:604px 644px;column-gap:64px;align-items:start;padding-top:24px}
+.pg-anav{position:sticky;top:120px;display:flex;flex-direction:column;gap:48px}
+.pg-anav__list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.fx .pg-anav__a{display:flex;align-items:baseline;gap:16px;font:500 24px/31px Onest,system-ui,sans-serif;color:#5E6863;text-decoration:none;transition:color var(--dur-state,200ms) var(--ease-out)}
+.pg-anav__n{flex:none;width:24px;font:500 14px/17px 'Fira Mono',monospace;letter-spacing:.12em;color:#5E6863}
+.fx .pg-anav__a:hover,.fx .pg-anav__a:focus-visible,.fx .pg-anav__a.is-on,.fx .pg-anav__a.is-on .pg-anav__n{color:#05140F}
+.pg-anketa[hidden]{display:none}
+.pg-anketa-grid.is-sent .pg-anav__list{display:none}
+.pg-anketa__call{font:400 20px/26px Onest,system-ui,sans-serif;color:#05140F}
+.pg-anketa__call a{color:#05140F;font-weight:500;text-decoration:none;white-space:nowrap}
+.pg-anketa{display:flex;flex-direction:column;gap:80px}
+.pg-fs{display:flex;flex-direction:column;gap:32px;scroll-margin-top:120px}
+.pg-fs__t{margin:0;font:500 32px/40px Onest,system-ui,sans-serif;letter-spacing:-.02em;color:#05140F}
+.pg-fs__f{display:flex;flex-direction:column;align-items:flex-start;gap:40px}
+.pg-entry{display:grid;grid-template-columns:1fr 1fr;gap:32px 24px;width:100%}
+.pg-entry__h{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font:500 20px/26px Onest,system-ui,sans-serif;color:#05140F}
+.fx .pg-entry__x{font:400 16px/20px Onest,system-ui,sans-serif;color:#5E6863;text-decoration:underline;text-underline-offset:3px}
+.fx .pg-entry__x:hover,.fx .pg-entry__x:focus-visible{color:#05140F}
+.pg-f{display:flex;flex-direction:column;gap:12px;min-width:0}
+.pg-f--w{grid-column:1/-1}
+.pg-f__l{font:500 14px/17px 'Fira Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#5E6863}
+.pg-f__req{margin-left:4px;color:#05140F}
+.pg-in{display:block;width:100%;height:56px;box-sizing:border-box;margin:0;padding:0 20px;border:0;border-radius:16px;background:#FFFFFF;box-shadow:0 2px 6px rgba(5,20,15,.05),0 8px 20px -4px rgba(5,20,15,.08);font:400 18px/24px Onest,system-ui,sans-serif;color:#05140F;outline:0;-webkit-appearance:none;appearance:none}
+.pg-in::placeholder{color:#5E6863;opacity:1}
+.pg-in:focus-visible{outline:2px solid #05140F;outline-offset:-2px}
+.pg-in.is-bad{outline:2px solid #05140F;outline-offset:2px}
+.pg-in--area{height:auto;min-height:120px;padding:16px 20px;resize:none;overflow:hidden}
+.pg-chips{display:flex;flex-wrap:wrap;gap:12px}
+.fx .pg-chip{height:48px;padding:0 24px;border-radius:999px;background:#FFFFFF;color:#05140F;font:400 18px/24px Onest,system-ui,sans-serif;white-space:nowrap;box-shadow:0 2px 6px rgba(5,20,15,.05),0 8px 20px -4px rgba(5,20,15,.08);transition:background-color var(--dur-state,200ms) var(--ease-out),color var(--dur-state,200ms) var(--ease-out),transform 250ms var(--ease-out)}
+.fx .pg-chip:hover{transform:scale(.95)}
+.fx .pg-chip[aria-pressed=true]{background:#429C39;color:#FFFFFF;box-shadow:0 8px 20px -8px rgba(66,156,57,.6)}
+.fx .pg-chip:focus-visible{outline:2px solid #05140F;outline-offset:3px}
+.fx .pg-add{display:inline-flex;align-items:center;gap:8px;height:56px;padding:0 32px 0 28px;border-radius:999px;background:#FFFFFF;color:#05140F;font:500 20px/26px Onest,system-ui,sans-serif;box-shadow:0 2px 6px rgba(5,20,15,.05),0 10px 28px -4px rgba(5,20,15,.08);transition:transform 250ms var(--ease-out),opacity 250ms var(--ease-out)}
+.fx .pg-add:hover,.fx .pg-add:focus-visible{transform:scale(.95);opacity:.8}
+.pg-send{display:flex;flex-direction:column;align-items:flex-start;gap:24px;margin-top:-16px}
+.pg-check{display:flex;align-items:center;gap:12px;font:400 16px/20px Onest,system-ui,sans-serif;color:#05140F;cursor:pointer;position:relative}
+.pg-check input{position:absolute;left:0;top:0;width:24px;height:24px;margin:0;opacity:0}
+.pg-check__box{flex:none;width:24px;height:24px;border-radius:6px;background:#FFFFFF;box-shadow:0 2px 6px rgba(5,20,15,.08),0 6px 14px -4px rgba(5,20,15,.12);display:grid;place-items:center;transition:background-color var(--dur-state,200ms) var(--ease-out)}
+.pg-check input:checked+.pg-check__box{background:#429C39}
+.pg-check input:checked+.pg-check__box::after{content:"";width:10px;height:6px;border:solid #FFFFFF;border-width:0 0 2px 2px;transform:translateY(-2px) rotate(-45deg)}
+.pg-check input:focus-visible+.pg-check__box,.pg-check.is-bad .pg-check__box{outline:2px solid #05140F;outline-offset:2px}
+.pg-send__err{font:500 16px/20px Onest,system-ui,sans-serif;color:#05140F}
+.pg-done{display:flex;flex-direction:column;align-items:flex-start;gap:24px;outline:0}
+.pg-done[hidden]{display:none}
+.pg-done__t{font:500 72px/88px Onest,system-ui,sans-serif;letter-spacing:-.03em;color:#05140F}
+.pg-done .pg-acts{margin-top:8px}
+@media (prefers-reduced-motion:reduce){.fx .pg-chip,.fx .pg-add,.pg-check__box,.pg-anav__a{transition:none}.fx .pg-chip:hover,.fx .pg-add:hover{transform:none}}
+
+/* ---------- 10.12 12:10 первый экран разделов: текст слева, комната справа до края экрана (белое поле слева от сцены ушло) ---------- */
+.pg-hero__row--split{grid-template-columns:604px minmax(0,1fr);column-gap:64px;margin-top:24px;align-items:start}
+.pg-hero__row--split .pg-hero__l{gap:0;padding-top:4px}
+.pg-hero__row--split .pg-label{margin-bottom:24px}
+.pg-hero__row--split .pg-acts{margin-top:24px}
+.pg-hero__proof{margin-top:56px}
+.pg-hero__row--split .pg-facts{margin-top:24px}
+.pg-hero__row--split .pg-hero__proof+.pg-facts{margin-top:16px}
+/* комната обрезана по сцене: картинка по ширине колонки до края экрана, не выше 640, прижата вправо; края картинки белые, как страница */
+.pg-stage.pg-stage--side{width:auto;height:auto;margin:0 calc(-64px - (var(--cw) / var(--z) - 1440px) / 2) 0 0;display:flex;justify-content:flex-end}
+.pg-stage--side .pg-stage__g{position:relative;inset:auto;display:block;width:auto;height:auto;max-width:100%;max-height:640px;object-fit:contain}
+.pg-stage--side .pg-stage__e{inset:auto;top:0;right:0;width:auto;height:100%;object-fit:contain}
+.pg-stage--side .pg-stage__g,.pg-stage--side .pg-stage__e{transform-origin:60% 50%}
+.pg-stage--side.pg-stage--zoom .pg-stage__g{max-height:540px}

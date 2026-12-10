@@ -16,7 +16,7 @@
     lastY = y;
     if (!hdr) return;
     hdr.classList.toggle('is-scrolled', y > 8);
-    var lock = cityApi && y < cityApi.end() - 2;
+    var lock = false; /* 10.12 11:15 «шапка должна пропадать при скроле вниз, а пропадает только в середине»: в городке шапка тоже прячется */
     if (lock || y < 120 || (dir < 0 && turnY - y > 24)) hdr.classList.remove('is-hidden');
     else if (dir > 0 && y - turnY > 24) hdr.classList.add('is-hidden');
   }
@@ -244,6 +244,8 @@
     if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
     var a = ev.target.closest && ev.target.closest('a[href^="#"]'); if (!a) return;
     var id = a.getAttribute('href').slice(1), t = id && document.getElementById(id); if (!t) return;
+    // метка внутри скрытого слоя не имеет места на странице: ведём к её разделу
+    if (!t.getClientRects().length) t = t.closest('section,footer') || t;
     ev.preventDefault(); jump(t === city ? 0 : targetTop(t)); history.replaceState(null, '', '#' + id);
   });
 
