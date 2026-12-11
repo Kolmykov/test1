@@ -254,7 +254,7 @@
   function collect(el) {
     Array.prototype.forEach.call(el.children, function (c) {
       var n = c.getAttribute('data-n') || (c.classList.contains('fx-form') ? 'fx-form' : '');
-      if (c.classList.contains('fx-pic') || c.classList.contains('fx-draw') || c.classList.contains('fx-pop') || c.classList.contains('fx-drift') || c.classList.contains('fx__bleed')) return;
+      if (c.classList.contains('fx-pic') || c.classList.contains('fx-draw') || c.classList.contains('fx-pop') || c.classList.contains('fx-drift') || c.classList.contains('fx__bleed') || c.classList.contains('sb-own')) return;
       if (n === 'chapter__title') return;
       if (DEEP.test(n) || c.classList.contains('fx-dirs') || c.classList.contains('fx-case__steps')) { collect(c); return; }
       if (c.classList.contains('fx-case')) { collect(c); return; }
@@ -602,4 +602,80 @@
   }
   addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
   addEventListener('resize', upd); upd();
+})();
+
+/* ===== 11.12 18:00 без линий: плитки появляются по одной, карточки и картинки плывут ===== */
+(function () {
+  var own = [].slice.call(document.querySelectorAll('.sb-own'));
+  // эксперты: выбор имени показывает карточку
+  [].forEach.call(document.querySelectorAll('.sb-people'), function (p) {
+    var tabs = [].slice.call(p.querySelectorAll('.sb-who')), cards = [].slice.call(p.querySelectorAll('.sb-ex'));
+    function pick(k, focus) {
+      tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === k ? 'true' : 'false'); t.tabIndex = j === k ? 0 : -1; });
+      cards.forEach(function (c, j) { c.hidden = j !== k; c.classList.toggle('is-on', j === k); });
+      if (focus) tabs[k].focus();
+    }
+    tabs.forEach(function (t, k) {
+      t.addEventListener('click', function () { pick(k); });
+      t.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); pick((k + d + tabs.length) % tabs.length, true); }
+      });
+    });
+    pick(0);
+  });
+  if (!own.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('sb-js');
+  own.forEach(function (b) { [].forEach.call(b.children, function (c, k) { c.style.setProperty('--i', Math.min(k, 8)); }); });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  own.forEach(function (b) { io.observe(b); });
+  var floats = [].slice.call(document.querySelectorAll('.sb-float')),
+    pars = [].slice.call(document.querySelectorAll('.sb-par')), raf = 0;
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function upd() {
+    raf = 0; var vh = innerHeight;
+    floats.forEach(function (b) {
+      var r = b.getBoundingClientRect(), p = clamp((vh - r.top) / (vh + r.height)), n = b.children.length;
+      [].forEach.call(b.children, function (c, k) { c.style.transform = 'translateY(' + ((k - (n - 1) / 2) * 40 * (0.5 - p)).toFixed(1) + 'px)'; });
+    });
+    pars.forEach(function (im) {
+      var r = im.parentNode.getBoundingClientRect(), p = clamp((vh - r.top) / (vh + r.height));
+      im.style.setProperty('--py', ((0.5 - p) * 56).toFixed(1) + 'px');
+    });
+  }
+  addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  addEventListener('resize', upd); upd();
+})();
+
+/* ===== 11.12 19:07 этапы змейкой по рефу: линия темнеет до места, где вы сейчас ===== */
+(function () {
+  var rs = [].slice.call(document.querySelectorAll('.sb-route'));
+  if (!rs.length) return;
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches, raf = 0;
+  function geo() {
+    rs.forEach(function (r) {
+      var st = r.querySelectorAll('.sb-route__step'), line = r.querySelector('.sb-route__line');
+      if (!st.length) return;
+      var a = st[0].offsetTop + 46, b = st[st.length - 1].offsetTop + 46;
+      line.style.setProperty('--lt', a + 'px'); line.style.setProperty('--lh', (b - a) + 'px');
+    });
+  }
+  function upd() {
+    raf = 0; var mark = innerHeight * 0.6;
+    rs.forEach(function (r) {
+      var line = r.querySelector('.sb-route__line'), q = line.getBoundingClientRect();
+      var d = RM ? 1 : Math.min(Math.max((mark - q.top) / Math.max(q.height, 1), 0), 1);
+      line.style.setProperty('--d', d.toFixed(3));
+      [].forEach.call(r.querySelectorAll('.sb-route__step'), function (s) {
+        var y = s.getBoundingClientRect().top + 46;
+        s.classList.toggle('is-on', RM || y <= mark + 1);
+      });
+    });
+  }
+  geo(); upd();
+  addEventListener('resize', function () { geo(); upd(); });
+  addEventListener('load', function () { geo(); upd(); });
+  if (!RM) addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
 })();

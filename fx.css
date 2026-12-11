@@ -814,3 +814,99 @@ html:not(:has(#gorod)) .pg-main>section.pg-hero--bare .fx__c{padding-bottom:104p
 /* «О компании»: заголовок вровень с текстом справа, а не внизу под пустым углом */
 .pg-hero__row--side{align-items:start}
 .pg-hero__row--side .pg-h1{margin:-14px 0 0 -3px!important}
+
+/* ===== 11.12 18:00 без линий: мягкие плитки, движение блоков ===== */
+:root{--sb-soft:#F3F3F3;--sb-green:linear-gradient(160deg,#F5FAF4 0%,#DDEFD9 100%);--sb-r:32px;--sb-ink:#05140F;--sb-grey:#5E6863;--sb-ease:cubic-bezier(.22,1,.36,1);
+  --sb-shadow:0 2px 6px rgba(5,20,15,.04),0 18px 40px -12px rgba(5,20,15,.10);--sb-shadow-g:0 2px 6px rgba(31,90,26,.06),0 22px 48px -14px rgba(31,90,26,.26)}
+.pg-title+.sb-own,.pg-head+.sb-own,.pg-top+.sb-own{margin-top:48px!important}
+.sb-num{display:block;font:500 14px/18px 'Fira Mono',monospace;font-style:normal;letter-spacing:.12em;color:rgba(5,20,15,.48)}
+.sb-t{display:block;font:500 24px/32px Onest,system-ui,sans-serif;letter-spacing:-.01em;color:var(--sb-ink)}
+.sb-d{display:block;font:400 16px/24px Onest,system-ui,sans-serif;color:var(--sb-grey)}
+.sb-d span[style*="font-weight:500"]{color:var(--sb-ink)!important}
+.sb-go{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--sb-ink);box-shadow:0 2px 6px rgba(5,20,15,.05),0 10px 24px -6px rgba(5,20,15,.12);transition:transform 250ms var(--sb-ease),opacity 250ms var(--sb-ease)}
+
+/* плитки-ссылки с картинкой */
+.sb-links{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:16px}
+.sb-link{position:relative;display:flex;flex-direction:column;border-radius:var(--sb-r);background:var(--sb-soft);color:var(--sb-ink);text-decoration:none;overflow:hidden;transition:background-color 200ms var(--sb-ease),transform 250ms var(--sb-ease)}
+.sb-links--on .sb-link{background:#fff;box-shadow:var(--sb-shadow-g)}
+.sb-link__pic{position:relative;display:block;margin:8px 8px 0;height:240px;border-radius:24px;background:var(--sb-green);overflow:hidden}
+.sb-links[style*="--c:2"] .sb-link__pic{height:300px}
+.sb-link__pic img{position:absolute;left:50%;top:50%;width:112%;height:auto;transform:translate(-50%,calc(-50% + var(--py,0px)));mix-blend-mode:multiply;transition:width 400ms var(--sb-ease)}
+.sb-link__tx{display:flex;flex-direction:column;gap:12px;padding:24px 96px 32px 28px;flex:1}
+.sb-link .sb-go{position:absolute;right:24px;bottom:28px}
+.sb-link:hover,.sb-link:focus-visible{background:#429C39;transform:scale(.98)}
+.sb-link:hover .sb-t,.sb-link:focus-visible .sb-t{color:#fff}
+.sb-link:hover .sb-d,.sb-link:focus-visible .sb-d,.sb-link:hover .sb-num,.sb-link:focus-visible .sb-num{color:rgba(255,255,255,.8)}
+.sb-link:hover .sb-link__pic img,.sb-link:focus-visible .sb-link__pic img{width:120%}
+.sb-link:hover .sb-go,.sb-link:focus-visible .sb-go{transform:scale(.9);opacity:.9}
+.sb-link:active{transform:scale(.96)}
+.sb-link:focus-visible{outline:2px solid var(--sb-ink);outline-offset:3px}
+
+/* цифры: карточки плывут */
+.sb-float{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:16px}
+.sb-card{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:232px;padding:32px;border-radius:var(--sb-r);background:#fff;box-shadow:var(--sb-shadow-g);box-sizing:border-box;will-change:transform}
+.sb-float--w .sb-card{background:#fff;box-shadow:var(--sb-shadow)} /* 18:57 Вова: «вообще не делай их зелёными» */
+.sb-card__v{font:500 56px/72px Onest,system-ui,sans-serif;letter-spacing:-.03em;color:var(--sb-ink);white-space:nowrap}
+.sb-card__c{font:400 18px/26px Onest,system-ui,sans-serif;color:var(--sb-grey)}
+.sb-card__c span[style*="font-weight:500"]{color:var(--sb-ink)!important}
+
+/* эксперты: имена слева, карточка справа */
+.sb-people{display:grid;grid-template-columns:420px 1fr;gap:16px;align-items:stretch}
+.sb-people__list{display:flex;flex-direction:column;gap:8px}
+.sb-people__list .sb-who{flex:1 1 auto;min-height:72px}
+.sb-who{display:flex;align-items:center;gap:16px;width:100%;box-sizing:border-box;padding:8px 24px 8px 8px!important;border:0;border-radius:999px;background:var(--sb-soft)!important;font:500 18px/24px Onest,system-ui,sans-serif;color:var(--sb-ink);text-align:left;cursor:pointer;transition:background-color 200ms var(--sb-ease),transform 250ms var(--sb-ease)}
+.sb-who__ph{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#fff;font:500 16px/20px Onest,system-ui,sans-serif;color:var(--sb-grey)}
+.sb-who:hover{transform:scale(.98)}
+.sb-who[aria-selected="true"]{background:#429C39!important;color:#fff}
+.sb-who[aria-selected="true"] .sb-who__ph{background:rgba(255,255,255,.18);color:#fff}
+.sb-who:focus-visible{outline:2px solid var(--sb-ink);outline-offset:3px}
+.sb-people__card{position:relative;border-radius:var(--sb-r);background:var(--sb-green);overflow:hidden}
+.sb-ex{display:grid;grid-template-columns:280px 1fr;gap:40px;padding:40px;height:100%;box-sizing:border-box}
+.sb-ex[hidden]{display:none}
+.sb-ex.is-on{animation:sb-in 500ms var(--sb-ease) both}
+@keyframes sb-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.sb-ex__ph{display:grid;place-items:center;width:280px;height:100%;min-height:320px;border-radius:24px;background:rgba(255,255,255,.6);font:500 48px/56px Onest,system-ui,sans-serif;color:rgba(5,20,15,.32)}
+.sb-ex__n{margin:0;font:500 32px/40px Onest,system-ui,sans-serif;letter-spacing:-.02em;color:var(--sb-ink)}
+.sb-ex__r{margin:12px 0 0;font:500 18px/26px Onest,system-ui,sans-serif;color:var(--sb-ink)}
+.sb-ex__a{margin:24px 0 0;font:400 16px/24px Onest,system-ui,sans-serif;color:var(--sb-grey);max-width:560px}
+
+/* новости на главной: две карточки рядом */
+#novosti .fx-mrows{display:grid!important;grid-template-columns:1fr 1fr;gap:16px}
+#novosti .fx-mrow{height:248px;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;align-content:stretch;padding:32px;border-radius:32px}
+#novosti .fx-mrow::after{display:none!important}
+#novosti .fx-mrow:not(:hover):not(:focus-visible){background-color:var(--sb-soft)}
+#novosti .fx-mrow:not(:hover):not(:focus-visible) .fx-mrow__chip{background-color:#fff}
+#novosti .fx-mrow__num{grid-row:1;grid-column:1;align-self:start;line-height:32px}
+#novosti .fx-mrow__chips{grid-row:1;grid-column:2;align-self:start}
+#novosti .fx-mrow__title{grid-row:3;grid-column:1;align-self:end;font-size:32px;line-height:40px;max-width:440px}
+#novosti .fx-mrow__go{grid-row:3;grid-column:2;align-self:end;justify-self:end}
+
+/* появление плиток по одной */
+.sb-own>*{transition:opacity 700ms var(--sb-ease) calc(var(--i,0) * 70ms),translate 700ms var(--sb-ease) calc(var(--i,0) * 70ms)}
+.sb-js .sb-own:not(.is-in)>*{opacity:0;translate:0 32px}
+.sb-people>*{transition:none}
+@media (prefers-reduced-motion:reduce){.sb-own>*,.sb-ex.is-on{transition:none!important;animation:none!important}.sb-js .sb-own:not(.is-in)>*{opacity:1;translate:none}.sb-link__pic img{transform:translate(-50%,-50%)!important}}
+
+/* ===== 11.12 19:07 этапы змейкой по рефу ===== */
+.pg-title+.sb-route,.pg-head+.sb-route{margin-top:56px}
+.sb-route{position:relative;--gap:96px}
+.sb-route__list{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap);row-gap:32px;margin:0;padding:0;list-style:none}
+.sb-route__step{position:relative;display:flex;flex-direction:column;gap:12px;max-width:440px}
+.sb-route__step .sb-t{margin-top:4px}
+.sb-route__step .sb-d{font-size:18px;line-height:28px}
+.sb-route__step--r{grid-column:2;justify-self:start;text-align:left}
+.sb-route__step--l{grid-column:1;justify-self:end;text-align:right;align-items:flex-end}
+.sb-route__step::before{content:"";position:absolute;top:40px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px rgba(5,20,15,.24);transition:background-color 300ms var(--sb-ease),box-shadow 300ms var(--sb-ease)}
+.sb-route__step--r::before{left:calc(var(--gap) / -2 - 6px)}
+.sb-route__step--l::before{right:calc(var(--gap) / -2 - 6px)}
+.sb-route__step.is-on::before{background:var(--sb-ink);box-shadow:inset 0 0 0 2px var(--sb-ink)}
+.sb-route__pic{grid-column:2;justify-self:start;width:480px;height:320px;border-radius:24px;overflow:hidden}
+.sb-route__pic img{display:block;width:100%;height:100%;object-fit:cover}
+.sb-route__line{position:absolute;left:calc(50% - 1px);top:var(--lt,46px);height:var(--lh,calc(100% - 92px));width:2px;border-radius:1px;background:rgba(5,20,15,.12)}
+.sb-route__line i{position:absolute;inset:0;border-radius:1px;background:var(--sb-ink);transform:scaleY(var(--d,0));transform-origin:50% 0}
+@media (prefers-reduced-motion:reduce){.sb-route__line i{transform:none}.sb-route__step::before{transition:none}}
+/* «Кому это нужно»: мягкие карточки 2 × 2, как новости на главной */
+.sb-aud{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sb-aud__c{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:216px;padding:32px;border-radius:var(--sb-r);background:var(--sb-soft);box-sizing:border-box}
+.sb-aud__t{max-width:520px;font:500 32px/40px Onest,system-ui,sans-serif;letter-spacing:-.02em;color:var(--sb-ink)}
+.sb-aud__d{font:400 18px/26px Onest,system-ui,sans-serif;color:var(--sb-grey)}
