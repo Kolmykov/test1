@@ -748,3 +748,69 @@ html:not(:has(#gorod)) .pg-main>section.pg-hero--bare .fx__c{padding-bottom:104p
 .pg-stage--side .pg-stage__e{inset:auto;top:0;right:0;width:auto;height:100%;object-fit:contain}
 .pg-stage--side .pg-stage__g,.pg-stage--side .pg-stage__e{transform-origin:60% 50%}
 .pg-stage--side.pg-stage--zoom .pg-stage__g{max-height:540px}
+
+/* ===== 11.12 правки Славы ===== */
+/* логотипы клиентов на страницах разделов: та же лента, что на главной, от края до края */
+.pg-sec--logos .fx__c{padding-bottom:80px}
+.pg-sec--logos .pg-head{margin-top:0}
+.fx .pg-logos{position:relative;height:80px;margin:56px calc(-64px - (var(--cw) / var(--z) - 1440px) / 2) 0}
+/* «Временный персонал»: направления работы плитками */
+.pg-dirs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.fx .pg-dir{position:relative;display:flex;flex-direction:column;min-height:240px;padding:24px;border-radius:24px;background:#FFFFFF;color:var(--fx-ink);text-decoration:none;box-sizing:border-box;box-shadow:0 2px 6px rgba(5,20,15,.05),0 10px 28px -4px rgba(5,20,15,.08);transition:transform 250ms var(--ease-out),box-shadow 250ms var(--ease-out)}
+.pg-dir__ic{display:block;color:#429C39}
+.pg-dir__t{margin-top:auto;padding-top:24px;font:500 22px/28px Onest,system-ui,sans-serif;letter-spacing:-.02em}
+.pg-dir__go{position:absolute;right:24px;top:24px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(5,20,15,.06);color:var(--fx-ink);transition:background-color 200ms var(--ease-out),color 200ms var(--ease-out)}
+.fx .pg-dir:hover,.fx .pg-dir:focus-visible{transform:translateY(-4px);box-shadow:0 4px 10px rgba(5,20,15,.06),0 18px 40px -6px rgba(5,20,15,.14)}
+.pg-dir:hover .pg-dir__go,.pg-dir:focus-visible .pg-dir__go{background:#429C39;color:#FFFFFF}
+.pg-dir:focus-visible{outline:2px solid var(--fx-ink);outline-offset:3px}
+.pg-dir:active{transform:translateY(-2px)}
+/* шапка: телефон и почта друг под другом */
+.hdr__ct{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-right:24px;flex:none}
+.hdr .hdr__ct .tel{margin:0}
+.hdr__ct .mail{font-size:14px;font-weight:400;line-height:18px;color:#5E6863;white-space:nowrap;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:3px;transition:color 200ms var(--ease-out),text-decoration-color 200ms var(--ease-out)}
+.hdr__ct .mail:hover,.hdr__ct .mail:focus-visible{color:var(--fx-ink);text-decoration-color:#429C39}
+/* эксперты HR: место под фото, по клику полное описание */
+.pg-title+.pg-head+.pg-experts{margin-top:48px}
+.pg-ex{border-bottom:1px solid rgba(5,20,15,.14)}
+.pg-ex summary{display:grid;grid-template-columns:644px 1fr 56px;column-gap:24px;align-items:center;padding:24px 0;cursor:pointer;list-style:none}
+.pg-ex summary::-webkit-details-marker{display:none}
+.pg-ex__who{display:flex;align-items:center;gap:24px}
+.pg-ex__ph{flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:rgba(5,20,15,.06) center/cover no-repeat;font:500 24px/30px Onest,system-ui,sans-serif;color:#5E6863}
+.pg-ex__n{font:500 36px/46px Onest,system-ui,sans-serif;letter-spacing:-.02em;color:#05140F}
+.pg-ex__r{font:400 20px/28px Onest,system-ui,sans-serif;color:#5E6863}
+/* раскрытие как в «Направлениях» главной: серая стрелка 20 px справа, у открытого и при наведении тёмная, без круга и без поворота */
+.fx .pg-q__go{width:20px;height:20px;justify-self:end;display:block;border-radius:0;background:none;box-shadow:none;color:var(--fx-mut);transition:color var(--dur-state,200ms) var(--ease-out)}
+.fx .pg-q__go svg{display:block;transform:none!important}
+.fx .pg-q summary:hover .pg-q__go,.fx .pg-ex summary:hover .pg-q__go{transform:none;opacity:1;color:var(--fx-ink)}
+.fx .pg-q[open] .pg-q__go,.fx .pg-ex[open] .pg-q__go{color:var(--fx-ink)}
+.pg-ex summary:focus-visible{outline:2px solid #05140F;outline-offset:3px;border-radius:8px}
+.pg-ex__a{margin:0 80px 32px 668px!important;font:400 20px/28px Onest,system-ui,sans-serif;color:#05140F}
+
+/* ===== 11.12 проверка логики и пустот ===== */
+
+/* ===== 11.12 12:09 шрифт меньше: 64 страница, 56 раздел и цифры ===== */
+.pg-h1{font:500 64px/82px Onest,system-ui,sans-serif;letter-spacing:-.03em;margin:24px 0 0 -3px!important}
+.pg-hero__row--side .pg-h1{margin:0 0 0 -3px!important}
+.pg-title{font:500 56px/72px Onest,system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 0 -3px!important}
+.pg-num b{font:500 56px/72px Onest,system-ui,sans-serif;letter-spacing:-.03em}
+/* 12:25 «криво»: подпись в две строки висела ниже цифры (выравнивание по базовой линии). Цифра и подпись по середине строки */
+.pg-num{align-items:center;padding:16px 0}
+.pg-hero__num{font:500 56px/72px Onest,system-ui,sans-serif;letter-spacing:-.03em;margin-top:0!important}
+.pg-hero__unit{margin-top:4px!important}
+.pg-hero__proof{margin-top:40px}
+.pg-done__t{font:500 56px/72px Onest,system-ui,sans-serif}
+.fx .fx-kuda__title{font-size:56px;line-height:72px;letter-spacing:-.03em}
+.fx-cstep__num{font:500 56px/72px Onest,system-ui,sans-serif;letter-spacing:-.03em}
+.fx-cstep--res{min-height:122px}
+.city .city__case .case__num{font-size:calc(56px * var(--z));line-height:calc(72px * var(--z));letter-spacing:-.03em}
+.fx-dir__name{top:21px;font-size:36px;line-height:46px}
+.pg-main .fx--raschet [data-n=calc__num]{font-size:56px!important;line-height:72px!important;letter-spacing:-.03em!important}
+/* от заголовка или подписи раздела до первой строки перечня 48, как у строк с описанием (было 80 и 96: отступ блока + внутренний отступ строки) */
+.pg-title+.pg-list,.pg-head+.pg-list{margin-top:16px}
+.pg-head+.pg-rows,.pg-head+.pg-steps{margin-top:48px}
+/* первый экран: заголовок, текст, кнопка и плашки одной колонкой по середине картинки */
+.pg-hero__row--split{align-items:center}
+.pg-hero__row--split .pg-h1{margin:0 0 24px -3px!important}
+/* «О компании»: заголовок вровень с текстом справа, а не внизу под пустым углом */
+.pg-hero__row--side{align-items:start}
+.pg-hero__row--side .pg-h1{margin:-14px 0 0 -3px!important}

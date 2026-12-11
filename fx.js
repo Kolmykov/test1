@@ -70,6 +70,8 @@
     // на странице направления только его кейсы (data-tags), на главной все, кроме двух
     var all = JSON.parse(data.textContent), SKIP = [2, 8], TAGS = sec.getAttribute('data-tags');
     var list = TAGS ? all.filter(function (c) { return TAGS.split(',').indexOf(c.tag) >= 0; }) : all.filter(function (c, k) { return SKIP.indexOf(k) < 0; });
+    var F = sec.getAttribute('data-first'), fc = F !== null ? all[+F] : null; /* 11.12: на подстранице первым её кейс */
+    if (fc && list.indexOf(fc) > 0) { list.splice(list.indexOf(fc), 1); list.unshift(fc); }
     var i = 0, cnt = $('.fx-cnt', sec);
     var CHIP = { podbor: 'Подбор персонала', prom: 'Подбор персонала', hr: 'HR-консалтинг' };
     function two(t) { var m = /^(.+?[.!?])\s+(.+)$/.exec(t || ''); return m ? esc(m[1]) + ' <span class="fx-soft">' + esc(m[2]) + '</span>' : esc(t || ''); }
@@ -444,7 +446,7 @@
   var home = document.createElement('div'); home.className = 'bot__home';
   home.innerHTML = '<p class="bot__hi"><span>Здравствуйте</span>Чем можем помочь?</p>' +
     '<button class="bot__card bot__ask" type="button"><span><b>Задать вопрос</b><small>Отвечаем сразу, сложное передаём менеджеру</small></span><svg class="i-chat" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-6l-4 3v-3H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg></button>' +
-    '<a class="bot__card bot__req" href="#zayavka"><span><b>Оставить заявку</b><small>Перезвоним за 30 минут в рабочее время</small></span><svg class="i-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4"/></svg></a>';
+    '<a class="bot__card bot__req" href="' + (document.getElementById('zayavka') ? '#zayavka' : 'index.html#zayavka') + '"><span><b>Оставить заявку</b><small>Перезвоним за 30 минут в рабочее время</small></span><svg class="i-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4"/></svg></a>';
   win.insertBefore(home, win.firstChild); win.insertBefore(bar, win.firstChild);
   var wide = bar.querySelector('.bot__wide');
   function chat(on) { win.classList.toggle('is-chat', on); if (on && inp) inp.focus(); }
