@@ -272,7 +272,7 @@
   if (svc) {
     var sb = $('.nav__btn', svc), tmr = 0;
     var setOpen = function (o) { svc.classList.toggle('is-open', o); sb.setAttribute('aria-expanded', o); };
-    sb.addEventListener('click', function () { setOpen(!svc.classList.contains('is-open')); });
+    sb.addEventListener('click', function (ev) { /* 11.12 стресс-тест */ if (ev.detail && matchMedia('(hover: hover)').matches) { clearTimeout(tmr); setOpen(true); return; } setOpen(!svc.classList.contains('is-open')); });
     svc.addEventListener('mouseenter', function () { clearTimeout(tmr); setOpen(true); });
     svc.addEventListener('mouseleave', function () { tmr = setTimeout(function () { setOpen(false); }, 160); });
     document.addEventListener('click', function (ev) { if (!svc.contains(ev.target)) setOpen(false); });

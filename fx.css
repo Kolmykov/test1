@@ -910,3 +910,13 @@ html:not(:has(#gorod)) .pg-main>section.pg-hero--bare .fx__c{padding-bottom:104p
 .sb-aud__c{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:216px;padding:32px;border-radius:var(--sb-r);background:var(--sb-soft);box-sizing:border-box}
 .sb-aud__t{max-width:520px;font:500 32px/40px Onest,system-ui,sans-serif;letter-spacing:-.02em;color:var(--sb-ink)}
 .sb-aud__d{font:400 18px/26px Onest,system-ui,sans-serif;color:var(--sb-grey)}
+
+/* ===== 11.12 19:30 стресс-тест ===== */
+/* пятна заявки: градиент вместо blur(195px), иначе прокрутка дёргается на всех страницах */
+.fx-drift[data-n="zayavka__glow--light"]{filter:none!important;border-radius:0!important;background:radial-gradient(closest-side,rgba(180,255,110,0.990) 0.0%,rgba(180,255,110,0.840) 31.6%,rgba(180,255,110,0.690) 43.0%,rgba(180,255,110,0.500) 54.4%,rgba(180,255,110,0.310) 65.8%,rgba(180,255,110,0.160) 77.2%,rgba(180,255,110,0.067) 88.6%,rgba(180,255,110,0.000) 100.0%)!important;left:-830px!important;top:50px!important;width:1710px!important;height:1710px!important}
+.fx-drift[data-n="zayavka__glow--brand"]{filter:none!important;border-radius:0!important;background:radial-gradient(closest-side,rgba(79,187,68,0.693) 0.0%,rgba(79,187,68,0.588) 32.8%,rgba(79,187,68,0.483) 44.0%,rgba(79,187,68,0.350) 55.2%,rgba(79,187,68,0.217) 66.4%,rgba(79,187,68,0.112) 77.6%,rgba(79,187,68,0.047) 88.8%,rgba(79,187,68,0.000) 100.0%)!important;left:495px!important;top:-950px!important;width:1740px!important;height:1740px!important}
+/* узкое окно и крупный масштаб браузера: шапка помещается */
+@media (max-width:1100px){.hdr .hdr__ct{display:none}}
+@media (max-width:900px){.hdr .nav{display:none}.hdr .hdr__cta{margin-left:auto}.hdr .hdr__menu{display:inline-flex;margin-left:16px}}
+/* второе предложение первого экрана с новой строки */
+.pg-hero__l .pg-lead .pg-soft{display:block;margin-top:8px}

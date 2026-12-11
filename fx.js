@@ -183,7 +183,7 @@
         lastDays = dd + ' ' + plural(d1, 'день', 'дня', 'дней');
       }
       if (cs === 'Более 5') { cN.textContent = '—'; cU.innerHTML = pm('Назовём в' + NB + 'предложении') + ': для команды считаем отдельно'; lastCost = ''; }
-      else if (!z) { cN.textContent = '—'; cU.innerHTML = pm('Укажите зарплату') + ': покажем вилку стоимости'; lastCost = ''; }
+      else if (z < 10000) { cN.textContent = '—'; cU.innerHTML = pm('Укажите зарплату') + ': покажем вилку стоимости'; lastCost = ''; }
       else {
         var lo = r5k(z * 0.8 * n), hi = r5k(z * 1.2 * n), mln = hi >= 1e6;
         var f = function (v) { return mln ? String(Math.round(v / 1e5) / 10).replace('.', ',') : pfmt(v / 1000); };
@@ -619,7 +619,7 @@
       t.addEventListener('click', function () { pick(k); });
       t.addEventListener('keydown', function (e) {
         var d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
-        if (d) { e.preventDefault(); pick((k + d + tabs.length) % tabs.length, true); }
+        if (d) { e.preventDefault(); pick((k + d + tabs.length) % tabs.length, true); } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); pick(e.key === 'Home' ? 0 : tabs.length - 1, true); }
       });
     });
     pick(0);
