@@ -920,3 +920,144 @@ html:not(:has(#gorod)) .pg-main>section.pg-hero--bare .fx__c{padding-bottom:104p
 @media (max-width:900px){.hdr .nav{display:none}.hdr .hdr__cta{margin-left:auto}.hdr .hdr__menu{display:inline-flex;margin-left:16px}}
 /* второе предложение первого экрана с новой строки */
 .pg-hero__l .pg-lead .pg-soft{display:block;margin-top:8px}
+/* ===== 12.12 подсказка прокрутки в первом экране главной ===== */
+.city .sb-hint{position:absolute;z-index:3;left:50%;bottom:calc(24px * var(--z));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;color:#5E6863;opacity:var(--hint-o,1);transition:opacity 200ms var(--ease-out)}
+.city .sb-hint::before{content:"";position:absolute;z-index:-1;left:-96px;right:-96px;top:-36px;bottom:calc(-24px * var(--z) - 24px);background:radial-gradient(closest-side,var(--bg) 40%,rgba(250,251,248,0))}
+.sb-hint__t{font-family:'Fira Mono',ui-monospace,monospace;font-size:14px;line-height:20px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.sb-hint__l{position:relative;width:1px;height:32px;overflow:hidden}
+.sb-hint__l::after{content:"";position:absolute;inset:0;background:#05140F;transform:scaleY(0);transform-origin:top;animation:sb-hint 1.8s var(--ease-out) infinite}
+@keyframes sb-hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}50.1%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (prefers-reduced-motion: reduce){.sb-hint__l::after{animation:none;transform:none}}
+.city .city__bar{opacity:var(--bar-o,1);transition:opacity 200ms var(--ease-out)}
+@media (prefers-reduced-motion: reduce){.city .city__bar,.city .sb-hint{transition:none}}
+/* ===== 12.12 линия глав: у каждой главы свой отрезок ===== */
+.city .city__bar-tr{display:none}
+.city .city__bar a::after{content:"";position:absolute;left:0;right:.12em;top:calc(25px * var(--z));height:2px;border-radius:2px;background:#429C39;pointer-events:none;transform:scaleX(0);transform-origin:0 50%;transition:transform 300ms var(--ease-out)}
+.city .city__bar a.is-past::after{transform-origin:100% 50%}
+.city .city__bar a.is-on::after{transform:scaleX(1)}
+@media (prefers-reduced-motion: reduce){.city .city__bar a::after{transition:none}}
+/* ===== 12.12 поля страницы: шапка сверху и подвал снизу симметричны ===== */
+:root{--hdr:80px}
+.fx.fx--footer{height:728px!important}
+/* ===== 12.12 подчёркивание: линия выезжает слева и уходит вправо ===== */
+.hdr .nav>a::after,.hdr .nav__btn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--green);pointer-events:none;transform:scaleX(0);transform-origin:100% 50%;transition:transform 300ms var(--ease-out)}
+.hdr .nav__btn::after{right:20px}
+.hdr .nav>a:hover::after,.hdr .nav>a:focus-visible::after,.hdr .nav>a[aria-current]::after,.hdr .nav__btn:hover::after,.hdr .nav__btn:focus-visible::after,.hdr .nav__btn[data-on]::after,.hdr .nav__svc.is-open .nav__btn::after{transform:scaleX(1);transform-origin:0 50%}
+a.fx-link,.hdr__ct .mail{text-decoration:none!important}
+a.fx-link>.ul,.hdr__ct .mail>.ul{padding-bottom:var(--ul-off,2px);background:linear-gradient(var(--ul,var(--fx-acc)),var(--ul,var(--fx-acc))) no-repeat 100% 100%/0 var(--ul-w,2px);transition:background-size 300ms var(--ease-out)}
+a.fx-link:hover>.ul,a.fx-link:focus-visible>.ul,.hdr__ct .mail:hover>.ul,.hdr__ct .mail:focus-visible>.ul{background-size:100% var(--ul-w,2px);background-position:0 100%}
+.hdr__ct .mail{--ul-w:1px;--ul-off:1px}
+.fx--zayavka a.fx-link{--ul:var(--fx-page)}
+a.fx-link[data-n="link-hint__link"]>.ul{--ul-w:1px;--ul-off:0px;background:linear-gradient(var(--fx-acc),var(--fx-acc)) no-repeat 100% 100%/0 1px,linear-gradient(var(--fx-ink),var(--fx-ink)) no-repeat 0 100%/100% 1px}
+a.fx-link[data-n="link-hint__link"]:hover>.ul,a.fx-link[data-n="link-hint__link"]:focus-visible>.ul{background-size:100% 1px,100% 1px;background-position:0 100%,0 100%}
+@media (prefers-reduced-motion: reduce){.hdr .nav>a::after,.hdr .nav__btn::after,a.fx-link>.ul,.hdr__ct .mail>.ul{transition:none}}
+/* ===== 12.12 поля листов: 80 до первой строки и 80 после последнего блока ===== */
+/* листы-кадры с заголовком: было 55 */
+html .fx-main>section.fx--kejsy,html .fx-main>section.fx--zayavka,html .fx-main>section.fx--novosti,html .fx-main>section.fx--vakansii{padding-top:25px!important}
+/* листы-кадры с подписью: было 99–102, содержимое поднимается, низ листа подтягивается на столько же */
+html .fx-main>section.fx--sezon>.fx__c{margin-top:-19px}
+html .fx-main>section.fx--sezon{padding-bottom:21px!important}
+html .fx-main>section.fx--cifry>.fx__c{margin-top:-22px}
+html .fx-main>section.fx--cifry{padding-bottom:18px!important}
+html .fx-main>section.fx--obyazannosti>.fx__c{margin-top:-22px}
+html .fx-main>section.fx--obyazannosti{padding-bottom:14px!important}
+html .fx-main>section.fx--kuda>.fx__c{margin-top:-3px}
+html .fx-main>section.fx--kuda{padding-bottom:21px!important}
+/* подвал: было 102 */
+html .fx.fx--footer{height:706px!important}
+html .fx.fx--footer>.fx__c{margin-top:-22px;height:728px}
+/* листы в потоке: заголовок был 71, подпись 102, вводка 63 и 86 */
+html .pg-sec .fx__c{padding-top:66px}
+html .pg-sec--nums .fx__c{padding-top:58px}
+html .pg-sec--nlead .fx__c{padding-top:74px}
+html .pg-sec--logos .fx__c,html .pg-form .fx__c{padding-top:74px}
+html .pg-main .fx--raschet>.fx__c{padding-top:65px;padding-bottom:80px}
+/* низ листов в потоке: было 96 */
+html:not(:has(#gorod)) body .pg-main>section.pg .fx__c,html:not(:has(#gorod)) body .pg-main>section.pg-hero .fx__c,html:not(:has(#gorod)) body .pg-main>section.pg-hero--bare .fx__c{padding-bottom:120px}
+html:not(:has(#gorod)) body .pg-main>section.pg-sec--logos .fx__c{padding-bottom:108px}
+/* ===== 12.12 иконки направлений: один набор, поле 56 ===== */
+html .pg-dir__ic{margin:-4px 0 0 -6px}
+/* ===== 12.12 наведение только на кликабельном ===== */
+html .fx-mrow:has(+ .fx-mrow.pg-mrow--static:hover)::after{opacity:1}
+html .fx-mrow.pg-mrow--static,html .fx-mrow.pg-mrow--static *{cursor:default}
+/* ===== 12.12 фигуры направлений на главной ===== */
+html .fx-dirs__img[data-figs]{background:linear-gradient(135deg,#F6F6F5,#EBECEA)}
+html .fx-dirs__fig{position:absolute;inset:0;width:100%;height:100%;display:block}
+html .fx-dirs__marks i{position:absolute;width:20px;height:20px;border:0 solid rgba(5,20,15,.28)}
+html .fx-dirs__marks i:nth-child(1){left:120px;top:56px;border-left-width:1px;border-top-width:1px}
+html .fx-dirs__marks i:nth-child(2){right:120px;top:56px;border-right-width:1px;border-top-width:1px}
+html .fx-dirs__marks i:nth-child(3){left:120px;bottom:56px;border-left-width:1px;border-bottom-width:1px}
+html .fx-dirs__marks i:nth-child(4){right:120px;bottom:56px;border-right-width:1px;border-bottom-width:1px}
+/* ===== 12.12 стрелка раскрытого пункта смотрит вверх ===== */
+html .fx-dir__ico svg,html .pg-q__go svg{transition:transform 300ms var(--ease-out)}
+html .fx-dir.is-open .fx-dir__ico svg{transform:rotate(180deg)}
+html .fx .pg-q[open]>summary .pg-q__go svg,html .fx .pg-ex[open]>summary .pg-q__go svg{transform:rotate(180deg)!important}
+@media (prefers-reduced-motion: reduce){html .fx-dir__ico svg,html .pg-q__go svg{transition:none}}
+/* ===== 12.12 подписи глав: три варианта по ?bar= ===== */
+/* общее для трёх: Onest вместо моно, без прописных, без точки */
+html[data-bar] .city .city__bar a{position:relative;left:auto;display:flex;align-items:center;font:500 calc(16px * var(--z))/calc(20px * var(--z)) 'Onest',system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--fx-mut);transition:color 200ms var(--ease-out)}
+html[data-bar] .city .city__bar a.is-on,html[data-bar] .city .city__bar a.is-hover,html[data-bar] .city .city__bar a:hover{color:var(--fx-ink)}
+html[data-bar] .city .city__bar a .dot7{display:none}
+html[data-bar] .city .city__bar a .mono{font:inherit;letter-spacing:0;text-transform:none}
+html[data-bar] .city .city__bar a:focus-visible{outline:2px solid var(--fx-ink);outline-offset:2px}
+html[data-bar] .city .city__bar-in{display:flex;align-items:center;width:max-content;margin:0 auto}
+/* середина полосы на высоте середины кнопки чата (52 от низа экрана) */
+html[data-bar^="capsule"] .city .city__bar{height:calc(48px * var(--z));bottom:calc(52px - 24px * var(--z))}
+/* белая подложка низа сцены стоит там же, где сейчас (верх на 55z + 32 от низа экрана, низ у края): сцена не бледнеет раньше */
+html[data-bar^="capsule"] .city .city__bar::before{top:calc(20px - 31px * var(--z));bottom:calc(24px * var(--z) - 52px)}
+/* 1. капсула с бегунком: тихий бегунок (зелёный 12 %, как своё сообщение в чате), текст чёрный */
+html[data-bar^="capsule"] .city .city__bar-in{position:relative;height:100%;padding:0 calc(4px * var(--z));border-radius:999px;background:#FFFFFF;box-shadow:0 2px 6px rgba(5,20,15,.05),0 10px 28px -4px rgba(5,20,15,.08)}
+html[data-bar^="capsule"] .city .city__bar a{z-index:1;height:calc(40px * var(--z));padding:0 calc(20px * var(--z));border-radius:999px}
+html[data-bar^="capsule"] .city .city__bar a::after{display:none}
+html[data-bar^="capsule"] .city .city__bar-tr{display:block;left:0;top:calc(4px * var(--z));width:var(--tw,0px);height:calc(40px * var(--z));border-radius:999px;background:rgba(66,156,57,.12);transform:translateX(var(--tx,0px));transition:transform 450ms var(--ease-out),width 450ms var(--ease-out)}
+html[data-bar^="capsule"] .city .city__bar-tr b{display:none}
+/* 2. та же капсула, бегунок зелёный с белым текстом, как выбранный чип калькулятора */
+html[data-bar="capsule-green"] .city .city__bar a.is-on,html[data-bar="capsule-green"] .city .city__bar a.is-on:hover{color:#FFFFFF}
+html[data-bar="capsule-green"] .city .city__bar-tr{background:#429C39}
+/* 3. как меню в шапке */
+html[data-bar="menu"] .city .city__bar-in{gap:calc(40px * var(--z));height:100%;align-items:flex-start}
+html[data-bar="menu"] .city .city__bar a::after{right:0;top:calc(26px * var(--z))}
+@media (prefers-reduced-motion: reduce){html[data-bar] .city .city__bar a,html[data-bar^="capsule"] .city .city__bar-tr{transition:none}}
+/* ===== 12.12 фигуры на местах картинок Городка: плитки «О компании», маршруты шагов ===== */
+html .sb-fig{position:absolute;inset:0;width:100%;height:100%;display:block}
+html .sb-route__pic[data-fig]{position:relative;background:linear-gradient(135deg,#F6F6F5,#EBECEA)}
+html [data-fig] .fx-dirs__marks i{width:16px;height:16px}
+html [data-fig] .fx-dirs__marks i:nth-child(1){left:20%;top:12%}
+html [data-fig] .fx-dirs__marks i:nth-child(2){right:20%;top:12%}
+html [data-fig] .fx-dirs__marks i:nth-child(3){left:20%;bottom:12%}
+html [data-fig] .fx-dirs__marks i:nth-child(4){right:20%;bottom:12%}
+html .sb-link__pic[data-fig] .sb-fig{transition:transform 400ms var(--sb-ease)}
+html .sb-link:hover .sb-link__pic[data-fig] .sb-fig,html .sb-link:focus-visible .sb-link__pic[data-fig] .sb-fig{transform:scale(1.06)}
+@media (prefers-reduced-motion: reduce){html .sb-link__pic[data-fig] .sb-fig{transition:none}}
+/* ===== 12.12 текст шага маршрута шириной с картинку маршрута ===== */
+html .sb-route__step{max-width:480px}
+/* ===== 12.12 «Что делает SPS», «Вопросы», плитки «О компании»: выравнивание и раскрытие ===== */
+html #napravleniya .fx-lead-r{left:668px;right:auto}
+html #novosti [data-n="lead"],html #vakansii [data-n="lead"]{left:668px!important;right:auto!important;text-align:left!important}
+html #napravleniya .fx-dirs__img{height:531px!important}
+html #napravleniya .fx-dir__in::before{content:"";float:left;width:0;height:175px}
+html:has(#gorod) body main>section#napravleniya.fx{padding-bottom:60px!important}
+html .fx .pg-q__a{margin:0 0 32px!important;max-width:644px;color:var(--fx-ink)}
+html .fx details.is-moving{overflow:hidden}
+html .fx .pg-q.is-closing[open]>summary .pg-q__go svg,html .fx .pg-ex.is-closing[open]>summary .pg-q__go svg{transform:rotate(0deg)!important}
+html .fx .pg-q.is-closing[open] .pg-q__go,html .fx .pg-ex.is-closing[open] .pg-q__go{color:var(--fx-mut)}
+html .sb-link__pic[data-fig]{background:#FFFFFF}
+html body .fx.fx--footer{height:721px!important}
+html body .fx.fx--footer>.fx__c{height:743px}
+html body .fx.fx--footer::before{content:"";position:absolute;left:0;right:0;top:0;height:565px;border-radius:40px;background:#FFFFFF;box-shadow:0 12px 32px -12px rgba(30,36,28,.14)}
+html body .fx.fx--footer [data-n="footer__bottom"]>[data-n="footer__line"]{display:none}
+html body .fx.fx--footer [data-n="footer__logo"]{top:635px!important}
+/* ===== 12.12 фигуры: шаги маршрута, кейсы, первые экраны разделов ===== */
+html .sb-route--figs .sb-route__step{align-self:center}
+html .sb-route--figs .sb-route__pic{align-self:center}
+html .sb-route--figs .sb-route__pic--l{grid-column:1;justify-self:end}
+html .sb-route--figs .sb-route__pic--r{grid-column:2;justify-self:start}
+html [data-case-fig]{height:571px!important;border-radius:32px;overflow:hidden;background:linear-gradient(135deg,#F6F6F5,#EBECEA)}
+html .fx-cstep__b{text-wrap:balance}
+html [data-case-fig],html:has(#gorod) [data-n="case__img"][data-case-fig]{background-size:100% 100%!important;background-repeat:no-repeat!important}
+html .pg-figure{position:relative;width:644px;height:483px;border-radius:32px;overflow:hidden;background:linear-gradient(135deg,#F6F6F5,#EBECEA)}
+html .pg-figure[data-fig] .fx-dirs__marks i{width:20px;height:20px}
+html .pg-figure[data-fig] .fx-dirs__marks i:nth-child(1){left:120px;top:56px}
+html .pg-figure[data-fig] .fx-dirs__marks i:nth-child(2){right:120px;top:56px}
+html .pg-figure[data-fig] .fx-dirs__marks i:nth-child(3){left:120px;bottom:56px}
+html .pg-figure[data-fig] .fx-dirs__marks i:nth-child(4){right:120px;bottom:56px}

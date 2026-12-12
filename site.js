@@ -88,6 +88,7 @@
     function fit(cx, cy, w, h) { var vw = Math.max(w, h * W / H); return { x: cx - vw / 2, y: cy - vw * H / W / 2, w: vw }; }
     // подписи шкалы стоят с ровным шагом, заливка доходит до правого края активной подписи
     var barIn = $('.city__bar-in', city), ends = [];
+    /* 12.12 линия глав */ // линия под текущей главой рисуется в CSS; здесь только сторона, с которой она уходит и приходит
     function barEnds() {
       if (!barIn) return; if (barIn.dataset.ends) { ends = barIn.dataset.ends.split(",").map(Number); return; } var r0 = barIn.getBoundingClientRect(), w = r0.width || 1; ends = [];
       for (var n = 0; n < barA.length; n++) ends.push((barA[n].getBoundingClientRect().right - r0.left) / w);
@@ -170,6 +171,7 @@
       barFill.style.width = (Math.min(1, Math.max(e0 ? e0[0] : 1 / AN.length, f)) * 100).toFixed(2) + '%';
       var act = k < AN.length - 1 && st.u > (AN[k] + AN[k + 1]) / 2 ? k + 1 : k;
       barA.forEach(function (a, n) { a.classList.toggle('is-on', n === act); if (n === act) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
+      barA.forEach(function (a, n) { if (n !== act) a.classList.toggle('is-past', n < act); });
       var ho = st.tags > 0.5; if (ho !== heroOn) { heroOn = ho; city.classList.toggle('is-hero', ho); if (!ho) { hl(-1); barA.forEach(function (a) { a.classList.remove('is-hover'); }); } }
       var fo = st.fin > 0.5; if (fo !== finOn) { finOn = fo; city.classList.toggle('is-fin', fo); if (!fo) hl(-1); marks.forEach(function (m) { m.querySelector('.mark__lab').tabIndex = fo ? 0 : -1; }); }
       marks.forEach(function (m) { m.querySelector('.mark__lab').style.opacity = st.fin; });
@@ -524,3 +526,24 @@
     ta.addEventListener('input', grow);
   });
 })();
+
+// ===== 12.12 подписи глав: варианты по ?bar= =====
+(function () {
+  var m = /[?&]bar=(capsule|capsule-green|menu)(&|$)/.exec(location.search); if (!m) return;
+  document.documentElement.setAttribute('data-bar', m[1]);
+  var inn = document.querySelector('.city .city__bar-in'); if (!inn || m[1] === 'menu') return;
+  var tr = inn.querySelector('.city__bar-tr'), was = null;
+  // бегунок встаёт под текущую главу; первый раз и при смене ширины окна без движения
+  function place(jump) {
+    var a = inn.querySelector('a.is-on'); if (!a || !tr) return;
+    if (jump === true || was === null) tr.style.transition = 'none';
+    inn.style.setProperty('--tx', a.offsetLeft + 'px'); inn.style.setProperty('--tw', a.offsetWidth + 'px');
+    if (jump === true || was === null) { tr.offsetWidth; tr.style.transition = ''; }
+    was = a;
+  }
+  new MutationObserver(function () { if (inn.querySelector('a.is-on') !== was) place(); }).observe(inn, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('resize', function () { place(true); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(true); });
+  place(true);
+})();
+// ===== /12.12 подписи глав =====

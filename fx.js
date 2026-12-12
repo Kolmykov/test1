@@ -73,6 +73,7 @@
     var F = sec.getAttribute('data-first'), fc = F !== null ? all[+F] : null; /* 11.12: на подстранице первым её кейс */
     if (fc && list.indexOf(fc) > 0) { list.splice(list.indexOf(fc), 1); list.unshift(fc); }
     var i = 0, cnt = $('.fx-cnt', sec);
+    if (list.length) sec.setAttribute('data-case-k', all.indexOf(list[0])); /* 12.12: фигура кейса (figury.js) */
     var CHIP = { podbor: 'Подбор персонала', prom: 'Подбор персонала', hr: 'HR-консалтинг' };
     function two(t) { var m = /^(.+?[.!?])\s+(.+)$/.exec(t || ''); return m ? esc(m[1]) + ' <span class="fx-soft">' + esc(m[2]) + '</span>' : esc(t || ''); }
     function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -102,6 +103,7 @@
     }
     function fill() {
       var c = list[i];
+      sec.setAttribute('data-case-k', all.indexOf(c));
       if (TAGS) { var dd = c.ind || c.dir; $('.c-dir', sec).textContent = dd.charAt(0).toUpperCase() + dd.slice(1); }
       else $('.c-dir', sec).innerHTML = esc(c.dir) + (c.ind ? ' <span style="color:#5E6863">' + esc(c.ind) + '</span>' : '');
       $('.c-q', sec).textContent = c.q;
@@ -679,3 +681,65 @@
   addEventListener('load', function () { geo(); upd(); });
   if (!RM) addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
 })();
+
+/* ===== 12.12 подсказка прокрутки в первом экране главной ===== */
+(function () {
+  var hero = document.querySelector('.city__hero'); if (!hero) return;
+  var h = document.createElement('div'); h.className = 'sb-hint'; h.setAttribute('aria-hidden', 'true');
+  h.innerHTML = '<span class="sb-hint__t">Листайте</span><span class="sb-hint__l"></span>';
+  var bar0 = document.querySelector('.city .city__bar'); (bar0 ? bar0.parentNode : hero).appendChild(h);
+  var raf = 0, bar = document.querySelector('.city .city__bar');
+  function upd() {
+    raf = 0; var o = Math.max(0, 1 - scrollY / 160); h.style.setProperty('--hint-o', o.toFixed(3)); h.style.visibility = o ? '' : 'hidden';
+    if (bar) { var b = Math.min(1, Math.max(0, (scrollY - 40) / 160)); bar.style.setProperty('--bar-o', b.toFixed(3)); bar.style.visibility = b ? '' : 'hidden'; }
+  }
+  addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  upd();
+})();
+// ===== 12.12 ответы на вопросы: плавное раскрытие =====
+(function () {
+  var items = [].slice.call(document.querySelectorAll('details.pg-q, details.pg-ex'));
+  if (!items.length) return;
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches, EASE = 'cubic-bezier(.22,1,.36,1)';
+  function h(d) { return parseFloat(getComputedStyle(d).height); }
+  function stop(d) { if (d._a) { d._a.forEach(function (x) { x.cancel(); }); d._a = null; } d.classList.remove('is-moving', 'is-closing'); }
+  function run(d, from, to, ms, done) {
+    d.classList.add('is-moving');
+    var a = d.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: ms, easing: EASE });
+    d._a = [a];
+    a.onfinish = function () { d._a = null; d.classList.remove('is-moving', 'is-closing'); if (done) done(); };
+    return a;
+  }
+  function open(d) {
+    stop(d); if (d.open) return;
+    var a = h(d); d.open = true; var b = h(d);
+    if (RM || !d.animate) return;
+    run(d, a, b, 450);
+    [].forEach.call(d.children, function (c) {
+      if (c.tagName === 'SUMMARY') return;
+      d._a.push(c.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 450, delay: 60, easing: EASE, fill: 'backwards' }));
+    });
+  }
+  function close(d) {
+    stop(d); if (!d.open) return;
+    if (RM || !d.animate) { d.open = false; return; }
+    var b = h(d); d.open = false; var a = h(d); d.open = true;
+    d.classList.add('is-closing');
+    run(d, b, a, 300, function () { d.open = false; });
+    [].forEach.call(d.children, function (c) {
+      if (c.tagName !== 'SUMMARY') d._a.push(c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: 'ease-out', fill: 'forwards' }));
+    });
+  }
+  items.forEach(function (d) {
+    var s = d.querySelector('summary'); if (!s) return;
+    s.addEventListener('click', function (e) {
+      e.preventDefault();
+      var closing = d.classList.contains('is-closing');
+      if (d.open && !closing) { close(d); return; }
+      if (d.classList.contains('pg-q') && d.parentNode) [].forEach.call(d.parentNode.children, function (o) { if (o !== d && o.open) close(o); });
+      if (closing) { stop(d); return; }
+      open(d);
+    });
+  });
+})();
+// ===== /12.12 ответы на вопросы =====
