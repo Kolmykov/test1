@@ -71,17 +71,167 @@
     var pin = $('.city__pin', city), world = $('.world', city), town = $('.w-town', city);
     var ins = $$('.w-in', city), cases = $$('.city__case[data-i]', city), fin = $('.city__fin', city);
     var hero = $('.city__hero', city), more = $('.more', city), moreFin = $('.more--fin', city), tags = $$('.tagpos', city);
-    var line = $('.w-fin .ln', city), place = $('.w-fin .pl', city);
+    var line = $('.w-fin .ln', city), place = $('.w-fin .pl', city), finSvg = $('.w-fin', city), finOff = null, plab = $('.placepos', city);
     var pres = $$('.w-pre', city), marks = $$('.markpos', city), barA = $$('.city__bar a', city), barFill = $('.city__bar-tr b', city);
-    var hits = $$('.w-veil .hit', city), hole = $('.w-veil .hole', city), veil = $('.w-veil .veil', city), finOn = false, heroOn = false;
+    var hits = $$('.w-veil .hit', city), veil = $('.w-vbg', city), finOn = false, heroOn = false;
     // по остановке на каждое здание: наезд → пауза → отъезд над городом → следующий наезд; в конце отъезд к пустому месту
-    var N = ins.length, SEG = [{ k: 'hold', v: 'hero', len: 0.35 }, { k: 'in', a: 'hero', b: 's0', i: 0, len: 1.3 }, { k: 'hold', v: 's0', i: 0, len: 0.9 }];
-    for (var n = 1; n < N; n++) SEG.push({ k: 'out', a: 's' + (n - 1), b: 'ov', i: n - 1, len: 0.7 }, { k: 'in', a: 'ov', b: 's' + n, i: n, len: 0.8 }, { k: 'hold', v: 's' + n, i: n, len: 0.9 });
-    SEG.push({ k: 'fin', a: 's' + (N - 1), b: 'fin', i: N - 1, len: 1.3 }, { k: 'hold', v: 'fin', len: 1.0 });
+    // 12.12 единый 3D-городок. Остановка у здания: оболочка растворяется сверху вниз (кадры идут по прокрутке), внутри люди SPS
+    // делают работу, на выходе здание собирается обратно. Кадры: 0–9 раскрытие, 21 «стало», 22–27 сборка поверх «стало», дальше 2, 1, 0.
+    // 12.12 v7.58: работа внутри здания идёт не по прокрутке, а по времени: NK шагов с ровной скоростью, около 2 секунд.
+    // Шаг ролика — вырезка той части кадра, где что-то движется, поверх кадра «стало».
+    // Раскрытие и сборка идут по прокрутке; между их кадрами плавный переход, поэтому они идут с частотой экрана.
+    var NO = 10, NW = 12, NC = 6, NF = NO + NW + NC, F1 = NO + NW - 1, NK = 72, CL = [F1];
+    (function () { for (var q = 0; q < NC; q++) CL.push(NO + NW + q); CL.push(2, 1, 0); })();
+    var FLY = 0.5, OPEN0 = 0.56, WORKF = 0.7, STOPF = 0.8;
+    var N = ins.length, SEG = [{ k: 'hold', v: 'hero', len: 0.2 }, { k: 'in', a: 'hero', b: 's0', i: 0, len: 0.9 }, { k: 'hold', v: 's0', i: 0, len: 0.6 }];
+    for (var n = 1; n < N; n++) SEG.push({ k: 'out', a: 's' + (n - 1), b: 'ov', i: n - 1, len: 0.45 }, { k: 'in', a: 'ov', b: 's' + n, i: n, len: 0.7 }, { k: 'hold', v: 's' + n, i: n, len: 0.6 });
+    SEG.push({ k: 'fin', a: 's' + (N - 1), b: 'fin', i: N - 1, len: 0.9 }, { k: 'hold', v: 'fin', len: 0.5 });
     var TOTAL = SEG.reduce(function (s, x) { return s + x.len; }, 0);
-    // опорные точки шкалы: начало, середина паузы каждой остановки, середина финала; конец паузы остановки = здание получает отметку
-    var AN = [0], HE = [];
-    (function () { var acc = 0; SEG.forEach(function (g) { if (g.k === 'hold' && g.v !== 'hero') { AN.push(acc + g.len / 2); if (g.i !== undefined) HE[g.i] = acc + g.len; } acc += g.len; }); })();
+    // опорные точки: первый экран, остановка у каждого здания (работа сделана, текст на месте), середина финала
+    var AN = [0], HE = [], IN0 = [], HS = [];
+    (function () { var acc = 0; SEG.forEach(function (g) { if (g.k === 'hold' && g.v !== 'hero') { AN.push(acc + g.len * (g.i !== undefined ? STOPF : 0.5)); if (g.i !== undefined) { HS[g.i] = acc; HE[g.i] = acc + g.len; } } if (g.k === 'in') IN0[g.i] = acc; acc += g.len; }); })();
+    // кадры зданий: грузятся, когда до здания около одной остановки; далёкие отпускаем, чтобы не держать память
+    // 12.12 оптимизация: кадр хранится распакованным (ImageBitmap). Иначе браузер выбрасывает распакованные картинки из кэша
+    // и распаковывает их заново прямо в момент отрисовки, в главном потоке: отсюда рывки при раскрытии здания.
+    var zero = function (v) { return ins.map(function () { return v; }); };
+    var fr = ins.map(function () { return []; }), cr = ins.map(function () { return []; }), asked = zero(false), askedC = zero(false), gen = zero(0), genC = zero(0);
+    var g2 = ins.map(function (c) { return c.getContext('2d', { alpha: false }); }), last = zero(''), lastW = zero(false);
+    var cur = zero(0), rew = zero(false), uPrev = 0, foc = 0;
+    var RA = ins.map(function (c) { return [+c.dataset.x, +c.dataset.y, 1920 * +c.dataset.k]; }), RB = ins.map(function (c) { return c.dataset.in.split(',').map(Number); }), RC = ins.map(function (c) { return c.dataset.c.split(',').map(Number); });
+    var BMP = typeof createImageBitmap === 'function', townB = null;
+    var cuts = $$('.w-cut', city), loaded = document.readyState === 'complete';
+    // Распаковка не должна попадать в кадры прокрутки. С сервера: картинка читается как файл и распаковывается в фоновом потоке.
+    // С диска (file://) чтение файлом запрещено: распаковываем по одному кадру в свободное время между кадрами (вырезки мелкие, их по две).
+    var HTTP = /^https?:$/.test(location.protocol) && typeof fetch === 'function', queue = [], busy = 0;
+    var idle = window.requestIdleCallback ? function (fn) { requestIdleCallback(fn, { timeout: 120 }); } : function (fn) { setTimeout(fn, 24); };
+    function live(j) { return j.c ? askedC[j.i] && genC[j.i] === j.g : asked[j.i] && gen[j.i] === j.g; }
+    function pick() {                                                              // первым идёт то, что понадобится раньше: ближнее здание, по порядку показа
+      var b = -1, bk = 1e9; for (var n = 0; n < queue.length; n++) { var k = queue[n].p + 3 * Math.abs(queue[n].i - foc); if (k < bk) { bk = k; b = n; } }
+      return b < 0 ? null : queue.splice(b, 1)[0];
+    }
+    function pump() {
+      while (queue.length) {
+        var j = pick(); if (!live(j)) continue;
+        if (busy >= (HTTP ? 4 : j.c ? 2 : 1)) { queue.unshift(j); break; }
+        (function (j) {
+          busy++;
+          var done = function () { busy--; if (HTTP) pump(); else idle(pump); };
+          var put = function (src) { if (!live(j)) { if (src && src.close) src.close(); } else if (src) { (j.c ? cr : fr)[j.i][j.f] = { s: src, k: (j.c ? 'w' : '') + j.i + '-' + j.f }; if (!j.c) { last[j.i] = ''; lastW[j.i] = false; } req(); } done(); };
+          var url = 'img/t3/' + (j.c ? 'w' : 's') + j.i + '-' + (j.f < 10 ? '0' : '') + j.f + '.webp';
+          var byImg = function () {
+            var im = new Image(); im.decoding = 'async';
+            im.onload = function () { if (BMP) createImageBitmap(im).then(put, function () { put(im); }); else if (im.decode) im.decode().then(function () { put(im); }, function () { put(im); }); else put(im); };
+            im.onerror = function () { put(null); }; im.src = url;
+          };
+          if (HTTP && BMP) fetch(url).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(createImageBitmap).then(put, byImg); else byImg();
+        })(j);
+      }
+    }
+    function ask(i, back) {
+      if (asked[i]) return; asked[i] = true; var my = ++gen[i], f, add = function (f, p) { queue.push({ i: i, f: f, g: my, p: p }); };
+      if (back) { add(0, 0); add(1, 0); add(2, 0); for (f = NF - 1; f >= F1; f--) add(f, 0); for (f = NO - 1; f > 2; f--) add(f, 1); }   // сначала те кадры, что понадобятся первыми
+      else { for (f = 0; f < NO; f++) add(f, 0); add(F1, 0.5); for (f = F1 + 1; f < NF; f++) add(f, 2); }
+      pump();
+    }
+    function askC(i, back) {                                                       // ролик работы: вырезки, только у ближнего здания
+      if (askedC[i]) return; askedC[i] = true; var my = ++genC[i], k;
+      if (back) for (k = NK - 1; k >= 0; k--) queue.push({ i: i, f: k, g: my, p: 1.5, c: 1 }); else for (k = 0; k < NK; k++) queue.push({ i: i, f: k, g: my, p: 1, c: 1 });
+      pump();
+    }
+    function free(a) { a.forEach(function (o) { if (o && o.s.close) o.s.close(); }); }
+    function drop(i) { if (!asked[i]) return; asked[i] = false; free(fr[i]); fr[i] = []; last[i] = ''; lastW[i] = false; }
+    function dropC(i) { if (!askedC[i]) return; askedC[i] = false; free(cr[i]); cr[i] = []; lastW[i] = false; }
+    function need(u) {
+      if (!loaded) return;
+      var bd = 1e9;
+      for (var i = 0; i < N; i++) {
+        var d0 = IN0[i] - u, d1 = u - HE[i], d = Math.max(d0, d1, 0); if (d < bd) { bd = d; foc = i; }
+        if (d0 < 1.0 && d1 < 1.1) ask(i, d1 > 0); else if (d0 > 1.6 || d1 > 1.2) drop(i);   // в памяти не больше двух зданий: текущее и следующее по ходу
+        if (d0 < 0.3 && d1 < 0.25) askC(i, d1 > 0); else if (d0 > 0.5 || d1 > 0.3) dropC(i);
+      }
+    }
+    function near(i, f) { if (fr[i][f]) return fr[i][f]; for (var d = 1; d < 4; d++) { if (fr[i][f - d]) return fr[i][f - d]; if (fr[i][f + d]) return fr[i][f + d]; } return null; }
+    // окно камеры кадра раскрытия (как в рендере): от здания целиком к комнате крупно. Камера без перспективы, поэтому
+    // кадр с одним окном точно переводится в другое окно сдвигом и масштабом: так получаем промежуточные положения между кадрами.
+    function viewAt(i, fo) { var A = RA[i], B = RB[i], w = A[2] * Math.pow(B[2] / A[2], sm(0.15, 1, fo / (NO - 1))), r = (w - A[2]) / (B[2] - A[2]); return [A[0] + (B[0] - A[0]) * r, A[1] + (B[1] - A[1]) * r, w]; }
+    function foOf(f) { return f < NO ? f : f === F1 ? NO - 1 : NO - 2 - (f - NO - NW); }
+    function under(i, c, g) {                                                      // вырезка города под кадром: соседи гаснут ровно, без прямоугольника
+      var ts = townB || town; if (!townB && (!town.complete || !town.naturalWidth)) return false;
+      var d = c.dataset, q = (townB ? townB.width : town.naturalWidth) / 2400, w = 1920 * +d.k;
+      g.globalAlpha = 1; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(ts, (+d.x + 320) * q, (+d.y + 135) * q, w * q, w * 9 / 16 * q, 0, 0, c.width, c.height); return true;
+    }
+    function log(i, key) { last[i] = key; if (window.__tl) window.__tl.push([performance.now(), i, key]); }
+    // раскрытие (cl = 0) и сборка (cl = 1): pos от 0 до 9, дробная часть — переход между соседними кадрами
+    function paintSeq(i, pos, cl, a) {
+      var lo = Math.min(NO - 1, Math.floor(pos)), tau = pos - lo; if (lo >= NO - 1 || tau < 0.03) tau = 0; else if (tau > 0.97) { lo++; tau = 0; }
+      var fa = cl ? CL[lo] : lo, oa = near(i, fa), ob = tau ? fr[i][cl ? CL[lo + 1] : lo + 1] : null; if (!oa) return false;
+      if (!ob || oa !== fr[i][fa]) tau = 0;
+      var c = ins[i], g = g2[i], W = c.width, H = c.height, key = (cl ? 'c' : 'o') + oa.k + '|' + (tau ? Math.round(tau * 32) : 0) + '|' + (a >= 0.999 ? 1 : a.toFixed(2)); if (last[i] === key) return true;
+      if (a < 0.999 && !under(i, c, g)) return false;
+      if (!tau) { g.globalAlpha = a; g.drawImage(oa.s, 0, 0, W, H); }
+      else {
+        var v = viewAt(i, cl ? NO - 1 - pos : pos), wide = cl ? ob : oa, nar = cl ? oa : ob, fw = cl ? NO - 2 - lo : lo, fn = cl ? NO - 1 - lo : lo + 1;
+        var put = function (o, fo, al) { var q = viewAt(i, fo), z = q[2] / v[2]; g.globalAlpha = al; g.drawImage(o.s, (q[0] - v[0]) / v[2] * W, (q[1] - v[1]) / (v[2] * 9 / 16) * H, z * W, z * H); };
+        if (a >= 0.999) { g.globalAlpha = 1; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); }
+        put(wide, fw, a); put(nar, fn, a * (cl ? 1 - tau : tau));                  // широкий кадр закрывает холст целиком, узкий ложится поверх своей долей
+      }
+      g.globalAlpha = 1; lastW[i] = false; log(i, key); return true;
+    }
+    // работа внутри здания: k от 0 («было») до NK («стало»); кадр «стало» целиком, поверх вырезка шага.
+    // Шаги не смешиваем: два положения человека в одном кадре дают двоение. Вместо этого каждый шаг стоит ровно PER кадров экрана.
+    function paintWork(i, k, a) {
+      var lo = Math.floor(k + 1e-6), base = fr[i][F1]; if (lo >= NK || a < 0.999) return paintSeq(i, lo >= NK / 2 ? 0 : NO - 1, lo >= NK / 2 ? 1 : 0, a);
+      var c0 = cr[i][lo];
+      if (!base || !c0) { if (lastW[i]) return true; return paintSeq(i, NO - 1, 0, a); }   // вырезки ещё не пришли: стоит кадр «было»
+      if (last[i] === c0.k) return true;
+      var c = ins[i], g = g2[i], R = RC[i], sx = c.width / 1600, sy = c.height / 900;
+      g.globalAlpha = 1; if (!lastW[i]) g.drawImage(base.s, 0, 0, c.width, c.height);
+      g.drawImage(c0.s, R[0] * sx, R[1] * sy, (R[2] - R[0]) * sx, (R[3] - R[1]) * sy);
+      lastW[i] = true; log(i, c0.k); return true;
+    }
+    // частота экрана: шаг ролика держится целое число кадров, тогда ход ровный (60 Гц: 30 шагов в секунду, 144 Гц: 36, 120 Гц: 40)
+    var HZ = 60, PER = 2;
+    (function () { var d = [], l = 0; (function t(now) { if (l && now - l < 50) d.push(now - l); l = now; if (d.length < 40) requestAnimationFrame(t); else { d.sort(function (x, y) { return x - y; }); HZ = 1000 / d[20]; PER = Math.max(1, Math.round(HZ / 36)); } })(0); })();
+    function adv(i, d) {                                                            // вперёд ролик идёт только по загруженным шагам
+      var nx = Math.min(NK, cur[i] + d), k = Math.floor(nx + 1e-6); if (!fr[i][F1] || (k < NK && !cr[i][k])) return; cur[i] = nx;
+    }
+    // один кадр здания: что рисовать, решает режим. Возвращает, нарисован ли кадр; go = true, пока ролик работы ещё идёт
+    var go = false;
+    function frame(i, st, a, du) {
+      var m = st.m[i];
+      if (m === 'x') return paintSeq(i, 0, 1, a);                                  // «уменьшить движение»: сразу «стало»
+      if (m === 'w') {
+        if (du < 0 && st.ht < 0.7) rew[i] = true; else if (du > 0 || st.ht >= 0.7) rew[i] = false;   // ушли от остановки назад: ролик быстро отматывается
+        if (rew[i]) cur[i] = Math.max(0, cur[i] - 4 / PER); else adv(i, 1 / PER);
+        if (cur[i] !== (rew[i] ? 0 : NK)) go = true;
+        return paintWork(i, cur[i], a);
+      }
+      rew[i] = false;
+      if (m === 'o') {
+        if (cur[i] > 0 && st.f[i] > NO - 2) { cur[i] = Math.max(0, cur[i] - 4 / PER); if (cur[i] > 0) { go = true; return paintWork(i, cur[i], a); } }
+        cur[i] = 0; return paintSeq(i, st.f[i], 0, a);
+      }
+      if (cur[i] < NK && st.f[i] < 2) { adv(i, 4 / PER); if (cur[i] < NK) { go = true; return paintWork(i, cur[i], a); } }   // ушли вперёд, не досмотрев: ролик быстро доигрывает
+      cur[i] = NK; return paintSeq(i, st.f[i], 1, a);
+    }
+    function late() { cuts.forEach(function (c) { c.src = c.dataset.src; }); if (!BMP) return; var setB = function (b) { townB = b; }, no = function () {};
+      if (HTTP) fetch(town.currentSrc || town.src).then(function (r) { return r.blob(); }).then(createImageBitmap).then(setB, no);
+      else setTimeout(function () { idle(function () { if (town.naturalWidth) createImageBitmap(town).then(setB, no); }); }, 1500); }
+    if (!loaded) window.addEventListener('load', function () { loaded = true; late(); req(); });
+    else late();
+    // замер на живой машине: index.html?perf=1 показывает время кадра, долгие кадры и видеокарту (для отладки, без параметра ничего нет)
+    if (/[?&]perf=1/.test(location.search)) (function () {
+      var el = document.createElement('div'); el.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9999;padding:8px 10px;border-radius:8px;background:#05140F;color:#fff;font:12px/16px monospace;white-space:pre;pointer-events:none';
+      document.body.appendChild(el);
+      var gl = 'нет WebGL'; try { var c = document.createElement('canvas').getContext('webgl'); if (c) { var e = c.getExtension('WEBGL_debug_renderer_info'); gl = e ? String(c.getParameter(e.UNMASKED_RENDERER_WEBGL)) : 'WebGL есть'; } } catch (x) {}
+      var ft = [], l = performance.now(), slow = 0, n = 0;
+      (function t(now) {
+        var d = now - l; l = now; ft.push(d); if (ft.length > 120) ft.shift(); if (d > 34) slow++;
+        if (++n % 20 === 0) { var a = ft.reduce(function (x, y) { return x + y; }, 0) / ft.length; el.textContent = 'кадр ' + a.toFixed(1) + ' мс, ' + Math.round(1000 / a) + ' к/с\nдолгих кадров (>34 мс): ' + slow + '\nокно ' + innerWidth + '×' + innerHeight + ', масштаб ' + devicePixelRatio + '\n' + gl.slice(0, 64) + '\nкадры зданий: ' + (BMP ? 'bitmap' : 'img') + (HTTP ? ', с сервера' : ', с диска') + '\nэкран ' + Math.round(HZ) + ' Гц, ролик работы ' + Math.round(HZ / PER) + ' шагов/с'; }
+        requestAnimationFrame(t);
+      })(l);
+    })();
     var W = 0, H = 0, V = {}, y0 = 0, raf = 0, heroLim = 1;
     function sm(a, b, t) { t = Math.min(1, Math.max(0, (t - a) / (b - a))); return t * t * (3 - 2 * t); }
     function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
@@ -115,7 +265,7 @@
       });
       V.ov = fit(960, 540, 1920 * 1.04, 1080 * 1.04);
       // финал: город и пустое место справа от колонки текста, как у кейсов
-      var B = { x0: -140, y0: -20, x1: 1940, y1: 1150 }, fx = fin.offsetLeft + fin.offsetWidth + 40;
+      var B = { x0: -70, y0: 190, x1: 1800, y1: 1150 }, fx = fin.offsetLeft + fin.offsetWidth + 40;
       var ft = 24, fb = moreFin ? moreFin.offsetTop - 16 : H - 24, fcy = (ft + fb) / 2;
       var fs = Math.min((W - fx - 24) / (B.x1 - B.x0), (fb - ft) / (B.y1 - B.y0));
       V.fin = { x: B.x0 - fx / fs, y: (B.y0 + B.y1) / 2 - (fcy - 0.075 * H) / fs, w: W / fs };
@@ -130,25 +280,37 @@
     }
     function toScreen(v, x, y) { var s = W / v.w; return [(x - v.x) * s, (y - v.y) * s]; }
     function state(u) {
-      var st = { town: 1, ins: ins.map(function () { return 0; }), cases: ins.map(function () { return 0; }), after: ins.map(function () { return 0; }), fin: 0, line: 0, tags: 0 }, acc = 0, seg = SEG[SEG.length - 1], t = 1;
+      var z = function () { return ins.map(function () { return 0; }); };
+      var st = { town: 1, a: z(), f: z(), m: ins.map(function () { return 'x'; }), ht: 0, cases: z(), fin: 0, line: 0, tags: 0 }, acc = 0, seg = SEG[SEG.length - 1], t = 1;
       for (var j = 0; j < SEG.length; j++) { if (u < acc + SEG[j].len) { seg = SEG[j]; t = (u - acc) / SEG[j].len; break; } acc += SEG[j].len; }
-      var te = RM ? (t < 0.5 ? 0 : 1) : ease(t);
+      var i = seg.i, on;
       if (seg.k === 'hold') {
         st.view = V[seg.v];
         if (seg.v === 'hero') st.tags = 1;
-        if (seg.i !== undefined) { st.ins[seg.i] = 1; st.cases[seg.i] = 1; st.town = 0; st.after[seg.i] = sm(0.08, 0.6, t); }
+        if (i !== undefined) { st.a[i] = 1; st.cases[i] = 1; st.town = 0; st.m[i] = RM ? 'x' : 'w'; st.ht = t; }
         if (seg.v === 'fin') { st.line = 1; st.fin = 1; }
+      } else if (seg.k === 'in') {
+        if (seg.a === 'hero') st.tags = 1 - sm(0, 0.3, t);
+        if (RM) { on = t >= 0.5 ? 1 : 0; st.view = V[on ? seg.b : seg.a]; st.a[i] = on; st.town = 1 - on; st.cases[i] = on; }
+        else {
+          // сначала камера доезжает до здания, потом соседи гаснут и оболочка растворяется; текст приходит к концу раскрытия
+          st.view = lerpView(V[seg.a], V[seg.b], ease(Math.min(1, t / FLY)));
+          st.a[i] = sm(0.42, 0.6, t); st.town = 1 - st.a[i];
+          st.m[i] = 'o'; st.f[i] = (NO - 1) * Math.min(1, Math.max(0, (t - OPEN0) / (1 - OPEN0)));
+          st.cases[i] = sm(0.86, 1, t);
+        }
       } else {
-        st.view = lerpView(V[seg.a], V[seg.b], te);
-        if (seg.k === 'in') {
-          if (seg.a === 'hero') st.tags = 1 - sm(0, 0.3, t);
-          st.ins[seg.i] = sm(0.58, 0.86, t); st.town = 1 - sm(0.82, 1, t); st.cases[seg.i] = sm(0.85, 1, t);
-        } else {
-          st.cases[seg.i] = 1 - sm(0, 0.2, t); st.ins[seg.i] = 1 - sm(0.05, 0.45, t); st.town = sm(0, 0.25, t); st.after[seg.i] = 1;
-          if (seg.k === 'fin') { st.line = sm(0.5, 0.95, t); st.fin = sm(0.85, 1, t); }
+        if (RM) { on = t >= 0.5 ? 0 : 1; st.view = V[on ? seg.a : seg.b]; st.a[i] = on; st.town = 1 - on; st.cases[i] = on; if (seg.k === 'fin') { st.line = 1 - on; st.fin = 1 - on; } }
+        else {
+          // здание собирается обратно, возвращается город, камера уходит дальше
+          st.m[i] = 'c'; st.f[i] = (CL.length - 1) * Math.min(1, t / 0.5);
+          st.a[i] = 1 - sm(0.42, 0.58, t); st.town = 1 - st.a[i];
+          st.cases[i] = 1 - sm(0, 0.15, t);
+          st.view = lerpView(V[seg.a], V[seg.b], ease(Math.max(0, (t - 0.45) / 0.55)));
+          if (seg.k === 'fin') { st.line = sm(0.6, 0.97, t); st.fin = sm(0.86, 1, t); }
         }
       }
-      st.marks = HE.map(function (e) { return sm(e + 0.12, e + 0.5, u); });
+      st.marks = HE.map(function (e) { return sm(e + 0.2, e + 0.45, u); });
       st.u = u;
       return st;
     }
@@ -156,9 +318,16 @@
       raf = 0;
       var y = window.scrollY - y0, u = Math.max(0, y) / H, st = state(u), v = st.view, s = W / v.w;
       world.style.transform = 'translate(' + (-v.x * s).toFixed(2) + 'px,' + (-v.y * s).toFixed(2) + 'px) scale(' + s.toFixed(5) + ')';
-      town.style.opacity = st.town; town.style.visibility = st.town < 0.01 ? 'hidden' : 'visible';
-      ins.forEach(function (im, i) { var o = st.ins[i] * st.after[i]; im.style.opacity = o; im.style.visibility = o < 0.01 ? 'hidden' : 'visible'; });
-      pres.forEach(function (im, i) { im.style.opacity = st.ins[i]; im.style.visibility = st.ins[i] < 0.01 || st.after[i] > 0.99 ? 'hidden' : 'visible'; });
+      var tw = st.town, du = st.u - uPrev; uPrev = st.u; go = false;
+      ins.forEach(function (c, i) {
+        var a = st.a[i], ok = false;
+        if (a > 0.001) ok = frame(i, st, a, du); else { cur[i] = st.u > HS[i] ? NK : 0; rew[i] = false; }   // здания нет на экране: до него работа не начата, после сделана
+        if (a > 0.001 && !ok) tw = 1;                      // кадры ещё не пришли: на экране остаётся город
+        c.style.visibility = ok ? 'visible' : 'hidden';
+      });
+      if (go) req();                                       // ролик работы идёт по времени: кадры продолжаются и без прокрутки
+      town.style.opacity = tw; town.style.visibility = tw < 0.01 ? 'hidden' : 'visible'; st.town = tw;
+      need(st.u);
       marks.forEach(function (m, i) {
         var p = toScreen(v, +m.dataset.wx, +m.dataset.wy), o = st.marks[i] * st.town;
         m.style.transform = 'translate(' + p[0].toFixed(1) + 'px,' + p[1].toFixed(1) + 'px)';
@@ -173,7 +342,7 @@
       barA.forEach(function (a, n) { a.classList.toggle('is-on', n === act); if (n === act) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
       barA.forEach(function (a, n) { if (n !== act) a.classList.toggle('is-past', n < act); });
       var ho = st.tags > 0.5; if (ho !== heroOn) { heroOn = ho; city.classList.toggle('is-hero', ho); if (!ho) { hl(-1); barA.forEach(function (a) { a.classList.remove('is-hover'); }); } }
-      var fo = st.fin > 0.5; if (fo !== finOn) { finOn = fo; city.classList.toggle('is-fin', fo); if (!fo) hl(-1); marks.forEach(function (m) { m.querySelector('.mark__lab').tabIndex = fo ? 0 : -1; }); }
+      var fo = st.fin > 0.5; if (fo !== finOn) { finOn = fo; city.classList.toggle('is-fin', fo); if (!fo) hl(-1); marks.forEach(function (m) { m.querySelector('.mark__lab').tabIndex = fo ? 0 : -1; }); if (plab) plab.lastChild.tabIndex = fo ? 0 : -1; }
       marks.forEach(function (m) { m.querySelector('.mark__lab').style.opacity = st.fin; });
       cases.forEach(function (c, i) {
         var o = st.cases[i];
@@ -191,8 +360,10 @@
         tg.style.transform = 'translate(' + p[0].toFixed(1) + 'px,' + p[1].toFixed(1) + 'px)';
         tg.style.opacity = st.tags; tg.style.visibility = st.tags < 0.02 ? 'hidden' : '';
       });
-      line.style.strokeDashoffset = 1 - st.line;
-      place.style.opacity = sm(0.6, 1, st.line);
+      line.style.strokeDashoffset = 1 - Math.min(1, st.line / 0.8);   // дорожка доходит до входа, потом здание раскрывается
+      var foff = st.line < 0.001; if (foff !== finOff) { finOff = foff; finSvg.classList.toggle('is-off', foff); }   // слой с маской во весь мир не рисуем, пока линии нет
+      place.style.opacity = sm(0.76, 1, st.line);
+      if (plab) { var pp = toScreen(v, +plab.dataset.wx, +plab.dataset.wy), po = Math.min(st.fin, sm(0.8, 1, st.line)); plab.style.transform = 'translate(' + pp[0].toFixed(1) + 'px,' + pp[1].toFixed(1) + 'px)'; plab.style.opacity = po; plab.style.visibility = po < 0.02 ? 'hidden' : 'visible'; plab.style.setProperty('--s', (0.4 + 0.6 * po).toFixed(3)); }
       fin.style.transform = 'translateY(calc(-50% + ' + ((1 - st.fin) * 16).toFixed(1) + 'px))';
       fin.style.opacity = st.fin; fin.classList.toggle('is-live', st.fin > 0.5);
       if (moreFin) { moreFin.style.opacity = sm(0.5, 1, st.fin); moreFin.classList.toggle('is-live', st.fin > 0.5); }
@@ -200,8 +371,8 @@
     function req() { if (!raf) raf = requestAnimationFrame(update); }
     // финал: наведение на здание: остальной город гаснет, у здания подпись с цифрой, нажатие ведёт в раздел
     function hl(i) {
-      if (i < 0) { veil.classList.remove('is-on'); marks.forEach(function (m) { m.classList.remove('is-on'); }); return; }
-      hole.setAttribute('points', hits[i].getAttribute('points')); veil.classList.add('is-on');
+      veil.classList.toggle('is-on', i >= 0);
+      cuts.forEach(function (c, n) { c.classList.toggle('is-on', n === i); });
       marks.forEach(function (m, n) { m.classList.toggle('is-on', n === i); });
     }
     // 08.12 v7: ярлыков на домах нет. На первом экране здание при наведении подсвечивается вместе со своим этапом на шкале,
@@ -229,9 +400,54 @@
     // остановка i: середина её паузы; конец сцены: где закреплённый блок отпускает страницу
     function stopY(i) {
       var acc = 0;
-      for (var j = 0; j < SEG.length; j++) { if (SEG[j].k === 'hold' && SEG[j].i === i) return y0 + (acc + SEG[j].len * 0.5) * H; acc += SEG[j].len; }
-      return y0;
+      return y0 + AN[i + 1] * H;
     }
+    // 12.12 доводка: один жест прокрутки (колесо, тачпад, стрелки) ведёт к следующей остановке, обратный жест возвращает к предыдущей.
+    // Сама страница при этом прокручивается как обычно: полоса прокрутки, шкала и ссылки работают по-старому. При «уменьшить движение» доводки нет.
+    var glide = null, glideEnd = 0, wheelT = 0;
+    function stops() { var a = AN.map(function (u) { return y0 + u * H; }); a.push(y0 + TOTAL * H); return a; }
+    function pinned(d) { var y = window.scrollY, e = y0 + TOTAL * H; return d > 0 ? y >= y0 - 1 && y < e - 1 : y > y0 + 1 && y <= e + 0.35 * H; }   // снизу в сцену входим доводкой к финалу, а не проскакиваем его
+    function stopGlide() { if (glide) { cancelAnimationFrame(glide.raf); glide = null; glideEnd = performance.now(); } }
+    function glideTo(y, d) {
+      stopGlide();
+      var from = window.scrollY, dist = Math.abs(y - from), dur = Math.min(3000, Math.max(700, 1500 * dist / H)), t0 = performance.now();
+      glide = { to: y, dir: d, raf: 0, y: from };
+      (function tick(now) {
+        if (!glide) return;
+        if (Math.abs(window.scrollY - glide.y) > 3) { stopGlide(); return; }      // страницу прокрутили чем-то ещё: уступаем
+        var p = Math.min(1, (now - t0) / dur), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        window.scrollTo({ top: from + (y - from) * e, behavior: 'instant' }); glide.y = window.scrollY;
+        if (p < 1) glide.raf = requestAnimationFrame(tick); else stopGlide();
+      })(t0);
+    }
+    function step(d) {
+      if (glide && glide.dir === d) return;                                         // доводка уже идёт: новые события того же направления не копим
+      var S = stops(), y = window.scrollY, tgt = null, n;
+      if (d > 0) { for (n = 0; n < S.length; n++) if (S[n] > y + 4) { tgt = S[n]; break; } }
+      else { for (n = S.length - 2; n >= 0; n--) if (S[n] < y - 4) { tgt = S[n]; break; } }   // вверх: сразу к финалу, край сцены не остановка
+      if (tgt !== null) glideTo(tgt, d);
+    }
+    window.addEventListener('wheel', function (ev) {
+      if (RM || ev.ctrlKey || ev.defaultPrevented) return;
+      var d = ev.deltaY > 0 ? 1 : ev.deltaY < 0 ? -1 : 0; if (!d || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) return;
+      if (ev.target.closest && ev.target.closest('.bot__win,.menu')) return;         // чат и меню листаются сами
+      if (!pinned(d)) { stopGlide(); return; }
+      var now = performance.now(), fresh = now - wheelT > 160; wheelT = now;
+      ev.preventDefault();
+      if (!glide && !fresh && (now - glideEnd < 500 || (ev.deltaMode === 0 && Math.abs(ev.deltaY) < 30))) return;   // хвост инерции тачпада после доводки: тот же жест, мелкие затухающие шаги
+      step(d);
+    }, { passive: false });
+    window.addEventListener('keydown', function (ev) {
+      if (RM || ev.defaultPrevented || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+      var tg = ev.target, tn = tg && tg.tagName, k = ev.key;
+      if (tn === 'INPUT' || tn === 'TEXTAREA' || tn === 'SELECT' || (tg && tg.isContentEditable)) return;
+      if (k === ' ' && (tn === 'BUTTON' || tn === 'A' || tn === 'SUMMARY')) return;
+      var d = (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !ev.shiftKey)) ? 1 : (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && ev.shiftKey)) ? -1 : 0;
+      if (!d) { if (k === 'Home' || k === 'End') stopGlide(); return; }
+      if (!pinned(d)) return;
+      ev.preventDefault(); step(d);
+    });
+    window.addEventListener('touchstart', stopGlide, { passive: true });
     return { stopY: stopY, end: function () { return y0 + TOTAL * H; } };
   })();
   // подпись здания и «Листайте» ведут к остановке камеры (внутри истории, без «Назад»)

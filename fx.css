@@ -1061,3 +1061,30 @@ html .pg-figure[data-fig] .fx-dirs__marks i:nth-child(1){left:120px;top:56px}
 html .pg-figure[data-fig] .fx-dirs__marks i:nth-child(2){right:120px;top:56px}
 html .pg-figure[data-fig] .fx-dirs__marks i:nth-child(3){left:120px;bottom:56px}
 html .pg-figure[data-fig] .fx-dirs__marks i:nth-child(4){right:120px;bottom:56px}
+
+/* ===== 12.12 единый 3D-городок: одна сцена, линии лежат на земле, здания раскрываются кадрами ===== */
+.city .world>img.w-town{left:-320px;top:-135px;width:2400px;height:1350px}
+.city canvas.w-in{position:absolute;opacity:1;visibility:hidden}
+.city .w-fin .ln{fill:none;stroke:#fff;stroke-width:84;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.city .w-fin .pl{fill:#fff;stroke:#fff;stroke-width:34;stroke-linejoin:round;stroke-dasharray:none;opacity:0}
+.city .w-vbg{position:absolute;left:-320px;top:-135px;width:2400px;height:1350px;background:#fff;opacity:0;pointer-events:none;transition:opacity .3s var(--ease);will-change:opacity}
+.city .w-vbg.is-on{opacity:.68}
+.city .world>img.w-cut{opacity:0;pointer-events:none;transition:opacity .3s var(--ease);will-change:opacity}
+.city .world>img.w-cut.is-on{opacity:1}
+.city .mark{background:#429C39}
+@media (prefers-reduced-motion: reduce){.city .world>img.w-cut,.city .w-vbg{transition:none}}
+/* 12.12 16:56 Вова «лагает очень сильно»: мир и город отдельными слоями (камера двигает готовые слои, а не перерисовывает город на каждом шаге), финальная линия под маской не рисуется, пока не нужна */
+.city .world{will-change:transform}
+.city .city__hero{will-change:transform,opacity}
+.city .world>img.w-town{will-change:opacity}
+.city .w-fin.is-off{visibility:hidden}
+.city .placepos{position:absolute;left:0;top:0;visibility:hidden;z-index:2}
+.city .placepos .mark__lab{opacity:1}
+.city .placepos .mark__lab:hover{box-shadow:inset 0 0 0 1px rgba(5,20,15,.24)}
+/* подписи зданий: фон непрозрачный, размытие под ними ничего не даёт, а стоит дорого (четыре размытия поверх движущейся сцены) */
+.city .mark__lab,.city .tag b,.city .place__lbl{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* 12.12 16:45 Вова: заголовок кейса в городке в две строки, место есть (было 376: «бухгалтерию из филиалов?» не влезала) */
+.city .city__case{width:calc(424px * var(--z))}
+/* 12.12 16:45 Вова: фигуры без серого фрейма, только объект и уголки */
+html .pg-figure,html [data-case-fig],html .fx-dirs__img[data-figs],html .sb-route__pic[data-fig]{background:none!important}
+html:has(#gorod) [data-n="case__img"]::before{content:none}
