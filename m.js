@@ -80,7 +80,7 @@
   // 72 шага по времени, 30 в секунду, как на компьютере. Ушли далеко от блока: кадры отпускаем, память держит одно здание.
   (function () {
     var city = $('.city'), blds = $$('.m-bld[data-i]');
-    if (!city || !blds.length) return;
+    if (!city || !blds.length || window.__MS) return;
     if (RM) { blds.forEach(function (b) { var im = $('img', b); im.src = im.dataset.end; }); return; }
     if (!('IntersectionObserver' in window)) return;
     var NO = 10, F1 = 21, NK = 72, STEP = 1000 / 30, OPEN = 1300;
