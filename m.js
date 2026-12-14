@@ -58,6 +58,21 @@
     });
   });
 
+  // ---------- заголовок: длинное слово не рвём, а уменьшаем шрифт шагом 2 px (14.12 «текст криво», «персо-нал») ----------
+  function fitWords() {
+    $$('.pg-h1, .city h1, .fx [data-n=chapter__title], .fx [data-n=title]').forEach(function (h) {
+      h.style.fontSize = ''; h.style.lineHeight = '';
+      var w = h.clientWidth; if (!w) return;
+      var words = h.textContent.split(/[\s\u00a0]+/).filter(Boolean), cv = document.createElement('canvas').getContext('2d');
+      var cs = getComputedStyle(h), fs = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight) / fs;
+      function widest(size) { cv.font = cs.fontWeight + ' ' + size + 'px ' + cs.fontFamily; return Math.max.apply(null, words.map(function (x) { return cv.measureText(x).width + (parseFloat(cs.letterSpacing) || 0) * size / fs * x.length; })); }
+      var size = fs; while (size > 24 && widest(size) > w) size -= 2;
+      if (size !== fs) { h.style.fontSize = size + 'px'; h.style.lineHeight = Math.round(size * lh / 2) * 2 + 'px'; }
+    });
+  }
+  fitWords(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWords);
+  var fitW = innerWidth; addEventListener('resize', function () { if (innerWidth !== fitW) { fitW = innerWidth; fitWords(); } });
+
   // ---------- поле сообщения растёт вместе с текстом ----------
   $$('.fx-form textarea').forEach(function (ta) {
     function grow() { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }

@@ -60,8 +60,9 @@ body{overflow-x:clip}
 .city .city__hero{position:static;order:1;align-items:center;text-align:center;padding:16px var(--mp) 0}
 .city .hero h1{font-size:36px;line-height:40px;letter-spacing:-.02em}
 .city .hero .sub{margin-top:16px;font-size:18px;line-height:26px}
-.city .hero__btns{display:grid;grid-template-columns:max-content;justify-content:center;margin-top:24px;gap:12px}
-.city .hero .btn,.city .hero .btn2{display:flex;align-items:center;justify-content:center;height:56px;padding:0 24px;font-size:18px;line-height:24px}
+.city .hero__btns{display:flex;flex-wrap:wrap;justify-content:center;align-self:stretch;margin-top:24px;gap:8px}
+.city .hero__btns>a{flex:1 1 auto}
+.city .hero .btn,.city .hero .btn2{display:flex;align-items:center;justify-content:center;height:56px;padding:0 16px;font-size:16px;line-height:24px}
 .city .city__stage{position:relative;inset:auto;order:2;margin-top:8px;overflow:visible}
 .city .city__stage::after{display:none}
 .city .world{position:static;width:auto;height:auto;transform:none!important}
@@ -96,10 +97,12 @@ body{overflow-x:clip}
 .pg-crumbs [aria-current],.pg-crumbs .pg-crumbs__s:nth-last-child(2){display:none}
 .pg-hero__row,.pg-hero__row--split,.pg-hero__row--side,.pg-hero__row--stack{display:block;margin-top:16px}
 .pg-hero__l{padding-top:0!important;gap:0}
-.pg-h1,.pg-hero__row--split .pg-h1,.pg-hero__row--side .pg-h1{margin:0 0 16px!important;font-size:36px;line-height:40px;letter-spacing:-.02em;max-width:none;overflow-wrap:break-word;hyphens:auto}
+.pg-h1,.pg-hero__row--split .pg-h1,.pg-hero__row--side .pg-h1{margin:0 0 16px!important;font-size:36px;line-height:40px;letter-spacing:-.02em;max-width:none;overflow-wrap:break-word;hyphens:manual}
 .pg-lead{font-size:18px;line-height:26px}
 .pg-hero__l .pg-lead .pg-soft{margin-top:8px}
-.pg-acts,.pg-hero__row--split .pg-acts{margin-top:24px;gap:12px}
+.pg-acts,.pg-hero__row--split .pg-acts{display:flex;flex-wrap:wrap;margin-top:24px;gap:8px}
+.pg-acts>a,.pg-acts>button{flex:1 1 auto;justify-content:center;padding:0 16px!important;font-size:16px!important}
+.pg-acts>:only-child{flex:0 0 auto;padding:0 24px!important}
 .pg .pg-btn,.pg-soft-btn{width:auto;max-width:100%;align-self:flex-start;justify-content:center;padding:0 24px;font-size:18px;line-height:24px}
 .pg-lead .pg-soft{width:auto}
 .pg-hero__proof{margin-top:32px}
@@ -202,7 +205,11 @@ html .sb-route__pic,html .sb-route--figs .sb-route__pic--l,html .sb-route--figs 
 #novosti .fx-mrows{grid-template-columns:1fr;gap:12px}
 #novosti .fx-mrow{height:auto;min-height:200px;padding:24px;border-radius:24px}
 #novosti .fx-mrow__title{font-size:22px;line-height:28px;max-width:none}
-#novosti .fx-mrow__chips{margin-top:0}
+#novosti .fx-mrow{grid-template-columns:minmax(0,1fr) 48px;grid-template-rows:auto 1fr auto;row-gap:24px}
+#novosti .fx-mrow__num{grid-row:1;grid-column:1;line-height:34px}
+#novosti .fx-mrow__chips{grid-row:1;grid-column:1/-1;justify-self:end;max-width:calc(100% - 44px);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:0}
+#novosti .fx-mrow__title{grid-row:3;grid-column:1;align-self:end}
+#novosti .fx-mrow__go{grid-row:3;grid-column:2;align-self:end}
 
 /* ---------- главная: блоки из Figma ---------- */
 .fx [data-n=numbers__row]{display:flex;flex-direction:column;padding:16px 0 0}
@@ -254,7 +261,7 @@ html.is-m .fx-dirs__marks i:nth-child(4){right:14%!important;bottom:8%!important
 .fx .fx-case>a.fx-btn{grid-column:1/-1;grid-row:3}
 .fx .fx-case>.fx-cnt{grid-column:1;grid-row:2}
 
-.fx [data-n=vacancy__anketa]{display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:center;align-items:center;margin-top:20px}
+.fx [data-n=vacancy__anketa]{display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:flex-start;align-items:center;margin-top:20px}
 .fx--novosti .fx-mrows,.fx--vakansii .fx-mrows{margin-bottom:24px}
 
 /* «Куда выводим» и обязанности (временный персонал) */
@@ -327,7 +334,7 @@ html body .fx.fx--footer>.fx__c{position:relative;display:flex;flex-direction:co
 .fx--footer .m-fg__h.m-only{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:56px;margin:0;padding:0;border:0;background:none;color:#05140F;font:500 18px/24px Onest,system-ui,sans-serif;letter-spacing:-.01em;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .m-fg__h svg{flex:none;transition:transform 300ms var(--ease-out)}
 .m-fg.is-open .m-fg__h svg{transform:rotate(180deg)}
-.m-fg__h:active{opacity:.6}
+.m-fg__h:active{opacity:.6;transition:opacity 120ms ease 80ms}
 .m-fg__b{display:grid;grid-template-rows:0fr;transition:grid-template-rows 450ms var(--ease-out)}
 .m-fg.is-open .m-fg__b{grid-template-rows:1fr}
 .m-fg__in{display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;min-height:0}
@@ -384,8 +391,10 @@ html body .fx.fx--footer [data-n=footer__logo] svg{width:134px;height:40px}
 .pg-check{align-items:flex-start;font-size:14px;line-height:20px}
 .pg-done__t{font-size:36px;line-height:40px}
 /* отклик на касание: наведения на телефоне нет */
-.btn:active,.fx-btn:active,.pg-btn:active,.pg-soft-btn:active,.fx-chip:active,.pg-chip:active,.bot .chip:active,.fx-submit:active,.hdr__menu:active,.menu__x:active,.bot__open:active,.bot__card:active{scale:.97;opacity:.85}
-.fx-mrow:active,.pg-dirs a:active,.sb-links a:active,.fx-dir__head:active,.pg-q summary:active,.menu a:active,.fx--footer a:active,.pg-crumbs a:active{opacity:.6}
+.btn:active,.fx-btn:active,.pg-btn:active,.pg-soft-btn:active,.fx-chip:active,.pg-chip:active,.bot .chip:active,.fx-submit:active,.hdr__menu:active,.menu__x:active,.bot__open:active,.bot__card:active{scale:.97;opacity:.85;transition:scale 120ms ease 80ms,opacity 120ms ease 80ms}
+/* 14.12 16:15 «на мобилке ховеры работают»: крупные карточки и строки при касании не меняются, отклик только у кнопок и меток, с задержкой 80 мс */
+html.is-m .fx-mrow:active,html.is-m .fx-mrow:active .fx-mrow__go,html.is-m .pg-dir:active,html.is-m .sb-link:active,html.is-m .fx-btn:active,html.is-m .btn:active,html.is-m .btn2:active,html.is-m .pg-btn:active,html.is-m .pg-soft-btn:active,html.is-m .bot .bot__quick .chip:active,html.is-m .bot .bot__in button:active{transform:none!important}
+.menu a:active,.fx--footer a:active,.pg-crumbs a:active{opacity:.6;transition:opacity 120ms ease 80ms}
 .bot .bot__quick .chip{height:44px}
 .bot .bot__in input{min-height:44px}
 /* цели нажатия не меньше 44 */
