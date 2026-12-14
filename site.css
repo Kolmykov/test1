@@ -21,12 +21,12 @@ h2,.h2{font-size:clamp(48px,4.2vw,80px);font-size:round(clamp(48px,4.2vw,80px),2
 
 /* кнопки */
 .btn{height:clamp(56px,3.33vw,64px);height:round(clamp(56px,3.33vw,64px),4px);display:inline-flex;align-items:center;justify-content:center;padding:0 40px;border-radius:32px;background:var(--logo);color:var(--bg);font-size:20px;font-weight:700;line-height:24px;border:0;cursor:pointer;transition:background .2s var(--ease)}
-.btn:hover{background:#378330}
-.btn--dark{background:var(--ink);color:#fff}.btn--dark:hover{background:#1B2A25}
+@media (hover:hover){.btn:hover{background:#378330}}
+.btn--dark{background:var(--ink);color:#fff}@media (hover:hover){.btn--dark:hover{background:#1B2A25}}
 .link{font-weight:500;color:var(--ink);text-decoration:underline 1px rgba(5,20,15,.4);text-underline-offset:4px;transition:text-decoration-color .2s}
-.link:hover{text-decoration-color:var(--ink)}
+@media (hover:hover){.link:hover{text-decoration-color:var(--ink)}}
 .arr{display:inline-block;transition:transform .25s var(--ease)}
-a:hover .arr{transform:translateX(4px)}
+@media (hover:hover){a:hover .arr{transform:translateX(4px)}}
 
 /* шапка */
 .hdr{position:sticky;top:0;z-index:20;height:var(--hdr);background:var(--bg);display:flex;align-items:center;gap:24px;padding:0 clamp(32px,4.4vw,120px);padding:0 round(clamp(32px,4.4vw,120px),4px);transition:box-shadow .2s}
@@ -35,7 +35,7 @@ a:hover .arr{transform:translateX(4px)}
 .logo{width:134px;height:40px;color:var(--logo);flex:none}.logo svg{display:block}
 .nav{display:flex;gap:clamp(16px,1.6vw,36px);gap:round(clamp(16px,1.6vw,36px),4px);font-size:16px;font-weight:500;line-height:20px;white-space:nowrap;margin:0 auto}
 .nav a{position:relative;padding:6px 0}
-.nav a[aria-current]::after,.nav a:hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--green)}
+.nav a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--green)}@media (hover:hover){.nav a:hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--green)}}
 .tel{font-size:16px;font-weight:500;line-height:20px;white-space:nowrap}
 .req{height:48px;display:flex;align-items:center;padding:0 23px;border-radius:24px;border:1px solid var(--ink);color:var(--ink);transition:background .2s var(--ease),color .2s var(--ease);font-size:16px;font-weight:500;line-height:20px;white-space:nowrap}
 
@@ -67,7 +67,7 @@ a:hover .arr{transform:translateX(4px)}
 .tag{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;opacity:0;animation:tagIn .6s var(--ease) forwards}
 .tag b{display:block;padding:8px 16px;border-radius:20px;background:#fff;color:var(--ink);transition:background .2s,color .2s;font-size:16px;font-weight:500;line-height:20px;white-space:nowrap}
 .tag strong{font-weight:600}
-.tag:hover b{background:var(--ink);color:#fff}
+@media (hover:hover){.tag:hover b{background:var(--ink);color:#fff}}
 .tag::after{content:"";width:1px;height:clamp(24px,2vw,40px);height:round(clamp(24px,2vw,40px),4px);background:var(--ink)}
 @keyframes tagIn{from{opacity:0;transform:translate(-50%,calc(-100% + 12px))}to{opacity:1;transform:translate(-50%,-100%)}}
 .more{position:absolute;z-index:3;bottom:clamp(20px,2.6vw,28px);bottom:round(clamp(20px,2.6vw,28px),4px);left:50%;transform:translateX(-50%);padding:12px 20px;border-radius:24px;background:#fff;font-size:14px;font-weight:500;line-height:20px;white-space:nowrap}
@@ -86,7 +86,7 @@ a:hover .arr{transform:translateX(4px)}
 .cases__top{display:flex;justify-content:space-between;align-items:end;gap:32px}
 .cases__nav{display:flex;align-items:center;gap:16px;font-size:16px;font-weight:500;color:var(--soft)}
 .cases__nav button{width:56px;height:56px;display:inline-flex;align-items:center;justify-content:center;border-radius:28px;border:1px solid var(--line);background:none;cursor:pointer;transition:border-color .2s}
-.cases__nav button:hover{border-color:var(--ink)}
+@media (hover:hover){.cases__nav button:hover{border-color:var(--ink)}}
 .case{margin-top:clamp(40px,3.3vw,64px);margin-top:round(clamp(40px,3.3vw,64px),4px);display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,3.3vw,64px);gap:round(clamp(32px,3.3vw,64px),4px)}
 .case__dir{font-size:16px;line-height:20px;font-weight:500;color:var(--gtext)}
 .case__q{margin-top:16px;font-size:clamp(28px,2.2vw,40px);font-size:round(clamp(28px,2.2vw,40px),2px);line-height:1.15;line-height:round(1.15em,2px);font-weight:500;letter-spacing:-.03em}
@@ -128,7 +128,7 @@ a:hover .arr{transform:translateX(4px)}
 .field input:focus,.field textarea:focus{border-color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(5,20,15,.24);background:none;font-size:16px;font-weight:500;cursor:pointer;transition:background .2s,border-color .2s}
-.chip:hover{border-color:var(--ink)}
+@media (hover:hover){.chip:hover{border-color:var(--ink)}}
 .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .label{font-size:16px;line-height:24px;font-weight:500;color:var(--mut);margin-top:8px}
 .consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:20px;color:var(--mut);margin-top:4px;cursor:pointer}
@@ -160,14 +160,14 @@ a:hover .arr{transform:translateX(4px)}
 .ftr__grid{display:grid;grid-template-columns:repeat(4,1fr) 1.3fr;gap:32px}
 .ftr h4{margin:0 0 16px;font-size:16px;line-height:24px;font-weight:500}
 .ftr li{font-size:14px;line-height:20px;color:var(--mut);margin-top:8px}
-.ftr li a:hover{color:var(--ink)}
+@media (hover:hover){.ftr li a:hover{color:var(--ink)}}
 .ftr__tel b{display:block;font-size:20px;line-height:28px;font-weight:500;margin-top:12px}
 .ftr__tel span{font-size:14px;line-height:20px;color:var(--mut)}
 .ftr__bot{margin-top:56px;display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
 
 /* раздел и услуга */
 .crumbs{font-size:14px;line-height:20px;color:var(--soft);display:flex;gap:8px;justify-content:center}
-.crumbs a:hover{color:var(--ink)}
+@media (hover:hover){.crumbs a:hover{color:var(--ink)}}
 .sh{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
 .sh__txt{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding-top:clamp(16px,1.7vw,32px);padding-top:round(clamp(16px,1.7vw,32px),4px)}
 .sh h1{margin-top:20px;font-size:clamp(72px,5.83vw,112px);font-size:round(clamp(72px,5.83vw,112px),2px);font-weight:500;letter-spacing:-.04em;line-height:1}
@@ -196,7 +196,7 @@ a:hover .arr{transform:translateX(4px)}
 .svc__row b{font-size:clamp(24px,1.9vw,32px);font-size:round(clamp(24px,1.9vw,32px),2px);line-height:1.2;line-height:round(1.2em,2px);font-weight:500;letter-spacing:-.02em}
 .svc__row span{color:var(--mut)}
 .svc__row i{font-style:normal;color:var(--soft);font-size:16px}
-a.svc__row:hover b{color:var(--gtext)}
+@media (hover:hover){a.svc__row:hover b{color:var(--gtext)}}
 .svc__note{margin-top:32px}
 a.svc__row .arr{font-size:24px;justify-self:end}
 
@@ -279,7 +279,7 @@ a.svc__row .arr{font-size:24px;justify-self:end}
 .logos__grid i{display:flex;align-items:center;justify-content:center;height:80px;border-radius:12px;background:#fff;overflow:hidden}
 .logos__grid i:empty{background:none;border:1px dashed rgba(5,20,15,.25)}
 .logos__grid img{max-width:80%;max-height:56px;object-fit:contain;filter:grayscale(1);opacity:.8;transition:filter .2s,opacity .2s}
-.logos__grid i:hover img{filter:none;opacity:1}
+@media (hover:hover){.logos__grid i:hover img{filter:none;opacity:1}}
 .logos i{border:0}
 .logos--dir{margin-top:48px}
 /* калькулятор подбора: стоимость и оговорка */
@@ -292,7 +292,7 @@ a.svc__row .arr{font-size:24px;justify-self:end}
 /* помощник */
 .bot{position:fixed;right:24px;bottom:24px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .bot__open{height:48px;display:inline-flex;align-items:center;gap:8px;padding:0 20px 0 16px;border-radius:24px;border:0;background:#fff;color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;transition:background .2s,color .2s}
-.bot__open:hover{background:var(--ink);color:#fff}
+@media (hover:hover){.bot__open:hover{background:var(--ink);color:#fff}}
 .bot.is-open .bot__open{display:none}
 .bot__win{width:min(400px,calc(100vw - 48px));width:min(400px,calc(round(100vw,4px) - 48px));height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;background:#fff;border-radius:20px;box-shadow:0 16px 48px rgba(5,20,15,.2);overflow:hidden}
 .bot__win[hidden]{display:none}
@@ -349,7 +349,7 @@ a.svc__row .arr{font-size:24px;justify-self:end}
 .city__bar::before{content:"";position:absolute;left:-50vw;right:-50vw;top:-32px;bottom:calc(-1 * clamp(16px,1.7vw,28px));bottom:calc(-1 * round(clamp(16px,1.7vw,28px),4px));background:linear-gradient(to top,var(--bg) 55%,rgba(250,251,248,0));z-index:-1;pointer-events:none}
 .city__bar-in{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 .city__bar a{padding:0 8px 12px 0;font-size:14px;line-height:20px;color:var(--soft);white-space:nowrap;transition:color .2s}
-.city__bar a:hover{color:var(--ink)}
+@media (hover:hover){.city__bar a:hover{color:var(--ink)}}
 .city__bar a.is-on{color:var(--ink);font-weight:500}
 .city__bar-tr{grid-column:1/-1;position:relative;display:block;height:1px;background:rgba(5,20,15,.2)}
 .city__bar-tr b{position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--ink);transform-origin:0 50%;transform:scaleX(.1667)}
@@ -358,8 +358,8 @@ a.svc__row .arr{font-size:24px;justify-self:end}
 /* 08.12 v6.1: по базе. Шеврон вместо стрелок-символов, второе действие контуром, шапка прячется при прокрутке вниз,
    переход по странице: экран гаснет, страница встаёт на место, экран проявляется; «Назад» возвращает обратно */
 .chev{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.btn--line{background:none;box-shadow:inset 0 0 0 1px var(--ink)}.btn--line:hover{background:rgba(5,20,15,.06)}
-.req:hover{background:var(--ink);color:#fff}
+.btn--line{background:none;box-shadow:inset 0 0 0 1px var(--ink)}@media (hover:hover){.btn--line:hover{background:rgba(5,20,15,.06)}}
+@media (hover:hover){.req:hover{background:var(--ink);color:#fff}}
 .jobs p:first-child{margin-top:0}
 .hdr{transition:transform .3s var(--ease),box-shadow .2s}
 .hdr.is-hidden{transform:translateY(-100%)}
@@ -368,19 +368,19 @@ main,.ftr{transition:opacity .16s var(--ease)}
 html.is-jump main,html.is-jump .ftr{opacity:0}
 .back{position:fixed;z-index:30;left:var(--pad);top:calc(var(--hdr) + 16px);display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 16px 0 10px;border:0;border-radius:20px;background:#fff;color:var(--ink);font-size:14px;line-height:20px;font-weight:500;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .2s var(--ease),visibility .2s,top .3s var(--ease)}
 .back.is-on{opacity:1;visibility:visible}
-.back:hover{background:var(--ink);color:#fff}
+@media (hover:hover){.back:hover{background:var(--ink);color:#fff}}
 .hdr.is-hidden~.back{top:16px}
 @media (prefers-reduced-motion:reduce){.hdr,main,.ftr,.back{transition:none}}
 @supports (width:round(1.5px,1px)){:root{--hdr:round(clamp(80px,6.25vw,96px),4px);--pad:round(clamp(32px,4.4vw,80px),4px)}}
 
 /* v6.2 (08.12): фон #FAFBF8. Белые плашки на светлом фоне держит линия 1 px */
 .tag b,.more,.place__lbl,.mark__lab,.bot__open,.back,.logos__grid i{box-shadow:inset 0 0 0 1px var(--line)}
-.tag:hover b,.markpos.is-on .mark__lab,.bot__open:hover,.back:hover{box-shadow:none}
+.markpos.is-on .mark__lab{box-shadow:none}@media (hover:hover){.tag:hover b,.bot__open:hover,.back:hover{box-shadow:none}}
 
 /* v6.3 (08.12): без точек-разделителей. Второй факт серым через отступ: отрасль кейса, результат на плашке городка и отметке финала */
 .case__ind{margin-left:12px;color:var(--soft)}
 .tag strong{font-weight:500;color:var(--soft);margin-left:4px}
-.tag:hover strong{color:rgba(255,255,255,.72)}
+@media (hover:hover){.tag:hover strong{color:rgba(255,255,255,.72)}}
 .mark__more{margin-left:8px;color:var(--soft)}
 .markpos.is-on .mark__more{color:rgba(255,255,255,.72)}
 /* ===== v7, 08.12: каркас Kopetzki (сетка 4 колонки, глава 112 с линией 8, подпись слева, текст с 3-й колонки) + блоки Manna
@@ -422,7 +422,7 @@ html.is-jump main,html.is-jump .ftr{opacity:0}
 .n7__head .mono,.n7__head .chev{margin-top:14px}
 .n7__head .chev{transition:transform .3s var(--ease)}
 .n7__name{font-size:clamp(36px,3.1vw,44px);line-height:calc(1em + 4px);font-weight:700;letter-spacing:-.03em}
-.n7__head:hover,.n7__row.is-open .n7__head{color:var(--ink)}
+.n7__row.is-open .n7__head{color:var(--ink)}@media (hover:hover){.n7__head:hover{color:var(--ink)}}
 .n7__row.is-open .n7__head .chev{transform:rotate(180deg)}
 .n7__body{display:none;padding:0 0 32px 64px}
 .n7__row.is-open .n7__body{display:block}
@@ -457,7 +457,7 @@ html.is-jump main,html.is-jump .ftr{opacity:0}
 .k7__nav{display:flex;align-items:center;gap:16px}
 .k7__nav .cases__cnt{color:var(--soft);white-space:nowrap}.k7__nav .cases__cnt b{color:var(--ink);font-weight:500}
 .k7__nav button{width:56px;height:56px;display:inline-flex;align-items:center;justify-content:center;border-radius:28px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;transition:border-color .2s}
-.k7__nav button:hover{border-color:var(--ink)}
+@media (hover:hover){.k7__nav button:hover{border-color:var(--ink)}}
 /* цифры строками */
 .num7__rows{margin-top:24px}
 .num7__row{border-top:1px solid var(--line);padding:32px 0 40px;align-items:end}
@@ -480,13 +480,13 @@ html.is-jump main,html.is-jump .ftr{opacity:0}
 .dark .field input:focus,.dark .field textarea:focus{border-color:var(--paper)}
 .dark .label{margin-top:16px;font-family:'Fira Mono',ui-monospace,monospace;font-size:14px;line-height:20px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--paper-soft)}
 .dark .chip{height:40px;padding:0 16px;border-color:rgba(250,251,248,.36);color:var(--paper)}
-.dark .chip:hover{border-color:var(--paper)}
+@media (hover:hover){.dark .chip:hover{border-color:var(--paper)}}
 .dark .chip[aria-pressed=true]{background:var(--paper);border-color:var(--paper);color:var(--ink)}
 .dark .consent{color:var(--paper-soft)}
 .dark .consent input{accent-color:var(--logo)}
 .dark .form__alt{color:var(--paper-soft)}
 .dark .link{color:var(--paper);text-decoration-color:rgba(250,251,248,.4)}
-.dark .link:hover{text-decoration-color:var(--paper)}
+@media (hover:hover){.dark .link:hover{text-decoration-color:var(--paper)}}
 .dark .form__ok{color:var(--paper)}
 .ftr.dark{border-top:0;padding:80px 0 48px}
 .ftr.dark.ftr--join{padding-top:0}
@@ -494,7 +494,7 @@ html.is-jump main,html.is-jump .ftr{opacity:0}
 .ftr.dark h4{margin:0;font-size:18px;line-height:24px;font-weight:500}
 .ftr.dark ul{margin:8px 0 0;padding:0;list-style:none}
 .ftr.dark li{margin-top:4px;font-size:16px;line-height:24px;color:var(--paper-soft)}
-.ftr.dark li a:hover{color:var(--paper)}
+@media (hover:hover){.ftr.dark li a:hover{color:var(--paper)}}
 .f7__gap{height:24px}
 .ftr.dark .ftr__tel span{display:block;margin-top:12px;font-size:14px;line-height:20px;color:var(--paper-soft)}
 .ftr.dark .ftr__tel b{display:block;margin-top:0;font-size:18px;line-height:24px;font-weight:500;color:var(--paper)}
@@ -506,14 +506,14 @@ html.is-jump main,html.is-jump .ftr{opacity:0}
 .nav__svc{position:relative}
 .nav__btn{display:inline-flex;align-items:center;gap:4px;padding:6px 0;background:none;border:0;font:inherit;color:inherit;cursor:pointer;position:relative}
 .nav__btn .chev{width:16px;height:16px;transition:transform .2s var(--ease)}
-.nav__btn[data-on]::after,.nav__btn:hover::after{content:"";position:absolute;left:0;right:20px;bottom:0;height:2px;background:var(--green)}
+.nav__btn[data-on]::after{content:"";position:absolute;left:0;right:20px;bottom:0;height:2px;background:var(--green)}@media (hover:hover){.nav__btn:hover::after{content:"";position:absolute;left:0;right:20px;bottom:0;height:2px;background:var(--green)}}
 .nav__svc.is-open .nav__btn .chev{transform:rotate(180deg)}
 .nav__drop{position:absolute;left:-20px;top:100%;padding-top:12px;display:none}
 .nav__svc.is-open .nav__drop{display:block}
 .nav__list{width:400px;padding:8px 0;border-radius:16px;background:var(--bg);box-shadow:0 0 0 1px var(--line)}
 .nav__list a{display:block;padding:12px 20px;white-space:normal}
 .nav__list a::after{display:none!important}
-.nav__list a:hover,.nav__list a[aria-current]{background:rgba(5,20,15,.04)}
+.nav__list a[aria-current]{background:rgba(5,20,15,.04)}@media (hover:hover){.nav__list a:hover{background:rgba(5,20,15,.04)}}
 .nav__list b{display:block;font-weight:500}
 .nav__list span{display:block;margin-top:2px;font-size:14px;line-height:20px;font-weight:400;color:var(--soft)}
 .tel{margin-right:24px}
@@ -539,7 +539,7 @@ html.is-jump main,html.is-jump .ftr{opacity:0}
 .menu__svc .mono{margin-top:14px;color:var(--soft)}
 .menu__svc b{font-size:clamp(36px,3.1vw,44px);line-height:calc(1em + 4px);font-weight:700;letter-spacing:-.03em}
 .menu__d{margin-top:12px;font-size:16px;line-height:24px;font-weight:500;color:var(--soft)}
-.menu__svc a:hover .menu__d{color:var(--ink)}
+@media (hover:hover){.menu__svc a:hover .menu__d{color:var(--ink)}}
 .menu__more{display:flex;gap:32px;margin-top:40px;border-top:1px solid var(--line);padding-top:24px;font-size:16px;line-height:24px;font-weight:500}
 /* город: ярлыков на домах нет; наведение на здание подсвечивает его и этап на шкале, этап на шкале подсвечивает здание */
 .city.is-hero .w-veil .hit{pointer-events:all}
@@ -554,11 +554,11 @@ html.is-jump main,html.is-jump .ftr{opacity:0}
 /* 09.12 (Figma 533:483): только четыре направления, два ряда по два; наведение: подложка 6% чёрного со скруглением 12, стрелка на 4 вправо */
 .mega__dirs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:8px;align-items:start}
 .mega a.mega__item{display:flex;flex-direction:column;gap:8px;padding:24px!important;border-radius:12px;color:var(--ink);transition:background-color .2s var(--ease)}
-.mega a.mega__item:hover,.mega a.mega__item:focus-visible{background:rgba(5,20,15,.06)}
+.mega a.mega__item:focus-visible{background:rgba(5,20,15,.06)}@media (hover:hover){.mega a.mega__item:hover{background:rgba(5,20,15,.06)}}
 .mega__head{display:flex;align-items:center;gap:8px}
 .mega__title{font-size:24px;line-height:31px;font-weight:500}
 .mega__head .chev{width:20px;height:20px;flex:none;transition:transform .2s var(--ease)}
-.mega__item:hover .mega__head .chev,.mega__item:focus-visible .mega__head .chev{transform:translateX(4px)}
+.mega__item:focus-visible .mega__head .chev{transform:translateX(4px)}@media (hover:hover){.mega__item:hover .mega__head .chev{transform:translateX(4px)}}
 .mega__text{font-size:16px;line-height:20px;font-weight:400;color:var(--mut)}
 .mega__terms{font-size:16px;line-height:20px;font-weight:400;color:var(--ink)}
 .mega__terms b{font-weight:500;white-space:nowrap}
@@ -568,7 +568,7 @@ html.is-jump main,html.is-jump .ftr{opacity:0}
 .mega__case{display:block;margin-top:16px;padding:0!important}
 .mega__case img{display:block;width:100%;height:auto;aspect-ratio:2/1;border-radius:8px}
 .mega__q{display:block;margin-top:16px;font-size:18px;line-height:23px;font-weight:500;color:var(--ink)}
-.mega__case:hover .mega__q{color:var(--gtext)}
+@media (hover:hover){.mega__case:hover .mega__q{color:var(--gtext)}}
 .mega__meta{display:flex;flex-direction:column;gap:16px;margin-top:16px}
 .mega__case .mega__meta .mono{display:block;margin:0;line-height:17px}
 .mega__case .mega__meta .mono.soft{color:var(--mut)}
@@ -586,14 +586,14 @@ html.is-jump main,html.is-jump .ftr{opacity:0}
 .brand .field input:focus,.brand .field textarea:focus{border-color:var(--paper);outline:0}
 .brand .label{margin-top:16px;font-family:'Fira Mono',ui-monospace,monospace;font-size:14px;line-height:20px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--paper)}
 .brand .chip{height:40px;padding:0 16px;border-color:var(--b-line);background:none;color:var(--paper)}
-.brand .chip:hover{border-color:var(--paper)}
+@media (hover:hover){.brand .chip:hover{border-color:var(--paper)}}
 .brand .chip[aria-pressed=true]{background:var(--paper);border-color:var(--paper);color:var(--ink)}
 .brand .consent,.brand .form__alt,.brand .form__ok{color:var(--paper)}
 .brand .consent input{accent-color:var(--ink)}
 .brand .link{color:var(--paper);text-decoration-color:var(--b-line)}
-.brand .link:hover{text-decoration-color:var(--paper)}
+@media (hover:hover){.brand .link:hover{text-decoration-color:var(--paper)}}
 .brand .btn{background:var(--ink);color:var(--paper)}
-.brand .btn:hover{background:#1B2A25}
+@media (hover:hover){.brand .btn:hover{background:#1B2A25}}
 .ftr.dark.ftr--join{padding-top:80px}
 /* блюр по краям первого экрана, как объектив с малой глубиной резкости (Вова 15:34, реф Mercury):
    середина городка резкая, передний план, верх за текстом и боковые края размыты. Блюр запечён в картинку
@@ -604,7 +604,7 @@ html.is-jump main,html.is-jump .ftr{opacity:0}
 
 /* полупрозрачные «Листайте» и «Задать вопрос», как в рефе (Вова 15:47–15:48): матовое стекло, под ним видно сцену */
 .more,.bot__open{background:rgba(250,251,248,.56);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(5,20,15,.1)}
-.bot__open:hover{background:var(--ink);box-shadow:none}
+@media (hover:hover){.bot__open:hover{background:var(--ink);box-shadow:none}}
 /* шкала этапов (Вова 15:48–15:50): по центру экрана, подписи с ровным шагом и тем же моно-стилем с точкой, что метки разделов */
 .city__bar{left:max(var(--g7),calc((100% - 1312px) / 2),var(--bot,0px));right:max(var(--g7),calc((100% - 1312px) / 2),var(--bot,0px))}
 .city__bar-in{display:flex;flex-wrap:wrap;justify-content:space-between}
@@ -612,7 +612,7 @@ html.is-jump main,html.is-jump .ftr{opacity:0}
 .city__bar a{position:relative}
 /* точка висит слева от подписи и не сдвигает строку: края текста совпадают с краями линии */
 .city__bar a .dot7{position:absolute;left:-16px;top:6px;opacity:0;transition:opacity .2s var(--ease)}
-.city__bar a.is-on,.city__bar a.is-hover,.city__bar a:hover{color:var(--ink)}
+.city__bar a.is-on,.city__bar a.is-hover{color:var(--ink)}@media (hover:hover){.city__bar a:hover{color:var(--ink)}}
 .city__bar a.is-on .dot7{opacity:1}
 .city__bar-tr{flex:0 0 100%}
 /* подпись сцены в истории города тем же стилем меток */
@@ -633,8 +633,8 @@ html.is-jump main,html.is-jump .ftr{opacity:0}
 .ch7{border-top:0;padding-top:0}
 /* 16:11 подписи на сцене стеклом, как «Листайте» и «Задать вопрос»; чёрной заливки при наведении нет */
 .tag b,.mark__lab,.place__lbl{background:rgba(250,251,248,.56);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(5,20,15,.1)}
-.tag:hover b,.markpos.is-on .mark__lab{background:rgba(250,251,248,.88);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(5,20,15,.24)}
-.tag:hover strong,.markpos.is-on .mark__more{color:var(--soft)}
+.markpos.is-on .mark__lab{background:rgba(250,251,248,.88);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(5,20,15,.24)}@media (hover:hover){.tag:hover b{background:rgba(250,251,248,.88);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(5,20,15,.24)}}
+.markpos.is-on .mark__more{color:var(--soft)}@media (hover:hover){.tag:hover strong{color:var(--soft)}}
 /* «Нам доверяют» по общей схеме: метка с точкой в колонке 1, логотипы с колонки 3, без плашек */
 #cifry .logos7{margin-top:0;display:grid}
 .logos7 .logos__grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px}
@@ -659,11 +659,11 @@ html.is-jump main,html.is-jump .ftr{opacity:0}
 #cifry{overflow-x:clip}
 .mq7{margin:32px calc(50% - 50vw) 0;overflow:hidden}
 .mq7__track{display:flex;width:max-content;animation:mq7 60s linear infinite}
-.mq7:hover .mq7__track{animation-play-state:paused}
+@media (hover:hover){.mq7:hover .mq7__track{animation-play-state:paused}}
 .mq7__set{display:flex;align-items:center;gap:64px;padding-right:64px}
 .mq7__item{display:flex;align-items:center;height:80px}
 .mq7__item img{display:block;mix-blend-mode:multiply;filter:grayscale(1);opacity:.8;transition:filter .2s var(--ease),opacity .2s var(--ease)}
-.mq7__item:hover img{filter:none;opacity:1}
+@media (hover:hover){.mq7__item:hover img{filter:none;opacity:1}}
 @keyframes mq7{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.mq7__track{animation:none}}
 /* 16:35 Вова: «давай эти заголовки сделаем в фирменном зеленом». Метки с точкой в блоках и сценах зелёным логотипа; шкала этапов остаётся тёмной. */
@@ -700,7 +700,7 @@ p.lbl7{color:var(--color-text-accent)}
   background-image:radial-gradient(42% 211% at -16% 180%,rgba(180,255,110,.5) 0%,rgba(180,255,110,.45) 20%,rgba(180,255,110,.32) 40%,rgba(180,255,110,.18) 60%,rgba(180,255,110,.05) 80%,rgba(180,255,110,0) 100%),
     radial-gradient(55% 277% at 100% -40%,rgba(0,110,40,.6) 0%,rgba(0,110,40,.54) 20%,rgba(0,110,40,.39) 40%,rgba(0,110,40,.21) 60%,rgba(0,110,40,.06) 80%,rgba(0,110,40,0) 100%);
   transition:background-color var(--dur-state) var(--ease-out),transform var(--dur-press) var(--ease-out)}
-.btn:hover{background-color:var(--color-bg-accent-strong)}
+@media (hover:hover){.btn:hover{background-color:var(--color-bg-accent-strong)}}
 .btn:active{transform:scale(.98)}
 .btn--line,.btn--dark,.brand .btn{background-image:none}
 
@@ -729,8 +729,8 @@ p.lbl7{color:var(--color-text-accent)}
 /* «Задать вопрос»: круг 56 справа внизу, подпись по наведению (16:39, 17:15) */
 .bot__open{width:auto;min-width:56px;height:56px;padding:0 18px;gap:0;border-radius:28px;justify-content:center;transition:background-color var(--dur-state) var(--ease-out),color var(--dur-state) var(--ease-out),gap var(--dur-state) var(--ease-out),padding var(--dur-state) var(--ease-out)}
 .bot__lbl{display:inline-block;max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width var(--dur-state) var(--ease-out),opacity var(--dur-state) var(--ease-out)}
-.bot__open:hover,.bot__open:focus-visible{gap:8px;padding:0 22px 0 18px}
-.bot__open:hover .bot__lbl,.bot__open:focus-visible .bot__lbl{max-width:200px;opacity:1}
+.bot__open:focus-visible{gap:8px;padding:0 22px 0 18px}@media (hover:hover){.bot__open:hover{gap:8px;padding:0 22px 0 18px}}
+.bot__open:focus-visible .bot__lbl{max-width:200px;opacity:1}@media (hover:hover){.bot__open:hover .bot__lbl{max-width:200px;opacity:1}}
 
 /* ===== движение (документ «SPS: дизайн-система и движение», раздел «Движение»).
    Скрытое состояние включает скрипт классом rv-on, поэтому без скрипта и при «уменьшить движение» всё стоит на месте. ===== */
@@ -777,7 +777,7 @@ p.lbl7{color:var(--color-text-accent)}
 /* 18:50 сверка с кадром Figma 365:2 */
 /* подвал: ссылки, подписи контактов и нижняя строка светлые, как в кадре (color/text/on-accent) */
 .ftr.dark li,.ftr.dark .ftr__tel span,.f7__bot{color:var(--paper)}
-.ftr.dark li a:hover,.f7__bot a:hover{color:var(--color-accent-on-scene)}
+@media (hover:hover){.ftr.dark li a:hover,.f7__bot a:hover{color:var(--color-accent-on-scene)}}
 /* новости: «Все новости» на 32 ниже последней строки, как в кадре */
 .nw7__all > .jb7__go{margin-top:32px}
 /* чат не закрывает нижнюю строку подвала: у конца страницы кнопка поднимается над линией */
@@ -805,10 +805,10 @@ p.lbl7{color:var(--color-text-accent)}
 @font-face{font-family:Onest;src:url(fonts/onest-cur.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+20A0-20C4}
 /* выделение текста фирменным зелёным (Вова 21:51) */
 ::selection{background:#429C39;color:#FAFBF8}
-/* кнопки с обводкой: при наведении заливка тёмным, подпись светлая (Вова 21:47) */
-.btn--line:hover{background:var(--ink);color:var(--bg)}
+@media (hover:hover){/* кнопки с обводкой: при наведении заливка тёмным, подпись светлая (Вова 21:47) */
+.btn--line:hover{background:var(--ink);color:var(--bg)}}
 /* поля ввода растут вместе с текстом, своей прокрутки нет */
 .field textarea{overflow:hidden;resize:none}
 /* кнопка чата на всех страницах: чёрная обводка и чёрный значок (Вова 22:14), при наведении заливка чёрным */
 .bot__open{background:#FAFBF8;box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none}
-.bot__open:hover,.bot__open:focus-visible{background:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);color:#FAFBF8}
+.bot__open:focus-visible{background:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);color:#FAFBF8}@media (hover:hover){.bot__open:hover{background:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);color:#FAFBF8}}

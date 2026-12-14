@@ -67,7 +67,7 @@
   // город → офис изнутри (кейс) → назад над городом → цех изнутри (кейс) → отъезд к пустому месту.
   // Длины отрезков в высотах экрана; вид камеры = прямоугольник мира, переход между видами = чистый наезд вокруг неподвижной точки.
   var city = $('.city');
-  if (city) cityApi = (function () {
+  if (city && !document.documentElement.classList.contains('is-m')) cityApi = (function () {
     var pin = $('.city__pin', city), world = $('.world', city), town = $('.w-town', city);
     var ins = $$('.w-in', city), cases = $$('.city__case[data-i]', city), fin = $('.city__fin', city);
     var hero = $('.city__hero', city), more = $('.more', city), moreFin = $('.more--fin', city), tags = $$('.tagpos', city);

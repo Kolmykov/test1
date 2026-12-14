@@ -410,6 +410,7 @@
   }
   if (!pairs.length) return;
   document.documentElement.classList.add('fx-stack');
+  if (document.documentElement.classList.contains('is-m')) return;
   var raf = 0;
   function measure() {
     pairs.forEach(function (q) {
