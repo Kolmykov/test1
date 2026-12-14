@@ -15,8 +15,10 @@
   function ball(x, y, z, r, o) { o = o || {}; o.k = 'ball'; o.x = x; o.y = y; o.z = z; o.r = r; o.x0 = x - r; o.x1 = x + r; o.y0 = y - r; o.y1 = y + r; o.z0 = z - r; o.z1 = z + r; return o; }
   function spot(x, y, z, r, a) { return { k: 'spot', x: x, y: y, z: z, r: r, a: a, x0: x - r, x1: x + r, y0: y - r, y1: y + r, z0: z, z1: z + 0.001 }; }
 
+  // размер холста по раскладке, без transform: лист при наезде следующего уменьшается, а холст не должен пересоздаваться
+  function csize(cv) { var z = cv.currentCSSZoom; if (z && cv.clientWidth) return { width: cv.clientWidth * z, height: cv.clientHeight * z }; var r = cv.getBoundingClientRect(); return { width: r.width, height: r.height }; }
   function draw(cv, items, yaw, scale, alpha) {
-    var dpr = Math.min(3, window.devicePixelRatio || 1), q = cv.getBoundingClientRect();
+    var dpr = Math.min(2, window.devicePixelRatio || 1), q = cv._q || (cv._q = csize(cv));
     var W = Math.max(1, Math.round(q.width * dpr)), H = Math.max(1, Math.round(q.height * dpr));
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
     var g = cv.getContext('2d'); g.clearRect(0, 0, W, H);
@@ -308,24 +310,35 @@
   ['k12', 'k15', 'k50', 'k18', 'k100'].forEach(function (k) { FIG[k].rest = 5.9; }); FIG.k4.rest = 5.3; ['k25', 'k43', 'k14'].forEach(function (k) { FIG[k].rest = 6.8; }); FIG.k5.rest = 3.6;
   FIG.p1.rest = 5.3; FIG.p2.rest = 6.3; FIG.p3.rest = 5.2; FIG.p4.rest = 5.6; FIG.p5.rest = 1; FIG.p6.rest = 0;
 
+  // ключ кадра: те же положения и прозрачность всех предметов = тот же рисунок
+  function key4(fig, yaw, sc, al) {
+    var k = yaw.toFixed(3) + '|' + sc.toFixed(3) + '|' + al.toFixed(3) + '|' + (fig.oy || 0), it = fig.items, o;
+    for (var i = 0; i < it.length; i++) { o = it[i]; k += '|' + o.x0.toFixed(3) + ',' + o.y0.toFixed(3) + ',' + o.z0.toFixed(3) + ',' + o.x1.toFixed(3) + ',' + o.y1.toFixed(3) + ',' + o.z1.toFixed(3) + ',' + (o.a === undefined ? 1 : o.a).toFixed(3) + ',' + (o.s === undefined ? 1 : o.s).toFixed(3) + (o.hatch ? ',' + o.hatch.a.toFixed(3) : ''); }
+    return k;
+  }
+
   // ---------- сцена на странице: появление, простой, уход ----------
   function Stage(cv, name) {
-    var self = this, t0 = performance.now(), vis = false, raf = 0, st = { a: 0, yaw: -1.2, sc: 0.62, al: 0 }, tgt = name, phase = 'in', pt = performance.now(), next = null;
+    var self = this, t0 = performance.now(), vis = false, raf = 0, st = { a: 0, yaw: -1.2, sc: 0.62, al: 0 }, tgt = name, phase = 'in', pt = performance.now(), next = null, last = '', lt = 0;
     this.name = name;
     function frame(now) {
       raf = 0; if (!vis) return;
+      if (now - lt < 12) { raf = requestAnimationFrame(frame); return; } lt = now;   // экран 120 Гц: не чаще 60 кадров в секунду
       var p = (now - pt) / 1000, f;
       if (phase === 'in') { f = out(p / 0.9); st.a = clamp(p / 1.0, 0, 1); st.yaw = -1.15 * (1 - f); st.sc = mix(0.62, 1, f); st.al = sm(0, 0.45, p); cv.style.filter = p < 0.5 ? 'blur(' + (10 * (1 - sm(0, 0.5, p))).toFixed(1) + 'px)' : ''; if (p >= 1.05) { phase = 'idle'; t0 = now; } }
       else if (phase === 'out') { f = sm(0, 0.4, p); st.yaw = 0.5 * f * f; st.sc = mix(1, 0.78, f); st.al = 1 - f; cv.style.filter = 'blur(' + (10 * f).toFixed(1) + 'px)'; if (p >= 0.4) { tgt = next; self.name = tgt; phase = 'in'; pt = now; t0 = now; st.a = 0; } }
       var t = phase === 'idle' ? (now - t0) / 1000 : 0, fn = FIG[tgt], fig = fn(RM ? (fn.rest === undefined ? 2.2 : fn.rest) : t, RM ? 1 : st.a);   // без движения: кадр, где мысль фигуры видна целиком
-      draw.oy = fig.oy || 0; draw(cv, fig.items, RM ? 0 : st.yaw, fig.scale * (RM ? 1 : st.sc), RM ? 1 : st.al);
+      var yaw = RM ? 0 : st.yaw, sc = fig.scale * (RM ? 1 : st.sc), al = RM ? 1 : st.al, key = key4(fig, yaw, sc, al);
+      if (key !== last) { last = key; draw.oy = fig.oy || 0; draw(cv, fig.items, yaw, sc, al); }   // фигура стоит: холст не трогаем
       if (!RM || phase !== 'idle') raf = requestAnimationFrame(frame);
     }
     this.show = function (n) { if (n === tgt && phase !== 'out') return; next = n; if (RM) { tgt = n; self.name = n; phase = 'idle'; kick(); return; } if (phase !== 'out') { phase = 'out'; pt = performance.now(); } kick(); };
     function kick() { if (vis && !raf) raf = requestAnimationFrame(frame); }
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { var v = en[0].isIntersecting; if (v && !vis) { vis = true; if (phase === 'in' && st.al === 0) pt = performance.now(); kick(); } vis = v; }, { threshold: 0.15 }).observe(cv);
     else { vis = true; kick(); }
-    addEventListener('resize', kick);
+    function refit() { cv._q = null; last = ''; kick(); }                        // размер поменялся: перемерить и перерисовать
+    if ('ResizeObserver' in window) new ResizeObserver(refit).observe(cv);
+    addEventListener('resize', refit);
   }
   window.SPSFig = { Stage: Stage, FIG: FIG, draw: draw, CASE: CASE };
 

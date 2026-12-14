@@ -1088,3 +1088,6 @@ html .pg-figure[data-fig] .fx-dirs__marks i:nth-child(4){right:120px;bottom:56px
 /* 12.12 16:45 Вова: фигуры без серого фрейма, только объект и уголки */
 html .pg-figure,html [data-case-fig],html .fx-dirs__img[data-figs],html .sb-route__pic[data-fig]{background:none!important}
 html:has(#gorod) [data-n="case__img"]::before{content:none}
+
+/* 14.12: строки без запаса по ширине не обрезаются (на Mac текст бывает на 1–2% шире) */
+html .fx [data-n=vacancy__anketa],html #obyazannosti [data-n=row]{overflow:visible!important}

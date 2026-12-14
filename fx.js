@@ -744,3 +744,22 @@
   });
 })();
 // ===== /12.12 ответы на вопросы =====
+
+// 14.12: бесконечные анимации (подсказка «Листайте», свечение кнопок, бегущие строки, плывущие пятна) стоят, пока их не видно.
+// Иначе они крутятся за кадром и занимают главный поток на любой странице.
+(function () {
+  'use strict';
+  if (!('IntersectionObserver' in window)) return;
+  var SEL = '.sb-hint__l,.fx-glow,.btn,.fx-mq__track,.fx-drift,.more__arr,.mq7__track';
+  function inf(e) {
+    return [null, '::before', '::after'].some(function (p) { var c = getComputedStyle(e, p); return c.animationName !== 'none' && /infinite/.test(c.animationIterationCount); });
+  }
+  function boot() {
+    var st = document.createElement('style');
+    st.textContent = '.fx-off,.fx-off::before,.fx-off::after{animation-play-state:paused!important}';
+    document.head.appendChild(st);
+    var io = new IntersectionObserver(function (en) { en.forEach(function (x) { x.target.classList.toggle('fx-off', !x.isIntersecting); }); }, { rootMargin: '120px 0px' });
+    Array.prototype.forEach.call(document.querySelectorAll(SEL), function (e) { if (inf(e)) io.observe(e); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
