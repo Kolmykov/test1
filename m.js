@@ -30,7 +30,8 @@
   if (z && 'IntersectionObserver' in window) {
     bar = document.createElement('a'); bar.className = 'm-cta'; bar.href = '#zayavka'; bar.textContent = 'Оставить заявку'; bar.tabIndex = -1;
     document.body.appendChild(bar);
-    var own = [z, $('#footer'), $('.ms')].concat($$('a[href="#zayavka"]').filter(function (a) { return a !== bar && !a.closest('.hdr') && !a.closest('.menu'); })).filter(Boolean);
+    // 14.12 15:48 «мелькает»: прячется только у формы, у подвала, в городке и пока на экране кнопка заявки первого экрана; у кнопок блоков ниже не мигает
+    var own = [z, $('#footer'), $('.ms')].concat($$('a[href="#zayavka"]').filter(function (a) { return a !== bar && !a.closest('.hdr') && !a.closest('.menu') && !a.closest('.bot') && !a.closest('.ms') && a.getBoundingClientRect().top + scrollY < innerHeight; })).filter(Boolean);
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { seen[own.indexOf(e.target)] = e.isIntersecting; }); cta(); }, { rootMargin: '0px 0px -40px 0px' });
     own.forEach(function (el) { io.observe(el); });
     addEventListener('scroll', cta, { passive: true });
