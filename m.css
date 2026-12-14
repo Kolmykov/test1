@@ -28,8 +28,8 @@ body{overflow-x:clip}
 .fx [data-n=lead]{font-size:18px!important;line-height:26px!important}
 .fx [data-n=row]{display:flex;flex-direction:column;gap:16px;margin-bottom:32px}
 
-/* кнопки из Figma: высота 56, во всю ширину колонки */
-.fx a.fx-btn,.fx button.fx-btn.fx-submit{display:flex!important;align-items:center;justify-content:center;gap:12px;width:100%!important;height:56px!important;box-sizing:border-box;padding:0 24px}
+/* кнопки из Figma: высота 56, по ширине текста, как на компьютере (14.12: «не по стилю как на десктопе») */
+.fx a.fx-btn,.fx button.fx-btn.fx-submit{display:inline-flex!important;align-self:flex-start;justify-self:start;align-items:center;justify-content:center;gap:12px;width:auto!important;max-width:100%;height:56px!important;box-sizing:border-box;padding:0 24px}
 .fx .fx-btn [data-n=button__label]{font-size:18px!important;line-height:24px!important;white-space:nowrap!important}
 .fx .fx-btn--round{display:grid!important;place-items:center;width:56px!important;height:56px!important}
 .fx .fx-btn [data-n=button__icon]{flex:none}
@@ -57,10 +57,10 @@ body{overflow-x:clip}
 /* ---------- главная: городок идёт обычной прокруткой ---------- */
 .city{height:auto!important}
 .city__pin{position:static;height:auto;min-height:0;overflow:visible;display:flex;flex-direction:column;max-width:640px;margin-left:auto;margin-right:auto}
-.city .city__hero{position:static;order:1;align-items:stretch;text-align:left;padding:16px var(--mp) 0}
+.city .city__hero{position:static;order:1;align-items:center;text-align:center;padding:16px var(--mp) 0}
 .city .hero h1{font-size:36px;line-height:40px;letter-spacing:-.02em}
 .city .hero .sub{margin-top:16px;font-size:18px;line-height:26px}
-.city .hero__btns{margin-top:24px;flex-direction:column;gap:12px}
+.city .hero__btns{display:grid;grid-template-columns:max-content;justify-content:center;margin-top:24px;gap:12px}
 .city .hero .btn,.city .hero .btn2{display:flex;align-items:center;justify-content:center;height:56px;padding:0 24px;font-size:18px;line-height:24px}
 .city .city__stage{position:relative;inset:auto;order:2;margin-top:8px;overflow:visible}
 .city .city__stage::after{display:none}
@@ -100,7 +100,7 @@ body{overflow-x:clip}
 .pg-lead{font-size:18px;line-height:26px}
 .pg-hero__l .pg-lead .pg-soft{margin-top:8px}
 .pg-acts,.pg-hero__row--split .pg-acts{margin-top:24px;gap:12px}
-.pg .pg-btn,.pg-soft-btn{width:100%;justify-content:center;padding:0 24px;font-size:18px;line-height:24px}
+.pg .pg-btn,.pg-soft-btn{width:auto;max-width:100%;align-self:flex-start;justify-content:center;padding:0 24px;font-size:18px;line-height:24px}
 .pg-lead .pg-soft{width:auto}
 .pg-hero__proof{margin-top:32px}
 .pg-hero__num{font-size:40px;line-height:48px}
@@ -151,6 +151,9 @@ html .pg-figure{width:100%;height:auto;aspect-ratio:4/3;margin-top:24px}
 .sb-float,.sb-links,.sb-aud{grid-template-columns:1fr;gap:12px}
 .sb-card{min-height:0;gap:12px;padding:24px}
 .sb-float>*{transform:none!important}
+/* телефон: эффекты, привязанные к прокрутке, стоят на месте. На iPhone панель браузера сворачивается при прокрутке, и такие сдвиги дёргаются (видео Вовы 14.12) */
+html.is-m .sb-par{--py:0px!important}
+html.is-m .pg-stage{--s:1!important}
 .sb-card__v{font-size:36px;line-height:44px;white-space:normal}
 .sb-card__c{font-size:16px;line-height:24px}
 .sb-aud__c{min-height:0;gap:12px;padding:24px}
@@ -229,11 +232,12 @@ html.is-m .fx-dirs__marks i:nth-child(4){right:14%!important;bottom:8%!important
 .fx-dir__name{font-size:24px;line-height:30px;letter-spacing:-.02em;white-space:normal}
 .fx-dir__in{padding-left:36px}
 .fx-dir__text{width:auto;font-size:16px;line-height:24px}
-.fx-btn--flow{display:flex;justify-content:center;width:100%;box-sizing:border-box;height:56px;margin:20px 0 24px;padding:0 24px;font-size:18px;line-height:24px}
+.fx-btn--flow{display:inline-flex;justify-content:center;width:auto;max-width:100%;box-sizing:border-box;height:56px;margin:20px 0 24px;padding:0 24px;font-size:18px;line-height:24px}
 
 .fx--sezon>.fx__c{padding-top:16px!important;padding-bottom:16px!important}
-.fx [data-n=sezon__panel]{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:40px 0 48px}
-.fx [data-n=sezon__lead]{font-size:22px!important;line-height:30px!important;text-align:left!important}
+.fx [data-n=sezon__panel]{display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;padding:40px 0 48px}
+.fx [data-n=sezon__lead]{font-size:22px!important;line-height:30px!important;text-align:center!important}
+.fx [data-n=sezon__panel] .fx-btn{align-self:center}
 
 .fx [data-n=case__head]{display:flex;flex-wrap:wrap;align-items:center;gap:12px 8px;margin-bottom:24px}
 .fx [data-n=case__head] [data-n=label__dot]{flex:none}
@@ -317,25 +321,30 @@ html.is-m .fx-dirs__marks i:nth-child(4){right:14%!important;bottom:8%!important
 /* ---------- подвал: белый лист со ссылками и контактами, под ним логотип ---------- */
 html body .fx.fx--footer{height:auto!important}
 html body .fx.fx--footer::before{height:auto;bottom:calc(136px + env(safe-area-inset-bottom));border-radius:32px}
-html body .fx.fx--footer>.fx__c{position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:28px;height:auto!important;margin-top:0;padding-top:48px;padding-bottom:calc(48px + env(safe-area-inset-bottom))}
-.fx--footer>.fx__c>*{grid-column:1/-1}
-.fx--footer>.fx__c>[data-n=footer__box]{grid-column:auto;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
-.fx--footer>.fx__c>[data-n=footer__box]:nth-of-type(3),.fx--footer>.fx__c>[data-n=footer__box]:nth-of-type(4){grid-column:1/-1}
-.fx--footer>.fx__c>[data-n=footer__box]:nth-of-type(3){display:block;column-count:2;column-gap:16px}
-.fx--footer>.fx__c>[data-n=footer__box]:nth-of-type(3)>*{display:block;break-inside:avoid}
-.fx--footer>.fx__c>[data-n=footer__box]:nth-of-type(3)>[data-n=footer__title]:not(:first-child){break-before:column;margin-top:0}
-.m-nl{white-space:pre}
-.fx--footer [data-n=footer__title]{margin:16px 0 0;padding:11px 0;font-size:16px!important;line-height:22px!important}
-.fx--footer [data-n=footer__box]>[data-n=footer__title]:first-child{margin-top:0}
-.fx--footer [data-n=footer__item]{padding:12px 0;font-size:14px!important;line-height:20px!important}
-.fx--footer [data-n=footer__box] [data-n=footer__text]{margin-top:14px;font-size:14px!important;line-height:20px!important}
-.fx--footer a[data-n=footer__value]{padding:10px 0!important}
-.fx--footer [data-n=footer__value]{padding:4px 0;font-size:18px!important;line-height:24px!important}
-.fx--footer .f7__bot{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:auto!important;height:auto!important;margin-top:4px;padding:0 0 32px;border:0}
+/* подвал (14.12, «всё как-то криво», «контакты растянуть на весь экран»): группы ссылок строками на всю ширину, раскрываются по нажатию; контакты строками: подпись слева, номер справа */
+html body .fx.fx--footer>.fx__c{position:relative;display:flex;flex-direction:column;align-items:stretch;height:auto!important;margin-top:0;padding-top:32px;padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+.fx--footer>.fx__c>[data-n=footer__box]{display:block;min-width:0}
+.fx--footer .m-fg__h.m-only{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:56px;margin:0;padding:0;border:0;background:none;color:#05140F;font:500 18px/24px Onest,system-ui,sans-serif;letter-spacing:-.01em;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.m-fg__h svg{flex:none;transition:transform 300ms var(--ease-out)}
+.m-fg.is-open .m-fg__h svg{transform:rotate(180deg)}
+.m-fg__h:active{opacity:.6}
+.m-fg__b{display:grid;grid-template-rows:0fr;transition:grid-template-rows 450ms var(--ease-out)}
+.m-fg.is-open .m-fg__b{grid-template-rows:1fr}
+.m-fg__in{display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;min-height:0}
+.m-fg:not(.is-open) .m-fg__in{visibility:hidden;transition:visibility 0s 450ms}
+.m-fg__in>[data-n=footer__title]{display:none!important}
+.fx--footer .m-fg__in [data-n=footer__item]{padding:10px 0;font-size:16px!important;line-height:24px!important}
+.m-fg__in>:last-child{margin-bottom:12px}
+.fx--footer>.fx__c>.m-fc{display:flex;flex-direction:column;margin-top:32px}
+.fx--footer .m-fc>[data-n=footer__title]{margin:0 0 4px;padding:0;font-size:18px!important;line-height:24px!important}
+.m-fr{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px}
+.fx--footer .m-fr>[data-n=footer__text]{flex:1 1 auto;min-width:0;margin:0;padding:0;font-size:14px!important;line-height:20px!important}
+.fx--footer .m-fr>[data-n=footer__value]{flex:none;text-align:right;padding:12px 0!important;font-size:16px!important;line-height:24px!important;white-space:nowrap!important}
+.fx--footer .f7__bot{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:auto!important;height:auto!important;margin-top:24px;padding:0 0 32px;border:0}
 .fx--footer .f7__bot::before{display:none}
 .fx--footer .f7__bot a[data-n=footer__text]{padding:12px 0!important}
 .fx--footer .f7__bot [data-n=footer__text]{padding:4px 0;font-size:14px!important;line-height:20px!important}
-html body .fx.fx--footer [data-n=footer__logo]{justify-self:center;display:flex;align-items:center;width:134px!important;height:44px!important;margin-top:18px}
+html body .fx.fx--footer [data-n=footer__logo]{align-self:center;justify-self:center;display:flex;align-items:center;width:134px!important;height:44px!important;margin-top:18px}
 html body .fx.fx--footer [data-n=footer__logo] svg{width:134px;height:40px}
 .fx--footer .fx__bleed[data-n=footer__line]{display:none}
 
@@ -370,8 +379,8 @@ html body .fx.fx--footer [data-n=footer__logo] svg{width:134px;height:40px}
 .pg-in--area{padding:16px}
 .pg-chips{gap:8px}
 .fx .pg-chip{height:44px;padding:0 18px;font-size:16px;line-height:22px}
-.fx .pg-add{width:100%;justify-content:center;padding:0 24px;font-size:17px;line-height:24px}
-.pg-send{align-items:stretch;gap:20px;margin-top:0}
+.fx .pg-add{width:auto;max-width:100%;align-self:flex-start;justify-content:center;padding:0 24px;font-size:18px;line-height:24px}
+.pg-send{align-items:flex-start;gap:20px;margin-top:0}
 .pg-check{align-items:flex-start;font-size:14px;line-height:20px}
 .pg-done__t{font-size:36px;line-height:40px}
 /* отклик на касание: наведения на телефоне нет */
@@ -388,6 +397,7 @@ html body .fx.fx--footer [data-n=footer__logo] svg{width:134px;height:40px}
 .fx .fx-chip,.fx .pg-chip{min-width:44px!important;justify-content:center}
 }
 @media (max-width:899px) and (prefers-reduced-motion:reduce){.m-cta{transition:none}
+.m-fg__b,.m-fg__h svg{transition:none}.m-fg:not(.is-open) .m-fg__in{transition:none}
 }
 @media (min-width:900px){.m-wbr{display:none}
 .city .world>picture>img.w-town{left:-320px;top:-135px;width:2400px;height:1350px;will-change:opacity}}

@@ -30,11 +30,32 @@
   if (z && 'IntersectionObserver' in window) {
     bar = document.createElement('a'); bar.className = 'm-cta'; bar.href = '#zayavka'; bar.textContent = 'Оставить заявку'; bar.tabIndex = -1;
     document.body.appendChild(bar);
-    var own = [z, $('#footer')].concat($$('a[href="#zayavka"]').filter(function (a) { return a !== bar && !a.closest('.hdr') && !a.closest('.menu'); })).filter(Boolean);
+    var own = [z, $('#footer'), $('.ms')].concat($$('a[href="#zayavka"]').filter(function (a) { return a !== bar && !a.closest('.hdr') && !a.closest('.menu'); })).filter(Boolean);
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { seen[own.indexOf(e.target)] = e.isIntersecting; }); cta(); }, { rootMargin: '0px 0px -40px 0px' });
     own.forEach(function (el) { io.observe(el); });
     addEventListener('scroll', cta, { passive: true });
   }
+
+  // ---------- подвал: группы ссылок раскрываются по нажатию, контакты строками (14.12) ----------
+  var fN = 0, ICO = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 8L10 14L16 8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>';
+  $$('#footer [data-n=footer__box]').forEach(function (box) {
+    if ($('[data-n=footer__value]', box)) {
+      box.classList.add('m-fc');
+      $$('[data-n=footer__text]', box).forEach(function (t) { var v = t.nextElementSibling; if (!v || v.getAttribute('data-n') !== 'footer__value') return; var r = document.createElement('div'); r.className = 'm-fr'; box.insertBefore(r, t); r.appendChild(t); r.appendChild(v); });
+      return;
+    }
+    var cur = null;
+    [].slice.call(box.children).forEach(function (k) {
+      if (k.getAttribute('data-n') === 'footer__title') {
+        var g = document.createElement('div'), id = 'm-fg-' + (fN++);
+        g.className = 'm-fg';
+        g.innerHTML = '<button type="button" class="m-only m-fg__h" aria-expanded="false" aria-controls="' + id + '"><span></span>' + ICO + '</button><div class="m-fg__b" id="' + id + '"><div class="m-fg__in"></div></div>';
+        var h = g.firstChild; h.firstChild.textContent = k.textContent.replace(/\s+/g, ' ').trim();
+        box.insertBefore(g, k); cur = g.lastChild.firstChild; cur.appendChild(k);
+        h.addEventListener('click', function () { var on = !g.classList.contains('is-open'); g.classList.toggle('is-open', on); h.setAttribute('aria-expanded', on ? 'true' : 'false'); });
+      } else if (cur) cur.appendChild(k);
+    });
+  });
 
   // ---------- поле сообщения растёт вместе с текстом ----------
   $$('.fx-form textarea').forEach(function (ta) {

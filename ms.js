@@ -82,20 +82,27 @@
   }
 
   // ---------- размеры ----------
-  var cw = 0, ch = 0, sh = 0, dpr = 1, vh = 0, top0 = 0;
+  // 14.12 Вова «моргание»: на iPhone панель браузера прячется и появляется при смене направления прокрутки, innerHeight
+  // меняется на 80–100 px. Раньше от него считалась высота раздела (×7), и всё ниже сцены прыгало на 500–600 px.
+  // Теперь длина раздела считается от «малой» и «большой» высоты экрана (svh, lvh): они от панели не зависят.
+  // Закреплённый слой высотой 100dvh сам подстраивается под панель, раздел при этом не меняется.
+  var cw = 0, ch = 0, sh = 0, dpr = 1, vh = 0, lvh = 0, top0 = 0, lastW = 0;
+  var probe = function (u) { var d = document.createElement('div'); d.style.cssText = 'position:absolute;left:-9px;top:0;width:1px;visibility:hidden;pointer-events:none;height:100vh;height:100' + u; document.body.appendChild(d); var h = d.offsetHeight; d.remove(); return h || innerHeight; };
   function size() {
-    vh = innerHeight; cw = spin.clientWidth;
+    if (innerWidth === lastW && vh) { top0 = sec.getBoundingClientRect().top + scrollY; kick(); return; }   // поменялась только высота (панель браузера): раздел не трогаем
+    lastW = innerWidth; vh = probe('svh'); lvh = Math.max(vh, probe('lvh')); cw = spin.clientWidth;
     var ph = 0; cards.style.minHeight = '';
     [].forEach.call(cards.children, function (c) { c.classList.add('is-meas'); ph = Math.max(ph, c.offsetHeight); c.classList.remove('is-meas'); });
     cards.style.minHeight = ph + 'px';
-    sh = Math.max(240, vh - panel.offsetHeight + 24);                            // зона сцены над панелью (низ уходит в белое)
+    sh = Math.max(240, vh - panel.offsetHeight + 24);                            // зона сцены над панелью по малой высоте экрана: панель браузера её не закрывает
     dpr = Math.min(1.5, devicePixelRatio || 1); ch = sh;                           // 1,5: детали картинки городка и кадров мельче не бывают (Vectr держит 1,25 на iPhone)
     var W = Math.round(cw * dpr), H = Math.round(ch * dpr);
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; cv.style.height = ch + 'px'; }
-    spin.style.height = vh + 'px'; sec.style.height = Math.round((L + 1) * vh) + 'px';
+    sec.style.height = Math.round(L * vh + lvh) + 'px';
     top0 = sec.getBoundingClientRect().top + scrollY;
     kick();
   }
+  function refit() { lastW = 0; size(); }                                       // шрифты пришли, страница загрузилась: пересчитать всё
 
   // ---------- рисование ----------
   var cam = CAM0, s = 1;
@@ -201,8 +208,8 @@
   function go(k) { var a = S[1 + k * 4 + 1].a; scrollTo({ top: top0 + a * vh + 2, behavior: 'smooth' }); }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', size);
-  addEventListener('load', size);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+  addEventListener('load', refit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
   size();
   window.__ms = { S: S, L: L, B: B, cam: function () { return cam; } };
 })();
