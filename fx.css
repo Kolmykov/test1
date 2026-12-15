@@ -1091,3 +1091,7 @@ html:has(#gorod) [data-n="case__img"]::before{content:none}
 
 /* 14.12: строки без запаса по ширине не обрезаются (на Mac текст бывает на 1–2% шире) */
 html .fx [data-n=vacancy__anketa],html #obyazannosti [data-n=row]{overflow:visible!important}
+
+/* 15.12 «Листайте» на каждом шаге городка: над строкой глав (её низ + 32 высота + 16 зазор); скрытая подсказка не крутит линию */
+.city .sb-hint.is-step{bottom:calc(clamp(16px,1.7vw,28px) + 48px);bottom:calc(round(clamp(16px,1.7vw,28px),4px) + 48px)}
+.city .sb-hint.is-hid .sb-hint__l::after{animation:none}

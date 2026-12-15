@@ -448,7 +448,14 @@
       ev.preventDefault(); step(d);
     });
     window.addEventListener('touchstart', stopGlide, { passive: true });
-    return { stopY: stopY, end: function () { return y0 + TOTAL * H; } };
+    // 15.12 «Листайте» на каждом шаге: видна у каждой остановки (здание открыто, текст на месте) и на финале, гаснет, когда страница поехала дальше
+    function hintO() {
+      if (!H) return 0;
+      var u = (window.scrollY - y0) / H, o = 0, F0 = TOTAL - SEG[SEG.length - 1].len;
+      for (var i = 0; i < HS.length; i++) o = Math.max(o, sm(HS[i] + 0.34, HS[i] + 0.46, u) * (1 - sm(HE[i], HE[i] + 0.08, u)));
+      return Math.max(o, sm(F0 + 0.12, F0 + 0.24, u) * (1 - sm(TOTAL, TOTAL + 0.1, u)));
+    }
+    return (window.SPSCity = { stopY: stopY, end: function () { return y0 + TOTAL * H; }, hint: hintO });
   })();
   // подпись здания и «Листайте» ведут к остановке камеры (внутри истории, без «Назад»)
   $$('[data-stop]').forEach(function (a) {
