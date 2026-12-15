@@ -85,11 +85,11 @@
     var FLY = 0.5, OPEN0 = 0.56, WORKF = 0.7, STOPF = 0.8;
     var N = ins.length, SEG = [{ k: 'hold', v: 'hero', len: 0.2 }, { k: 'in', a: 'hero', b: 's0', i: 0, len: 0.9 }, { k: 'hold', v: 's0', i: 0, len: 0.6 }];
     for (var n = 1; n < N; n++) SEG.push({ k: 'out', a: 's' + (n - 1), b: 'ov', i: n - 1, len: 0.45 }, { k: 'in', a: 'ov', b: 's' + n, i: n, len: 0.7 }, { k: 'hold', v: 's' + n, i: n, len: 0.6 });
-    SEG.push({ k: 'fin', a: 's' + (N - 1), b: 'fin', i: N - 1, len: 0.9 }, { k: 'hold', v: 'fin', len: 0.5 });
+    SEG.push({ k: 'fin', a: 's' + (N - 1), b: 'fin', i: N - 1, len: 0.9 }, { k: 'hold', v: 'fin', len: 0.15 });
     var TOTAL = SEG.reduce(function (s, x) { return s + x.len; }, 0);
     // опорные точки: первый экран, остановка у каждого здания (работа сделана, текст на месте), середина финала
     var AN = [0], HE = [], IN0 = [], HS = [];
-    (function () { var acc = 0; SEG.forEach(function (g) { if (g.k === 'hold' && g.v !== 'hero') { AN.push(acc + g.len * (g.i !== undefined ? STOPF : 0.5)); if (g.i !== undefined) { HS[g.i] = acc; HE[g.i] = acc + g.len; } } if (g.k === 'in') IN0[g.i] = acc; acc += g.len; }); })();
+    (function () { var acc = 0; SEG.forEach(function (g) { if (g.k === 'hold' && g.v !== 'hero') { AN.push(acc + g.len * (g.i !== undefined ? STOPF : 1));   /* финал: остановка на краю сцены */ if (g.i !== undefined) { HS[g.i] = acc; HE[g.i] = acc + g.len; } } if (g.k === 'in') IN0[g.i] = acc; acc += g.len; }); })();
     // кадры зданий: грузятся, когда до здания около одной остановки; далёкие отпускаем, чтобы не держать память
     // 12.12 оптимизация: кадр хранится распакованным (ImageBitmap). Иначе браузер выбрасывает распакованные картинки из кэша
     // и распаковывает их заново прямо в момент отрисовки, в главном потоке: отсюда рывки при раскрытии здания.
@@ -408,10 +408,11 @@
     function stops() { var a = AN.map(function (u) { return y0 + u * H; }); a.push(y0 + TOTAL * H); return a; }
     function pinned(d) { var y = window.scrollY, e = y0 + TOTAL * H; return d > 0 ? y >= y0 - 1 && y < e - 1 : y > y0 + 1 && y <= e + 0.35 * H; }   // снизу в сцену входим доводкой к финалу, а не проскакиваем его
     function stopGlide() { if (glide) { cancelAnimationFrame(glide.raf); glide = null; glideEnd = performance.now(); } }
-    function glideTo(y, d) {
-      stopGlide();
-      var from = window.scrollY, dist = Math.abs(y - from), dur = Math.min(3000, Math.max(700, 1500 * dist / H)), t0 = performance.now();
-      glide = { to: y, dir: d, raf: 0, y: from };
+    function glideTo(y, d, k) {
+      stopGlide(); k = k || 1;
+      // 15.12: доводка быстрее (1,1 с на экран); k > 1: человек листает дальше во время доводки, едем быстрее
+      var from = window.scrollY, dist = Math.abs(y - from), dur = Math.max(350, Math.min(2200, Math.max(600, 1100 * dist / H)) / k), t0 = performance.now();
+      glide = { to: y, dir: d, raf: 0, y: from, k: k, t0: t0, h: 0 };
       (function tick(now) {
         if (!glide) return;
         if (Math.abs(window.scrollY - glide.y) > 3) { stopGlide(); return; }      // страницу прокрутили чем-то ещё: уступаем
@@ -420,22 +421,43 @@
         if (p < 1) glide.raf = requestAnimationFrame(tick); else stopGlide();
       })(t0);
     }
-    function step(d) {
-      if (glide && glide.dir === d) return;                                         // доводка уже идёт: новые события того же направления не копим
+    function step(d, more) {
+      if (glide && glide.dir === d) {                                               // доводка уже идёт
+        var now = performance.now();
+        if (more && now - glide.t0 > 200 && now - glide.h > 220) hurry(d);          // новый жест в ту же сторону: дальше и быстрее
+        return;                                                                     // хвост того же жеста не копим
+      }
       var S = stops(), y = window.scrollY, tgt = null, n;
       if (d > 0) { for (n = 0; n < S.length; n++) if (S[n] > y + 4) { tgt = S[n]; break; } }
       else { for (n = S.length - 2; n >= 0; n--) if (S[n] < y - 4) { tgt = S[n]; break; } }   // вверх: сразу к финалу, край сцены не остановка
       if (tgt !== null) glideTo(tgt, d);
     }
+    // 15.12 ускорение: цель — следующая остановка за текущей, скорость растёт с каждым жестом (до 4 раз); дальше конца сцены не едем
+    function hurry(d) {
+      var S = stops(), t = glide.to, nx = t, n;
+      if (d > 0) { for (n = 0; n < S.length; n++) if (S[n] > t + 4) { nx = S[n]; break; } }
+      else { for (n = S.length - 2; n >= 0; n--) if (S[n] < t - 4) { nx = S[n]; break; } }
+      var k = Math.min(4, glide.k + 1); glideTo(nx, d, k); glide.h = performance.now();
+    }
+    var hist = [0, 0, 0], lastTs = 0, lastRate = 0, lastNotch = false;
     window.addEventListener('wheel', function (ev) {
       if (RM || ev.ctrlKey || ev.defaultPrevented) return;
       var d = ev.deltaY > 0 ? 1 : ev.deltaY < 0 ? -1 : 0; if (!d || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) return;
       if (ev.target.closest && ev.target.closest('.bot__win,.menu')) return;         // чат и меню листаются сами
       if (!pinned(d)) { stopGlide(); return; }
-      var now = performance.now(), fresh = now - wheelT > 160; wheelT = now;
+      var now = performance.now(), gap = now - wheelT, fresh = gap > 160; wheelT = now;
       ev.preventDefault();
-      if (!glide && !fresh && (now - glideEnd < 500 || (ev.deltaMode === 0 && Math.abs(ev.deltaY) < 30))) return;   // хвост инерции тачпада после доводки: тот же жест, мелкие затухающие шаги
-      step(d);
+      // новый жест во время доводки: пауза, строки вместо пикселей, щелчки колеса мыши подряд или резкий рывок, а не затухающая инерция тачпада.
+      // Щелчок: событие реже раза в 25 мс (тачпад шлёт каждый кадр), шаг кратен 100 или 120, или 100·масштаб экрана, или повторяет прошлый; считается второй подряд.
+      // Рывок: сдвиг больше двух последних в 2 раза и скорость выросла (склеенные браузером события дают двойной сдвиг при той же скорости).
+      var ab = Math.abs(ev.deltaY), dt = Math.max(8, Math.min(200, ev.timeStamp - lastTs)), rate = ab / dt, u = 100 * (window.devicePixelRatio || 1), q = Math.round(ab / u);
+      var exact = ab % 100 === 0 || ab % 120 === 0 || (q >= 1 && Math.abs(ab - q * u) < 0.01) || ab === hist[2];
+      var notchLike = ab >= 80 && gap > 24 && exact, notch = notchLike && lastNotch;
+      var rise = ab >= 50 && ab > 2 * Math.max(hist[0], hist[1], hist[2]) && rate > 1.3 * lastRate;
+      var more = fresh || ev.deltaMode !== 0 || notch || rise;
+      lastNotch = notchLike || (fresh && ab >= 80); hist.shift(); hist.push(ab); lastRate = rate; lastTs = ev.timeStamp;
+      if (!glide && !fresh && !more && (now - glideEnd < 500 || (ev.deltaMode === 0 && ab < 30))) return;   // хвост инерции тачпада после доводки: тот же жест, мелкие затухающие шаги
+      step(d, more);
     }, { passive: false });
     window.addEventListener('keydown', function (ev) {
       if (RM || ev.defaultPrevented || ev.altKey || ev.ctrlKey || ev.metaKey) return;
@@ -445,7 +467,7 @@
       var d = (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !ev.shiftKey)) ? 1 : (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && ev.shiftKey)) ? -1 : 0;
       if (!d) { if (k === 'Home' || k === 'End') stopGlide(); return; }
       if (!pinned(d)) return;
-      ev.preventDefault(); step(d);
+      ev.preventDefault(); step(d, true);
     });
     window.addEventListener('touchstart', stopGlide, { passive: true });
     // 15.12 «Листайте» на каждом шаге: видна у каждой остановки (здание открыто, текст на месте) и на финале, гаснет, когда страница поехала дальше
@@ -453,7 +475,7 @@
       if (!H) return 0;
       var u = (window.scrollY - y0) / H, o = 0, F0 = TOTAL - SEG[SEG.length - 1].len;
       for (var i = 0; i < HS.length; i++) o = Math.max(o, sm(HS[i] + 0.34, HS[i] + 0.46, u) * (1 - sm(HE[i], HE[i] + 0.08, u)));
-      return Math.max(o, sm(F0 + 0.12, F0 + 0.24, u) * (1 - sm(TOTAL, TOTAL + 0.1, u)));
+      return Math.max(o, sm(F0 + 0.03, F0 + 0.12, u) * (1 - sm(TOTAL, TOTAL + 0.1, u)));
     }
     return (window.SPSCity = { stopY: stopY, end: function () { return y0 + TOTAL * H; }, hint: hintO });
   })();
