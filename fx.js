@@ -689,14 +689,15 @@
   var h = document.createElement('div'); h.className = 'sb-hint'; h.setAttribute('aria-hidden', 'true');
   h.innerHTML = '<span class="sb-hint__t">Листайте</span><span class="sb-hint__l"></span>';
   var bar0 = document.querySelector('.city .city__bar'); (bar0 ? bar0.parentNode : hero).appendChild(h);
-  var raf = 0, bar = document.querySelector('.city .city__bar');
+  var raf = 0, bar = document.querySelector('.city .city__bar'), still = true, stillT = 0;
+  function moved() { still = false; clearTimeout(stillT); stillT = setTimeout(function () { still = true; upd(); }, 450); }   // 15.12: на остановке только когда страница стоит
   function upd() {
-    raf = 0; var o0 = Math.max(0, 1 - scrollY / 160), c = window.SPSCity, s = c && c.hint ? c.hint() : 0, o = Math.max(o0, s);   // 15.12: первый экран или остановка городка
+    raf = 0; var o0 = Math.max(0, 1 - scrollY / 160), c = window.SPSCity, s = still && c && c.hint && c.hint() > 0.5 ? 1 : 0, o = Math.max(o0, s);   // 15.12: первый экран или остановка городка
     h.classList.toggle('is-step', s > o0); h.classList.toggle('is-hid', !o);
     h.style.setProperty('--hint-o', o.toFixed(3)); h.style.visibility = o ? '' : 'hidden';
     if (bar) { var b = Math.min(1, Math.max(0, (scrollY - 40) / 160)); bar.style.setProperty('--bar-o', b.toFixed(3)); bar.style.visibility = b ? '' : 'hidden'; }
   }
-  addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  addEventListener('scroll', function () { moved(); if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
   addEventListener('resize', upd); addEventListener('load', upd);
   upd();
 })();

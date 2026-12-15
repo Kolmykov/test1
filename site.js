@@ -83,9 +83,9 @@
     var NO = 10, NW = 12, NC = 6, NF = NO + NW + NC, F1 = NO + NW - 1, NK = 72, CL = [F1];
     (function () { for (var q = 0; q < NC; q++) CL.push(NO + NW + q); CL.push(2, 1, 0); })();
     var FLY = 0.5, OPEN0 = 0.56, WORKF = 0.7, STOPF = 0.8;
-    var N = ins.length, SEG = [{ k: 'hold', v: 'hero', len: 0.2 }, { k: 'in', a: 'hero', b: 's0', i: 0, len: 0.9 }, { k: 'hold', v: 's0', i: 0, len: 0.6 }];
-    for (var n = 1; n < N; n++) SEG.push({ k: 'out', a: 's' + (n - 1), b: 'ov', i: n - 1, len: 0.45 }, { k: 'in', a: 'ov', b: 's' + n, i: n, len: 0.7 }, { k: 'hold', v: 's' + n, i: n, len: 0.6 });
-    SEG.push({ k: 'fin', a: 's' + (N - 1), b: 'fin', i: N - 1, len: 0.9 }, { k: 'hold', v: 'fin', len: 0.15 });
+    var N = ins.length, SEG = [{ k: 'hold', v: 'hero', len: 0.15 }, { k: 'in', a: 'hero', b: 's0', i: 0, len: 0.55 }, { k: 'hold', v: 's0', i: 0, len: 0.4 }];   /* 15.12: путь 8 → 5,3 экрана, как у vectrfl.com (4,6) */
+    for (var n = 1; n < N; n++) SEG.push({ k: 'out', a: 's' + (n - 1), b: 'ov', i: n - 1, len: 0.3 }, { k: 'in', a: 'ov', b: 's' + n, i: n, len: 0.45 }, { k: 'hold', v: 's' + n, i: n, len: 0.4 });
+    SEG.push({ k: 'fin', a: 's' + (N - 1), b: 'fin', i: N - 1, len: 0.6 }, { k: 'hold', v: 'fin', len: 0.15 });
     var TOTAL = SEG.reduce(function (s, x) { return s + x.len; }, 0);
     // опорные точки: первый экран, остановка у каждого здания (работа сделана, текст на месте), середина финала
     var AN = [0], HE = [], IN0 = [], HS = [];
@@ -402,79 +402,12 @@
       var acc = 0;
       return y0 + AN[i + 1] * H;
     }
-    // 12.12 доводка: один жест прокрутки (колесо, тачпад, стрелки) ведёт к следующей остановке, обратный жест возвращает к предыдущей.
-    // Сама страница при этом прокручивается как обычно: полоса прокрутки, шкала и ссылки работают по-старому. При «уменьшить движение» доводки нет.
-    var glide = null, glideEnd = 0, wheelT = 0;
-    function stops() { var a = AN.map(function (u) { return y0 + u * H; }); a.push(y0 + TOTAL * H); return a; }
-    function pinned(d) { var y = window.scrollY, e = y0 + TOTAL * H; return d > 0 ? y >= y0 - 1 && y < e - 1 : y > y0 + 1 && y <= e + 0.35 * H; }   // снизу в сцену входим доводкой к финалу, а не проскакиваем его
-    function stopGlide() { if (glide) { cancelAnimationFrame(glide.raf); glide = null; glideEnd = performance.now(); } }
-    function glideTo(y, d, k) {
-      stopGlide(); k = k || 1;
-      // 15.12: доводка быстрее (1,1 с на экран); k > 1: человек листает дальше во время доводки, едем быстрее
-      var from = window.scrollY, dist = Math.abs(y - from), dur = Math.max(350, Math.min(2200, Math.max(600, 1100 * dist / H)) / k), t0 = performance.now();
-      glide = { to: y, dir: d, raf: 0, y: from, k: k, t0: t0, h: 0 };
-      (function tick(now) {
-        if (!glide) return;
-        if (Math.abs(window.scrollY - glide.y) > 3) { stopGlide(); return; }      // страницу прокрутили чем-то ещё: уступаем
-        var p = Math.min(1, (now - t0) / dur), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-        window.scrollTo({ top: from + (y - from) * e, behavior: 'instant' }); glide.y = window.scrollY;
-        if (p < 1) glide.raf = requestAnimationFrame(tick); else stopGlide();
-      })(t0);
-    }
-    function step(d, more) {
-      if (glide && glide.dir === d) {                                               // доводка уже идёт
-        var now = performance.now();
-        if (more && now - glide.t0 > 200 && now - glide.h > 220) hurry(d);          // новый жест в ту же сторону: дальше и быстрее
-        return;                                                                     // хвост того же жеста не копим
-      }
-      var S = stops(), y = window.scrollY, tgt = null, n;
-      if (d > 0) { for (n = 0; n < S.length; n++) if (S[n] > y + 4) { tgt = S[n]; break; } }
-      else { for (n = S.length - 2; n >= 0; n--) if (S[n] < y - 4) { tgt = S[n]; break; } }   // вверх: сразу к финалу, край сцены не остановка
-      if (tgt !== null) glideTo(tgt, d);
-    }
-    // 15.12 ускорение: цель — следующая остановка за текущей, скорость растёт с каждым жестом (до 4 раз); дальше конца сцены не едем
-    function hurry(d) {
-      var S = stops(), t = glide.to, nx = t, n;
-      if (d > 0) { for (n = 0; n < S.length; n++) if (S[n] > t + 4) { nx = S[n]; break; } }
-      else { for (n = S.length - 2; n >= 0; n--) if (S[n] < t - 4) { nx = S[n]; break; } }
-      var k = Math.min(4, glide.k + 1); glideTo(nx, d, k); glide.h = performance.now();
-    }
-    var hist = [0, 0, 0], lastTs = 0, lastRate = 0, lastNotch = false;
-    window.addEventListener('wheel', function (ev) {
-      if (RM || ev.ctrlKey || ev.defaultPrevented) return;
-      var d = ev.deltaY > 0 ? 1 : ev.deltaY < 0 ? -1 : 0; if (!d || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) return;
-      if (ev.target.closest && ev.target.closest('.bot__win,.menu')) return;         // чат и меню листаются сами
-      if (!pinned(d)) { stopGlide(); return; }
-      var now = performance.now(), gap = now - wheelT, fresh = gap > 160; wheelT = now;
-      ev.preventDefault();
-      // новый жест во время доводки: пауза, строки вместо пикселей, щелчки колеса мыши подряд или резкий рывок, а не затухающая инерция тачпада.
-      // Щелчок: событие реже раза в 25 мс (тачпад шлёт каждый кадр), шаг кратен 100 или 120, или 100·масштаб экрана, или повторяет прошлый; считается второй подряд.
-      // Рывок: сдвиг больше двух последних в 2 раза и скорость выросла (склеенные браузером события дают двойной сдвиг при той же скорости).
-      var ab = Math.abs(ev.deltaY), dt = Math.max(8, Math.min(200, ev.timeStamp - lastTs)), rate = ab / dt, u = 100 * (window.devicePixelRatio || 1), q = Math.round(ab / u);
-      var exact = ab % 100 === 0 || ab % 120 === 0 || (q >= 1 && Math.abs(ab - q * u) < 0.01) || ab === hist[2];
-      var notchLike = ab >= 80 && gap > 24 && exact, notch = notchLike && lastNotch;
-      var rise = ab >= 50 && ab > 2 * Math.max(hist[0], hist[1], hist[2]) && rate > 1.3 * lastRate;
-      var more = fresh || ev.deltaMode !== 0 || notch || rise;
-      lastNotch = notchLike || (fresh && ab >= 80); hist.shift(); hist.push(ab); lastRate = rate; lastTs = ev.timeStamp;
-      if (!glide && !fresh && !more && (now - glideEnd < 500 || (ev.deltaMode === 0 && ab < 30))) return;   // хвост инерции тачпада после доводки: тот же жест, мелкие затухающие шаги
-      step(d, more);
-    }, { passive: false });
-    window.addEventListener('keydown', function (ev) {
-      if (RM || ev.defaultPrevented || ev.altKey || ev.ctrlKey || ev.metaKey) return;
-      var tg = ev.target, tn = tg && tg.tagName, k = ev.key;
-      if (tn === 'INPUT' || tn === 'TEXTAREA' || tn === 'SELECT' || (tg && tg.isContentEditable)) return;
-      if (k === ' ' && (tn === 'BUTTON' || tn === 'A' || tn === 'SUMMARY')) return;
-      var d = (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !ev.shiftKey)) ? 1 : (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && ev.shiftKey)) ? -1 : 0;
-      if (!d) { if (k === 'Home' || k === 'End') stopGlide(); return; }
-      if (!pinned(d)) return;
-      ev.preventDefault(); step(d, true);
-    });
-    window.addEventListener('touchstart', stopGlide, { passive: true });
+    // 15.12: доводки к остановкам больше нет (было с 12.12): городок идёт за рукой, плавность даёт мягкое колесо в конце файла
     // 15.12 «Листайте» на каждом шаге: видна у каждой остановки (здание открыто, текст на месте) и на финале, гаснет, когда страница поехала дальше
     function hintO() {
       if (!H) return 0;
       var u = (window.scrollY - y0) / H, o = 0, F0 = TOTAL - SEG[SEG.length - 1].len;
-      for (var i = 0; i < HS.length; i++) o = Math.max(o, sm(HS[i] + 0.34, HS[i] + 0.46, u) * (1 - sm(HE[i], HE[i] + 0.08, u)));
+      for (var i = 0; i < HS.length; i++) { var L = HE[i] - HS[i]; o = Math.max(o, sm(HS[i] + 0.2 * L, HS[i] + 0.5 * L, u) * (1 - sm(HE[i], HE[i] + 0.06, u))); }
       return Math.max(o, sm(F0 + 0.03, F0 + 0.12, u) * (1 - sm(TOTAL, TOTAL + 0.1, u)));
     }
     return (window.SPSCity = { stopY: stopY, end: function () { return y0 + TOTAL * H; }, hint: hintO });
@@ -792,3 +725,46 @@
   place(true);
 })();
 // ===== /12.12 подписи глав =====
+
+// ===== 15.12 мягкое колесо =====
+// Как Lenis на vectrfl.com (lerp 0.1, smoothWheel): страница догоняет прокрученное колесом по экспоненте (90% за 0,37 с),
+// скорость задаёт рука, ничего не едет само. Только колесо и тачпад на компьютере; касание, стрелки, полоса прокрутки и ссылки как обычно.
+// Внутренние окна с прокруткой (чат, меню) листаются сами. При «уменьшить движение» выключено.
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var LAMBDA = 6.32;                                     // = −ln(0.9)·60: lerp 0.1 за кадр на 60 Гц
+  var cur = window.scrollY, tgt = cur, raf = 0, setY = cur, t0 = 0;
+  function maxY() { return document.documentElement.scrollHeight - window.innerHeight; }
+  function inner(el, dy) {                               // есть ли под курсором свой блок с прокруткой, которому есть куда ехать
+    for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+      if (el.closest && el.closest('.bot__win,.menu,[data-own-scroll]') === el) return true;
+      if (el.scrollHeight > el.clientHeight + 1) {
+        var oy = getComputedStyle(el).overflowY;
+        if ((oy === 'auto' || oy === 'scroll') && (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0)) return true;
+      }
+    }
+    return false;
+  }
+  function tick(now) {
+    raf = 0;
+    if (Math.abs(window.scrollY - setY) > 2) { cur = tgt = window.scrollY; return; }   // страницу повели чем-то ещё (ссылка, полоса, клавиши): уступаем
+    var dt = Math.min(0.05, (now - t0) / 1000); t0 = now;
+    cur += (tgt - cur) * (1 - Math.exp(-LAMBDA * dt));
+    if (Math.abs(tgt - cur) < 0.4) cur = tgt;
+    window.scrollTo({ top: cur, behavior: 'instant' }); setY = window.scrollY;
+    if (cur !== tgt) raf = requestAnimationFrame(tick);
+  }
+  window.addEventListener('wheel', function (ev) {
+    if (ev.ctrlKey || ev.defaultPrevented) return;
+    var dy = ev.deltaY * (ev.deltaMode === 1 ? 16 : ev.deltaMode === 2 ? window.innerHeight : 1);
+    if (!dy || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) return;
+    if (inner(ev.target, dy)) return;
+    if (getComputedStyle(document.documentElement).overflowY === 'hidden' || getComputedStyle(document.body).overflowY === 'hidden') return;   // открыто меню или окно: страница заперта
+    if (!raf) { cur = tgt = setY = window.scrollY; t0 = performance.now(); }
+    var m = maxY(); if ((dy < 0 && tgt <= 0) || (dy > 0 && tgt >= m)) return;
+    ev.preventDefault();
+    tgt = Math.max(0, Math.min(m, tgt + dy));
+    if (!raf) raf = requestAnimationFrame(tick);
+  }, { passive: false });
+})();
+// ===== /15.12 мягкое колесо =====
