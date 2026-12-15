@@ -406,9 +406,8 @@
     // 15.12 «Листайте» на каждом шаге: видна у каждой остановки (здание открыто, текст на месте) и на финале, гаснет, когда страница поехала дальше
     function hintO() {
       if (!H) return 0;
-      var u = (window.scrollY - y0) / H, o = 0, F0 = TOTAL - SEG[SEG.length - 1].len;
-      for (var i = 0; i < HS.length; i++) { var L = HE[i] - HS[i]; o = Math.max(o, sm(HS[i] + 0.2 * L, HS[i] + 0.5 * L, u) * (1 - sm(HE[i], HE[i] + 0.06, u))); }
-      return Math.max(o, sm(F0 + 0.03, F0 + 0.12, u) * (1 - sm(TOTAL, TOTAL + 0.1, u)));
+      var px = window.scrollY - y0;                                   // 15.12 18:50: весь городок, от появления строки глав до конца сцены
+      return sm(170, 270, px) * (1 - sm(TOTAL * H, (TOTAL + 0.1) * H, px));
     }
     return (window.SPSCity = { stopY: stopY, end: function () { return y0 + TOTAL * H; }, hint: hintO });
   })();
