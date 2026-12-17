@@ -252,9 +252,12 @@
       city.style.height = (H * (1 + TOTAL)) + 'px';
       y0 = city.offsetTop - (parseFloat(getComputedStyle(pin).top) || 0);
       // первый экран: город во всю ширину под текстом, как кадр 1
-      var s = W / 1920, hb = hero.offsetTop + hero.offsetHeight;
+      // 17.12: низкое широкое окно (ноутбук): текст меньше, город дальше и выше, чтобы дома были видны на первом экране
+      var ha = Math.max(1, (innerWidth / innerHeight) / (16 / 9)), hz = Math.max(0.78, Math.pow(ha, -1.2)), hm = Math.min(1.5, Math.pow(ha, 1.5));
+      city.style.setProperty('--hz', hz.toFixed(3));
+      var hw = 1920 * hm, s = W / hw, hb = hero.offsetTop + hero.offsetHeight, hg = 60 - 36 * Math.min(1, (ha - 1) / 0.2);
       heroLim = hb + 24;
-      V.hero = { x: 0, y: -(hb + 60 - 232 * s) / s, w: 1920 };
+      V.hero = { x: -(hw - 1920) / 2, y: -(hb + hg - 232 * s) / s, w: hw };
       // остановки: картинка «изнутри» справа, её пустое поле слева занимает текст кейса
       ins.forEach(function (im, i) {
         var d = im.dataset, R = { x: +d.x, y: +d.y, w: 1920 * +d.k }, free = +d.free;

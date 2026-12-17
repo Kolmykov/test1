@@ -138,6 +138,8 @@
     function num(s) { var m = /\d+/.exec(s); return m ? +m[0] : 0; }
     function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
     function m(t) { return '<span style="font-weight:500">' + t + '</span>'; }
+    var RATE = { 'Производство': 430, 'Склад': 410, 'Торговля': 380, 'Гостиница': 450 }, costTxt = '';
+    function money(v) { if (v >= 1e6) { var x = v / 1e6; return [x >= 100 ? fmt(Math.round(x)) : String(Math.round(x * 10) / 10).replace('.', ','), 'млн']; } return [fmt(Math.round(v / 1000)), 'тыс.']; }
     function upd() {
       var per = Math.max(1, Math.min(999, parseInt(calc.value, 10) || 1));
       var sh = num(pick(1)) || 1, len = num(pick(2)) || 8;
@@ -146,7 +148,11 @@
       $('#calc-people-u').innerHTML = plural(ppl, 'человек', 'человека', 'человек') + ' в' + NB + 'сутки: ' + m(sh + NB + plural(sh, 'смена', 'смены', 'смен')) + ' по' + NB + m(per + NB + plural(per, 'человеку', 'человека', 'человек'));
       $('#calc-hours').textContent = fmt(hrs);
       $('#calc-hours-u').innerHTML = plural(hrs, 'час', 'часа', 'часов') + ' в' + NB + 'месяц: ' + m(ppl + NB + plural(ppl, 'человек', 'человека', 'человек') + ' по' + NB + len + NB + plural(len, 'час', 'часа', 'часов') + ', 30' + NB + 'дней');
+      /* 17.12 ставки Славы без НДС, от: ₽ за человеко-час по объекту */
+      var rate = RATE[pick(0)] || RATE['Производство'], c = money(hrs * rate), ce = $('#calc-cost');
+      if (ce) { ce.textContent = c[0]; $('#calc-cost-u').innerHTML = m(c[1] + NB + '₽ в' + NB + 'месяц') + ' без НДС: по' + NB + 'ставке от' + NB + rate + NB + '₽ за' + NB + 'человеко-\u2060час'; costTxt = c[0] + ' ' + c[1] + ' ₽'; }
     }
+    upd();
     calc.addEventListener('input', function () { calc.value = calc.value.replace(/\D/g, '').slice(0, 3); if (calc.value) upd(); });
     calc.addEventListener('blur', function () { if (!calc.value || +calc.value < 1) calc.value = 1; upd(); });
     var fld = calc.parentNode;
@@ -155,7 +161,7 @@
     var cg = $('[data-calc-go]');
     if (cg) cg.addEventListener('click', function () {
       var per = parseInt(calc.value, 10) || 1;
-      var t = 'Расчёт смен: ' + pick(0).toLowerCase() + ', ' + per + ' ' + plural(per, 'человек', 'человека', 'человек') + ' на смену, ' + pick(1) + ' по ' + pick(2) + ', срок: ' + pick(3).toLowerCase() + '. Получилось ' + clean($('#calc-people').textContent) + ' ' + plural(per * (num(pick(1)) || 1), 'человек', 'человека', 'человек') + ' в сутки и ' + clean($('#calc-hours').textContent) + ' ч в месяц.';
+      var t = 'Расчёт смен: ' + pick(0).toLowerCase() + ', ' + per + ' ' + plural(per, 'человек', 'человека', 'человек') + ' на смену, ' + pick(1) + ' по ' + pick(2) + ', срок: ' + pick(3).toLowerCase() + '. Получилось ' + clean($('#calc-people').textContent) + ' ' + plural(per * (num(pick(1)) || 1), 'человек', 'человека', 'человек') + ' в сутки и ' + clean($('#calc-hours').textContent) + ' ч в месяц' + (costTxt ? ', ориентир стоимости ' + costTxt + ' в месяц без НДС' : '') + '.';
       toRequest(t, 'Временный персонал');
     });
   }
@@ -782,4 +788,9 @@
   }
   addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
   addEventListener('resize', upd); upd();
+})();
+
+/* 17.12 клик мышью по зданию не ставит фокус (рамка на Mac), переход по ссылке остаётся */
+(function () {
+  document.addEventListener('mousedown', function (e) { var a = e.target.closest && e.target.closest('.w-veil a, a.mark__lab'); if (a) e.preventDefault(); }, true);
 })();

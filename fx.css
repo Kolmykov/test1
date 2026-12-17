@@ -1108,3 +1108,13 @@ html .fx [data-n=vacancy__anketa],html #obyazannosti [data-n=row]{overflow:visib
 .pg-stage--side{transform:translate3d(0,var(--py,0px),0)}
 }
 @media (prefers-reduced-motion:reduce){.pg-stage .pg-town .pg-town__l{opacity:1!important;transform:none!important}.pg-town .pg-town__b{opacity:0!important}.pg-stage--side{transform:none!important}}
+
+/* 17.12 синяя рамка фокуса после клика по зданию (Mac): у ссылок-зданий и меток с tabindex=-1 рамки нет */
+.w-veil a,.w-veil a:focus,.w-veil a:focus-visible,.w-veil .hit:focus,.world [tabindex="-1"]:focus,.world [tabindex="-1"]:focus-visible,.world canvas:focus,a.mark__lab:focus{outline:none!important;box-shadow:none}
+.w-veil a{-webkit-tap-highlight-color:transparent}
+
+/* 17.12 низкое окно ноутбука: заголовок и отступы первого экрана сжимаются вместе с --hz (его ставит site.js), кнопки прежнего размера */
+.city .hero{padding-top:calc(9px * var(--z) * var(--hz,1))}
+.city .hero h1{font-size:calc(64px * var(--z) * var(--hz,1));line-height:calc(82px * var(--z) * var(--hz,1))}
+.city .hero .sub{margin-top:calc(20px * var(--z) * var(--hz,1))}
+.city .hero__btns{margin-top:calc(40px * var(--z) * var(--hz,1))}
