@@ -412,7 +412,7 @@
       var px = window.scrollY - y0;                                   // 15.12 18:50: весь городок, от появления строки глав до конца сцены
       return sm(170, 270, px) * (1 - sm(TOTAL * H, (TOTAL + 0.1) * H, px));
     }
-    return (window.SPSCity = { stopY: stopY, end: function () { return y0 + TOTAL * H; }, hint: hintO });
+    return (window.SPSCity = { stopY: stopY, end: function () { return y0 + TOTAL * H; }, hint: hintO, points: function () { return H ? AN.map(function (a) { return y0 + a * H; }) : []; } });
   })();
   // подпись здания и «Листайте» ведут к остановке камеры (внутри истории, без «Назад»)
   $$('[data-stop]').forEach(function (a) {
@@ -736,6 +736,16 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var LAMBDA = 6.32;                                     // = −ln(0.9)·60: lerp 0.1 за кадр на 60 Гц
   var cur = window.scrollY, tgt = cur, raf = 0, setY = cur, t0 = 0;
+  var lastW = 0, bDir = 0, lim = null, atT = 0;           // 17.12: вращение колеса = щелчки без паузы дольше 0,22 с в одну сторону
+  function newBurst(from, dir) {                         // ближайшая остановка городка впереди: до неё доедет это вращение
+    atT = 0; lim = null;
+    var P = window.SPSCity && window.SPSCity.points ? window.SPSCity.points() : [];
+    if (P.length < 2 || from < P[0] - 2 || from > P[P.length - 1] + 2) return;   // вне городка листается как обычно
+    for (var k = 0; k < P.length; k++) {
+      if (dir > 0 && P[k] > from + 4) { lim = P[k]; return; }
+      if (dir < 0 && P[P.length - 1 - k] < from - 4) { lim = P[P.length - 1 - k]; return; }
+    }
+  }
   function maxY() { return document.documentElement.scrollHeight - window.innerHeight; }
   function inner(el, dy) {                               // есть ли под курсором свой блок с прокруткой, которому есть куда ехать
     for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
@@ -765,7 +775,13 @@
     if (!raf) { cur = tgt = setY = window.scrollY; t0 = performance.now(); }
     var m = maxY(); if ((dy < 0 && tgt <= 0) || (dy > 0 && tgt >= m)) return;
     ev.preventDefault();
+    // 17.12 упор у остановок городка: одно вращение не проходит больше одной остановки
+    var now = performance.now(), dir = dy > 0 ? 1 : -1;
+    if (now - lastW > 220 || dir !== bDir) newBurst(tgt, dir);
+    else if (lim !== null && Math.abs(tgt - lim) < 2 && Math.abs(window.scrollY - lim) < 6) { if (!atT) atT = now; else if (now - atT > 700) newBurst(lim, dir); }
+    lastW = now; bDir = dir;
     tgt = Math.max(0, Math.min(m, tgt + dy));
+    if (lim !== null) tgt = dir > 0 ? Math.min(tgt, lim) : Math.max(tgt, lim);
     if (!raf) raf = requestAnimationFrame(tick);
   }, { passive: false });
 })();
