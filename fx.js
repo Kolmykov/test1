@@ -187,7 +187,7 @@
       if (cs === 'Более 5') { cN.textContent = '—'; cU.innerHTML = pm('Назовём в' + NB + 'предложении') + ': для команды считаем отдельно'; lastCost = ''; }
       else if (z < 10000) { cN.textContent = '—'; cU.innerHTML = pm('Укажите зарплату') + ': покажем вилку стоимости'; lastCost = ''; }
       else {
-        var lo = r5k(z * 0.8 * n), hi = r5k(z * 1.2 * n), mln = hi >= 1e6;
+        var lo = r5k(z * 1.0 * n), hi = r5k(z * 12 * 0.1 * n)   /* 17.12: от месячной зарплаты до 10% годовой */, mln = hi >= 1e6;
         var f = function (v) { return mln ? String(Math.round(v / 1e5) / 10).replace('.', ',') : pfmt(v / 1000); };
         cN.textContent = f(lo) + '–' + f(hi);
         cU.innerHTML = pm((mln ? 'млн' : 'тыс.') + NB + '₽') + ' за' + NB + 'проект при зарплате ' + pfmt(z) + NB + '₽: ориентир стоимости';
@@ -765,4 +765,21 @@
     Array.prototype.forEach.call(document.querySelectorAll(SEL), function (e) { if (inf(e)) io.observe(e); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+/* 17.12 параллакс: «О компании» ближние здания идут быстрее дальних; комната в первом экране подстраниц уходит чуть быстрее текста */
+(function () {
+  if (matchMedia('(max-width:899px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var town = document.querySelector('.pg-town'), side = document.querySelector('.pg-stage--side');
+  var L = town ? [].slice.call(town.querySelectorAll('.pg-town__l')).map(function (l) { return [l, +l.getAttribute('data-d')]; }) : [];
+  if (!town && !side) return;
+  var raf = 0;
+  function pr(el) { var r = el.getBoundingClientRect(), vh = innerHeight; return Math.min(Math.max((vh - r.top) / (vh + r.height), 0), 1); }
+  function upd() {
+    raf = 0;
+    if (town) { var k = (0.5 - pr(town)) * 64; L.forEach(function (x) { x[0].style.setProperty('--ty', (k * x[1]).toFixed(1) + 'px'); }); }
+    if (side) side.style.setProperty('--py', (Math.min(scrollY, innerHeight) * -0.1).toFixed(1) + 'px');   /* вверх: снизу комнату режет край раздела */
+  }
+  addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  addEventListener('resize', upd); upd();
 })();
