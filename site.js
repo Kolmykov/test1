@@ -424,11 +424,15 @@
   // любая ссылка на место этой же страницы: переход без долгой прокрутки и «Назад»
   document.addEventListener('click', function (ev) {
     if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
-    var a = ev.target.closest && ev.target.closest('a[href^="#"]'); if (!a) return;
-    var id = a.getAttribute('href').slice(1), t = id && document.getElementById(id); if (!t) return;
+    var a = ev.target.closest && ev.target.closest('a[href^="#"], .bot__log a[href*="#"], #menu a[href*="#"]');
+    if (!a || a.origin !== location.origin || a.pathname !== location.pathname) return;
+    var id = a.hash.slice(1), t = id && document.getElementById(id); if (!t) return;
     // метка внутри скрытого слоя не имеет места на странице: ведём к её разделу
     if (!t.getClientRects().length) t = t.closest('section,footer') || t;
-    ev.preventDefault(); jump(t === city ? 0 : targetTop(t)); history.replaceState(null, '', '#' + id);
+    ev.preventDefault();
+    function follow() { jump(t === city ? 0 : targetTop(t)); history.replaceState(null, '', '#' + id); }
+    if (document.body.classList.contains('m-lock')) requestAnimationFrame(follow);
+    else follow();
   });
 
   // ---------- заявка: линия доходит до свободного места ----------
@@ -464,7 +468,12 @@
   if (/[?&]blur=0/.test(location.search)) document.body.classList.add('no-blur');
   var menu = $('#menu'), mb = $('.hdr__menu');
   if (menu && mb) {
-    var setMenu = function (o) { menu.hidden = !o; mb.setAttribute('aria-expanded', o); document.documentElement.style.overflow = o ? 'hidden' : ''; };
+    var setMenu = function (o) {
+      menu.hidden = !o;
+      mb.setAttribute('aria-expanded', o);
+      // На телефоне m.js запоминает позицию до блокировки. Вторая блокировка сбрасывает её в Firefox.
+      if (!document.documentElement.classList.contains('is-m')) document.documentElement.style.overflow = o ? 'hidden' : '';
+    };
     mb.addEventListener('click', function () { setMenu(true); });
     $('.menu__x', menu).addEventListener('click', function () { setMenu(false); });
     $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
@@ -635,17 +644,8 @@
         say('bot', 'Заявку уже заполнили. Чтобы задать ещё один вопрос, свяжитесь с нами по телефону или почте.', ['Контакты', '#footer']);
       } else {
         say('bot', 'Оставьте телефон в заявке. Менеджер перезвонит за 30 минут в рабочее время.', [text ? 'Перенести вопрос в заявку' : 'К заявке', ZV]);
-        if (text) {
-          var link=log.lastElementChild.querySelector('a');
-          link.addEventListener('click',function(ev){
-            if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
-            var event=new CustomEvent('sps:question',{cancelable:true,detail:text});
-            if (document.dispatchEvent(event)) {
-              ev.preventDefault();
-              say('bot','Скопируйте вопрос и вставьте его в поле «Задача».',['К заявке',ZV]);
-            }
-          });
-        }
+        // При разбиении ответа на страницы копия ссылки сохраняет текст вопроса.
+        if (text) log.lastElementChild.querySelector('a').dataset.question = text;
       }
       quick();
     }
@@ -664,7 +664,20 @@
     // 17:15: кнопка видна сразу кругом 56 справа внизу, подпись по наведению
     $('.bot__x', bot).addEventListener('click', function () { toggle(false); open.focus(); });
     form.addEventListener('submit', function (ev) { ev.preventDefault(); var t = inp.value.trim(); if (!t) return; inp.value = ''; ask(t); });
-    log.addEventListener('click', function (ev) { if (!ev.defaultPrevented && ev.target.closest('a[href="#zayavka"],a[href="#footer"]')) toggle(false); });
+    log.addEventListener('click', function (ev) {
+      var link = ev.target.closest('a[href]');
+      if (!link || ev.defaultPrevented || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || link.target === '_blank') return;
+      if (link.dataset.question) {
+        var event = new CustomEvent('sps:question', {cancelable:true, detail:link.dataset.question});
+        if (document.dispatchEvent(event)) {
+          ev.preventDefault();
+          say('bot','Скопируйте вопрос и вставьте его в поле «Задача».',['К заявке',ZV]);
+          return;
+        }
+      }
+      // При переходе внутри той же страницы сначала освобождаем прокрутку.
+      toggle(false);
+    });
   }
   // ---------- движение 08.12 18:00 (документ «SPS: дизайн-система и движение»): блоки появляются один раз, когда видны.
   // Скрытое состояние включает класс rv-on, поэтому без скрипта и при «уменьшить движение» всё стоит на месте.

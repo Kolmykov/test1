@@ -394,7 +394,7 @@
   // Кнопка чата уступает место карточкам, калькулятору и полям форм только в нижней полосе экрана.
   var root = document.documentElement;
   var both = '.fx-form, .pg-anketa .pg-fs__f, .pg-anketa .pg-send, #raschet.sp-est .es-layout, #kejsy .fx-case';
-  var narrow = '#footer .m-fg, .svc-deck, .wk-grid, .sb-people, .research-choices, .benefits-list, .sb-route__list, .pg-roles, #obyazannosti .work-inner';
+  var narrow = '#footer .m-fg, #footer .m-fc, .fx-dir__head, .fx-mrows, .pg-faq, .svc-deck, .wk-grid, .sb-people, .research-choices, .benefits-list, .sb-route__list, .pg-roles, #obyazannosti .work-inner';
   var controls = $$(root.classList.contains('is-m') ? both + ', ' + narrow : both);
   if (bot && controls.length && 'IntersectionObserver' in window) {
     var controlView;
@@ -407,7 +407,7 @@
           else visible.delete(item.target);
         });
         root.classList.toggle('over-controls', visible.size > 0);
-      }, {rootMargin: '-' + Math.max(0, innerHeight - 100) + 'px 0px 0px 0px'});
+      }, {rootMargin: '-' + Math.max(0, innerHeight - (root.classList.contains('is-m') ? 152 : 100)) + 'px 0px 0px 0px'});
       controls.forEach(function (el) { controlView.observe(el); });
     }
     // Меню подвала создаётся в m.js после fx.js.

@@ -47,7 +47,11 @@
 @keyframes fx-glow-a{0%,100%{transform:translateX(0)}50%{transform:translateX(24%)}}
 @keyframes fx-glow-b{0%,100%{transform:translateX(0)}50%{transform:translateX(-18%)}}
 /* круглая кнопка чата: на уровне кнопки шапки (правый край холста минус 64), зелёная со свечением, значок белый */
+/* Скрытая кнопка вместе с контейнером пропускает касание к ссылке или полю под ней. */
+html.over-controls .m-cta.is-on:not(:focus-visible){visibility:hidden;pointer-events:none;transition:none}
+html.over-controls .bot:not(.is-open){pointer-events:none}
 html.over-controls .bot:not(.is-open) .bot__open:not(:focus-visible){visibility:hidden}
+html.over-controls .bot:not(.is-open) .bot__open:focus-visible{pointer-events:auto}
 .bot{right:calc((var(--cw) - 1440px * var(--z)) / 2 + 64px * var(--z));bottom:24px}
 @media (max-width:1439px){.bot{right:calc(64px * var(--z))}}
 /* кнопка чата (Вова 22:14 «до сих пор зелёная»): везде чёрная обводка и чёрный значок, без зелёного, свечения и тени.
@@ -1112,6 +1116,14 @@ html .fx [data-n=vacancy__anketa],html #obyazannosti [data-n=row]{overflow:visib
 
 
 /* Помощник SPS. Две карточки помещаются в окно, в переписке открывается один ответ за раз. */
+/* У подвала поднимается только свёрнутая кнопка. Открытое окно привязано к экрану. */
+.bot.is-open{transform:none;transition:none}
+@media(max-width:899px){
+  .menu .menu__top{padding-inline:max(0px,calc(env(safe-area-inset-left) - var(--mp))) max(0px,calc(env(safe-area-inset-right) - var(--mp)))}
+  .bot.is-open .bot__win{transition:none;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+  .bot.is-open .bot__win.is-chat .bot__bar{margin-top:env(safe-area-inset-top)}
+  .bot.is-open .bot__win:not(.is-chat) .bot__bar{padding-top:calc(16px + env(safe-area-inset-top))}
+}
 .bot .bot__win{container:sps-chat / size;overflow:clip;touch-action:pinch-zoom}
 .bot .bot__home{min-height:0;overflow:visible;justify-content:center;padding:16px 24px max(22px,env(safe-area-inset-bottom))}
 .bot .bot__hi{margin-bottom:clamp(16px,5cqh,32px)}
