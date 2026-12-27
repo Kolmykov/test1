@@ -47,6 +47,7 @@
 @keyframes fx-glow-a{0%,100%{transform:translateX(0)}50%{transform:translateX(24%)}}
 @keyframes fx-glow-b{0%,100%{transform:translateX(0)}50%{transform:translateX(-18%)}}
 /* круглая кнопка чата: на уровне кнопки шапки (правый край холста минус 64), зелёная со свечением, значок белый */
+html.over-controls .bot:not(.is-open) .bot__open:not(:focus-visible){visibility:hidden}
 .bot{right:calc((var(--cw) - 1440px * var(--z)) / 2 + 64px * var(--z));bottom:24px}
 @media (max-width:1439px){.bot{right:calc(64px * var(--z))}}
 /* кнопка чата (Вова 22:14 «до сих пор зелёная»): везде чёрная обводка и чёрный значок, без зелёного, свечения и тени.
@@ -365,7 +366,7 @@ a.fx-cloud__w:focus-visible{outline:2px solid var(--fx-ink);outline-offset:3px}
 html:has(#gorod) body,html:has(#gorod) .hdr,html:has(#gorod) .menu{background-color:#FFFFFF}
 html:has(#gorod) main>section.fx:not(#napravleniya),html:has(#gorod) .fx--footer{position:relative;z-index:2;margin-top:-40px;padding-top:40px;border-radius:40px 40px 0 0;background:#FFFFFF;box-shadow:0 -12px 40px rgba(30,36,28,.06)}
 html:has(#gorod) .fx-stack .fx-stack__sheet,html:has(#gorod) .fx-stack .fx-stack__next{border-radius:40px 40px 0 0;background:#FFFFFF}
-html:has(#gorod) main>#sezon.fx,html:has(#gorod) .fx-stack #sezon.fx-stack__sheet{background:linear-gradient(to bottom,#F7FBF6 0,#D6EAD3 calc(100% - 40px),#D6EAD3 100%)}
+html:has(#gorod) main>#sezon.fx,html:has(#gorod) .fx-stack #sezon.fx-stack__sheet{background:var(--white)}
 html:has(#gorod) main>#zayavka.fx,html:has(#gorod) .fx-stack #zayavka.fx-stack__sheet{margin-left:0;margin-right:0;background:#327B2C;border-radius:40px 40px 0 0;overflow:hidden}
 html:has(#gorod) [data-n="sezon__panel"]{background:transparent!important;border-radius:0!important}
 html:has(#gorod) .fx-dirs__img{border-radius:32px;overflow:hidden}
@@ -373,7 +374,7 @@ html:has(#gorod) [data-n="case__img"]{border-radius:32px;background-size:86% aut
 html:has(#gorod) [data-n="case__img"]::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,#F6F6F5,#EBECEA);z-index:-1}
 html:has(#gorod) .btn2,html:has(#gorod) .city__go,html:has(#gorod) .fx-btn--outline,html:has(#gorod) .fx-btn--round,html:has(#gorod) .fx-mrow__go{background-color:#FFFFFF!important;box-shadow:0 2px 6px rgba(5,20,15,.05),0 10px 28px -4px rgba(5,20,15,.08)!important}
 /* 10.12 10:41 правки «мягких блоков»: фоны сезона, заявки и подвала сильнее общего правила листа, линия над подвалом снята (как в Figma 658:2366) */
-html:has(#gorod) main>#sezon.fx{background:linear-gradient(to bottom,#F7FBF6 0,#D6EAD3 calc(100% - 40px),#D6EAD3 100%)!important}
+html:has(#gorod) main>#sezon.fx{background:var(--white)!important}
 html:has(#gorod) main>#zayavka.fx{background:#327B2C!important}
 html:has(#gorod) .fx--footer{background:#FFFFFF!important}
 html:has(#gorod) .fx--footer>[data-n="footer__line"]{display:none}
@@ -387,21 +388,21 @@ html:has(#gorod) #kejsy .fx-cq-r{right:0!important;left:auto!important;width:cal
 .bot .bot__open:focus-visible,.bot.is-on-acc .bot__open:focus-visible{background-color:#FFFFFF!important;color:#05140F!important;transform:scale(.95);opacity:.8}@media (hover:hover){.bot .bot__open:hover,.bot.is-on-acc .bot__open:hover{background-color:#FFFFFF!important;color:#05140F!important;transform:scale(.95);opacity:.8}}
 .bot .bot__open .bot__lbl{display:none}
 .bot .bot__open .chev{fill:#05140F;stroke:none}
-.bot .bot__win{position:relative;width:min(400px,calc(100vw - 48px));height:min(600px,calc(100vh - 120px));border-radius:32px;background:linear-gradient(180deg,#327B2C 0,#327B2C 24%,#4A9A41 42%,#A9D2A3 62%,#E9F4E7 76%,#FFFFFF 88%);box-shadow:0 2px 6px rgba(5,20,15,.06),0 24px 64px -8px rgba(5,20,15,.24);transition:width 300ms cubic-bezier(.22,1,.36,1),height 300ms cubic-bezier(.22,1,.36,1)}
+.bot .bot__win{position:relative;width:min(400px,calc(100vw - 48px));height:min(600px,calc(100vh - 120px));border-radius:32px;background:var(--white);box-shadow:0 2px 6px rgba(5,20,15,.06),0 24px 64px -8px rgba(5,20,15,.24);transition:width 300ms cubic-bezier(.22,1,.36,1),height 300ms cubic-bezier(.22,1,.36,1)}
 .bot .bot__win.is-wide{width:min(720px,calc(100vw - 48px));height:min(640px,calc(100vh - 120px))}
 .bot .bot__win.is-chat{background:#FFFFFF}
 .bot .bot__win .bot__head{display:none}
 .bot__bar{display:flex;align-items:center;gap:4px;padding:24px 20px 0 32px;flex:none}
-.bot__logo{display:block;width:88px;height:27px;color:#FFFFFF;margin-right:auto}
+.bot__logo{display:block;width:88px;height:27px;color:var(--logo);margin-right:auto}
 .bot__title{display:none;margin-right:auto;font-size:16px;line-height:24px;font-weight:500;color:#05140F}
-.bot__ic{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:none;cursor:pointer;color:rgba(255,255,255,.72);transition:color 200ms cubic-bezier(.22,1,.36,1),background-color 200ms cubic-bezier(.22,1,.36,1)}
-.bot__ic:focus-visible{color:#FFFFFF;background:rgba(255,255,255,.12)}@media (hover:hover){.bot__ic:hover{color:#FFFFFF;background:rgba(255,255,255,.12)}}
+.bot__ic{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:none;cursor:pointer;color:var(--mut);transition:color 200ms cubic-bezier(.22,1,.36,1),background-color 200ms cubic-bezier(.22,1,.36,1)}
+.bot__ic:focus-visible{color:var(--ink);background:var(--sb-soft)}@media (hover:hover){.bot__ic:hover{color:var(--ink);background:var(--sb-soft)}}
 .bot__ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .bot__back{display:none;margin-left:-12px}
 .bot__wide .i-in{display:none}.is-wide .bot__wide .i-in{display:block}.is-wide .bot__wide .i-out{display:none}
-.bot__home{flex:1;display:flex;flex-direction:column;padding:80px 24px 24px;overflow:auto}
-.bot__hi{margin:0 8px 32px;font-size:28px;line-height:36px;font-weight:500;letter-spacing:-.02em;color:#FFFFFF;text-shadow:0 0 24px rgba(5,20,15,.16)}
-.bot__hi span{display:block;color:rgba(255,255,255,.64)}
+.bot__home{flex:1;display:flex;flex-direction:column;padding:16px 24px 24px;min-height:0}
+.bot__hi{margin:0 8px 32px;font-size:28px;line-height:36px;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+.bot__hi span{display:block;color:var(--mut)}
 .bot__card{display:flex;align-items:center;gap:16px;width:100%;margin:0 0 12px;padding:20px 24px;border:0;border-radius:16px;background:#FFFFFF;color:#05140F;text-align:left;text-decoration:none;font:inherit;cursor:pointer;box-shadow:0 1px 2px rgba(5,20,15,.06),0 8px 24px -6px rgba(5,20,15,.14);transition:transform 250ms cubic-bezier(.22,1,.36,1),opacity 250ms cubic-bezier(.22,1,.36,1)}
 .bot__card:focus-visible{transform:scale(.98);opacity:.9}@media (hover:hover){.bot__card:hover{transform:scale(.98);opacity:.9}}
 .bot__card b{display:block;font-size:16px;line-height:24px;font-weight:500}
@@ -419,9 +420,8 @@ html:has(#gorod) #kejsy .fx-cq-r{right:0!important;left:auto!important;width:cal
 .bot .bot__win.is-chat .bot__ic:focus-visible{color:#05140F;background:rgba(5,20,15,.06)}@media (hover:hover){.bot .bot__win.is-chat .bot__ic:hover{color:#05140F;background:rgba(5,20,15,.06)}}
 .bot .bot__win .bot__in{border-top:0;padding:12px 16px 16px}
 @media (prefers-reduced-motion:reduce){.bot .bot__win,.bot__card,.bot .bot__open{transition:none}}
-/* 10.12 10:47 «не в грязном зелёном»: верх окна помощи фирменный #429C39 (не тёмный #327B2C), к низу светлеет до белого без серых тонов */
-.bot .bot__win:not(.is-chat){background:linear-gradient(180deg,#429C39 0,#429C39 22%,#5BAE51 38%,#9ED296 56%,#D7EED3 72%,#FFFFFF 86%)}
-.bot__hi{text-shadow:0 0 24px rgba(30,90,25,.24)}
+
+
 /* 10.12 10:48 нахлёст листа 40 не съедает низ раздела: каждому разделу главной +40 снизу */
 html:has(#gorod) main>section.fx{padding-bottom:40px}
 /* 10.12 10:49 нахлёст как в Figma: раздел под листом длиннее на 40 снизу (их и закрывает лист), сам лист без отступа сверху */
@@ -429,11 +429,11 @@ html:has(#gorod) main>section.fx{box-sizing:content-box;padding-bottom:40px}
 html:has(#gorod) main>section.fx:not(#napravleniya),html:has(#gorod) .fx--footer{padding-top:0}
 html:has(#gorod) main>section.fx:last-of-type{padding-bottom:40px}
 /* 10.12 10:51 «тень не должна быть цвета блока?»: тень листа в цвете самого листа. Сезон и заявка зелёные, белые листы нейтральные */
-html:has(#gorod) main>#sezon.fx{box-shadow:0 -12px 40px rgba(66,156,57,.16)}
-html:has(#gorod) main>#zayavka.fx{box-shadow:0 -12px 40px rgba(66,156,57,.24)}
+html:has(#gorod) main>#sezon.fx{box-shadow:0 -4px 24px -4px rgba(5,20,15,.06)}
+html:has(#gorod) main>#zayavka.fx{box-shadow:0 -4px 24px -4px rgba(5,20,15,.06)}
 /* 10.12 10:51 то же сильнее общего правила листа */
-html:has(#gorod) main>#sezon.fx{box-shadow:0 -12px 40px rgba(66,156,57,.16)!important}
-html:has(#gorod) main>#zayavka.fx{box-shadow:0 -12px 40px rgba(66,156,57,.24)!important}
+html:has(#gorod) main>#sezon.fx{box-shadow:0 -4px 24px -4px rgba(5,20,15,.06)!important}
+html:has(#gorod) main>#zayavka.fx{box-shadow:0 -4px 24px -4px rgba(5,20,15,.06)!important}
 /* 10.12 10:53 «что за чёрная залитая клякса»: значок чата на кнопке помощи контурный, линия 1.6, как на exactly.ai */
 .bot .bot__open .chev{fill:none!important;stroke:#05140F!important;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;width:22px;height:22px}
 .bot__card .i-chat{fill:none;stroke:#429C39;stroke-width:1.6;stroke-linejoin:round}
@@ -455,8 +455,8 @@ html:has(#gorod) main>#zayavka.fx{box-shadow:0 -12px 40px rgba(66,156,57,.24)!im
 .bot__who .bot__ava{display:inline-flex;width:28px;height:28px;border-radius:50%}
 .bot__who .bot__ava svg{width:18px;height:8px}
 .bot .bot__msg{max-width:none;font-size:16px;line-height:24px;color:#05140F}
-.bot .bot__msg--bot{background:#F2F2F2;border-radius:24px;padding:14px 20px}
-.bot .bot__msg--me{max-width:80%;background:rgba(66,156,57,.12);border-radius:24px;padding:14px 20px}
+.bot .bot__msg--bot{background:var(--sb-soft);border-radius:24px;padding:14px 20px}
+.bot .bot__msg--me{max-width:80%;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);border-radius:24px;padding:14px 20px}
 .bot .bot__msg .link{margin-top:8px;text-decoration:underline 2px #429C39;text-underline-offset:4px}
 .bot__time{font-size:14px;line-height:20px;color:#5E6863}
 .bot .bot__quick{gap:8px}
@@ -477,7 +477,7 @@ html:has(#gorod) .city .city__stage::after{background-image:url(img/cloud-w.svg)
 /* 10.12 11:04 «слишком грязная тень. Она не должна так светить»: тень листа короче и прижата к краю (0 −4 24, −4), цвет прежний:
    зелёные листы 12 %, белые нейтральные 6 %. Одно значение на все листы главной */
 html:has(#gorod) main>section.fx:not(#napravleniya),html:has(#gorod) .fx--footer{box-shadow:0 -4px 24px -4px rgba(30,36,28,.06)!important}
-html:has(#gorod) main>section#sezon.fx:not(#napravleniya),html:has(#gorod) main>section#zayavka.fx:not(#napravleniya){box-shadow:0 -4px 24px -4px rgba(66,156,57,.12)!important}
+html:has(#gorod) main>section#sezon.fx:not(#napravleniya),html:has(#gorod) main>section#zayavka.fx:not(#napravleniya){box-shadow:0 -4px 24px -4px rgba(5,20,15,.06)!important}
 
 /* ===== 10.12 11:21 разделы 02–09 в стиле главной (gen/build.py) =====
    Общее с главной: белая страница, листы r40 с наездом, заголовки 112, строки, цифры, мягкие белые кнопки.
@@ -598,19 +598,16 @@ html:not(:has(#gorod)) body,html:not(:has(#gorod)) .hdr,html:not(:has(#gorod)) .
 .pg-roles span{font:500 24px/31px Onest,system-ui,sans-serif;color:#05140F}
 
 /* свой зелёный лист раздела: мягкий фирменный градиент, как «Сезон» на главной */
-.pg-main>section.pg-green{background:linear-gradient(to bottom,#F7FBF6 0,#D6EAD3 calc(100% - 40px),#D6EAD3 100%)!important;box-shadow:0 -4px 24px -4px rgba(66,156,57,.12)!important}
-.pg-green .pg-num,.pg-green .pg-li,.pg-green .pg-roles li,.pg-green .fx-mrow::after{border-color:rgba(5,20,15,.12)}
-@media (hover:hover){.pg-green .fx-mrow.pg-mrow--static:hover{background-color:transparent}}
 
 /* ---------- листы: каждый раздел после первого экрана наезжает на предыдущий ---------- */
 html:not(:has(#gorod)) .pg-main>section:not(:first-child),html:not(:has(#gorod)) .fx--footer{position:relative;z-index:2;margin-top:-40px;border-radius:40px 40px 0 0;background:#FFFFFF;box-shadow:0 -4px 24px -4px rgba(30,36,28,.06)}
 html:not(:has(#gorod)) .pg-main>section.fx:not(.pg){box-sizing:content-box;padding-bottom:40px}
 html:not(:has(#gorod)) .pg-main>section.pg .fx__c{padding-bottom:136px}
 html:not(:has(#gorod)) .pg-main>section.pg-hero .fx__c{padding-bottom:136px}
-html:not(:has(#gorod)) .pg-main>#zayavka.fx{background:#327B2C!important;box-shadow:0 -4px 24px -4px rgba(66,156,57,.12)!important;margin-left:0;margin-right:0;overflow:hidden}
+html:not(:has(#gorod)) .pg-main>#zayavka.fx{background:#327B2C!important;box-shadow:0 -4px 24px -4px rgba(5,20,15,.06)!important;margin-left:0;margin-right:0;overflow:hidden}
 html:not(:has(#gorod)) .fx--footer{background:#FFFFFF!important}
 html:not(:has(#gorod)) .fx--footer>[data-n="footer__line"]{display:none}
-html:not(:has(#gorod)) .fx-stack .pg-main>section.fx-stack__sheet:not(#zayavka):not(.pg-green),html:not(:has(#gorod)) .fx-stack .fx--footer.fx-stack__sheet{background:#FFFFFF}
+html:not(:has(#gorod)) .fx-stack .pg-main>section.fx-stack__sheet:not(#zayavka),html:not(:has(#gorod)) .fx-stack .fx--footer.fx-stack__sheet{background:#FFFFFF}
 html:not(:has(#gorod)) .fx-stack #zayavka.fx-stack__sheet{border-radius:40px 40px 0 0}
 
 /* разделы из Figma на белом: полоса и серые карточки уходят */
@@ -618,7 +615,7 @@ html:not(:has(#gorod)) .pg-main [data-n="zadachi__band"]{display:none}
 /* расчёт: выбор — белые таблетки с тенью, выбранная зелёная; поле без обводки */
 .pg-main .fx--raschet .fx-chip--light{background:#FFFFFF;box-shadow:0 2px 6px rgba(5,20,15,.05),0 8px 20px -4px rgba(5,20,15,.08);color:#05140F;transition:background-color var(--dur-state,200ms) var(--ease-out),color var(--dur-state,200ms) var(--ease-out),transform 250ms var(--ease-out)}
 @media (hover:hover){.pg-main .fx--raschet .fx-chip--light:hover{background:#FFFFFF;color:#05140F;transform:scale(.95)}}
-.pg-main .fx .fx--raschet .fx-chip--light.is-on,.pg-main .fx--raschet .fx-chip--light.is-on{background:#429C39;color:#FFFFFF;box-shadow:0 8px 20px -8px rgba(66,156,57,.6)}
+.pg-main .fx .fx--raschet .fx-chip--light.is-on,.pg-main .fx--raschet .fx-chip--light.is-on{background:#429C39;color:#FFFFFF;box-shadow:0 4px 12px -4px rgba(5,20,15,.12)}
 .pg-main .fx--raschet input,.pg-main .fx--raschet [data-n*="input"],.pg-main .fx--raschet [data-n*="field"]{box-shadow:0 2px 6px rgba(5,20,15,.05),0 8px 20px -4px rgba(5,20,15,.08)!important;border-color:transparent!important;background-color:#FFFFFF!important}
 .pg-main .fx--raschet .fx-btn--outline,.pg-main .fx--kuda .fx-btn--outline,.pg-main .fx--kejsy .fx-btn--round,.pg-main .fx-btn--round{background-color:#FFFFFF!important;box-shadow:0 2px 6px rgba(5,20,15,.05),0 10px 28px -4px rgba(5,20,15,.08)!important}
 @media (hover:hover){.pg-main .fx-btn--outline:hover,.pg-main .fx-btn--round:hover{background-color:#FFFFFF!important;color:#05140F}}
@@ -716,7 +713,7 @@ html:not(:has(#gorod)) .pg-main>section.pg-hero--bare .fx__c{padding-bottom:104p
 .pg-chips{display:flex;flex-wrap:wrap;gap:12px}
 .fx .pg-chip{height:48px;padding:0 24px;border-radius:999px;background:#FFFFFF;color:#05140F;font:400 18px/24px Onest,system-ui,sans-serif;white-space:nowrap;box-shadow:0 2px 6px rgba(5,20,15,.05),0 8px 20px -4px rgba(5,20,15,.08);transition:background-color var(--dur-state,200ms) var(--ease-out),color var(--dur-state,200ms) var(--ease-out),transform 250ms var(--ease-out)}
 @media (hover:hover){.fx .pg-chip:hover{transform:scale(.95)}}
-.fx .pg-chip[aria-pressed=true]{background:#429C39;color:#FFFFFF;box-shadow:0 8px 20px -8px rgba(66,156,57,.6)}
+.fx .pg-chip[aria-pressed=true]{background:#429C39;color:#FFFFFF;box-shadow:0 4px 12px -4px rgba(5,20,15,.12)}
 .fx .pg-chip:focus-visible{outline:2px solid #05140F;outline-offset:3px}
 .fx .pg-add{display:inline-flex;align-items:center;gap:8px;height:56px;padding:0 32px 0 28px;border-radius:999px;background:#FFFFFF;color:#05140F;font:500 20px/26px Onest,system-ui,sans-serif;box-shadow:0 2px 6px rgba(5,20,15,.05),0 10px 28px -4px rgba(5,20,15,.08);transition:transform 250ms var(--ease-out),opacity 250ms var(--ease-out)}
 .fx .pg-add:focus-visible{transform:scale(.95);opacity:.8}@media (hover:hover){.fx .pg-add:hover{transform:scale(.95);opacity:.8}}
@@ -816,10 +813,10 @@ html:not(:has(#gorod)) .pg-main>section.pg-hero--bare .fx__c{padding-bottom:104p
 .pg-hero__row--side .pg-h1{margin:-14px 0 0 -3px!important}
 
 /* ===== 11.12 18:00 без линий: мягкие плитки, движение блоков ===== */
-:root{--sb-soft:#F3F3F3;--sb-green:linear-gradient(160deg,#F5FAF4 0%,#DDEFD9 100%);--sb-r:32px;--sb-ink:#05140F;--sb-grey:#5E6863;--sb-ease:cubic-bezier(.22,1,.36,1);
-  --sb-shadow:0 2px 6px rgba(5,20,15,.04),0 18px 40px -12px rgba(5,20,15,.10);--sb-shadow-g:0 2px 6px rgba(31,90,26,.06),0 22px 48px -14px rgba(31,90,26,.26)}
-.pg-title+.sb-own,.pg-head+.sb-own,.pg-top+.sb-own{margin-top:48px!important}
-.sb-num{display:block;font:500 14px/18px 'Fira Mono',monospace;font-style:normal;letter-spacing:.12em;color:rgba(5,20,15,.48)}
+:root{--sb-soft:#F3F3F3;--sb-r:32px;--sb-ink:#05140F;--sb-grey:#5E6863;--sb-ease:cubic-bezier(.22,1,.36,1);
+  --sb-shadow:0 2px 6px rgba(5,20,15,.04),0 18px 40px -12px rgba(5,20,15,.10)}
+.pg-title+.sb-own,.pg-head+.sb-own,.pg-top+.sb-own,.pg-team-intro+.sb-own{margin-top:48px!important}
+.sb-num{display:block;font:500 14px/18px 'Fira Mono',monospace;font-style:normal;letter-spacing:.12em;color:var(--mut)}
 .sb-t{display:block;font:500 24px/32px Onest,system-ui,sans-serif;letter-spacing:-.01em;color:var(--sb-ink)}
 .sb-d{display:block;font:400 16px/24px Onest,system-ui,sans-serif;color:var(--sb-grey)}
 .sb-d span[style*="font-weight:500"]{color:var(--sb-ink)!important}
@@ -828,23 +825,17 @@ html:not(:has(#gorod)) .pg-main>section.pg-hero--bare .fx__c{padding-bottom:104p
 /* плитки-ссылки с картинкой */
 .sb-links{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:16px}
 .sb-link{position:relative;display:flex;flex-direction:column;border-radius:var(--sb-r);background:var(--sb-soft);color:var(--sb-ink);text-decoration:none;overflow:hidden;transition:background-color 200ms var(--sb-ease),transform 250ms var(--sb-ease)}
-.sb-links--on .sb-link{background:#fff;box-shadow:var(--sb-shadow-g)}
-.sb-link__pic{position:relative;display:block;margin:8px 8px 0;height:240px;border-radius:24px;background:var(--sb-green);overflow:hidden}
+.sb-link__pic{position:relative;display:block;margin:8px 8px 0;height:240px;border-radius:24px;background:var(--sb-soft);overflow:hidden}
 .sb-links[style*="--c:2"] .sb-link__pic{height:300px}
-.sb-link__pic img{position:absolute;left:50%;top:50%;width:112%;height:auto;transform:translate(-50%,calc(-50% + var(--py,0px)));mix-blend-mode:multiply;transition:width 400ms var(--sb-ease)}
+.sb-link__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .sb-link__tx{display:flex;flex-direction:column;gap:12px;padding:24px 96px 32px 28px;flex:1}
 .sb-link .sb-go{position:absolute;right:24px;bottom:28px}
-.sb-link:focus-visible{background:#429C39;transform:scale(.98)}@media (hover:hover){.sb-link:hover{background:#429C39;transform:scale(.98)}}
-.sb-link:focus-visible .sb-t{color:#fff}@media (hover:hover){.sb-link:hover .sb-t{color:#fff}}
-.sb-link:focus-visible .sb-d,.sb-link:focus-visible .sb-num{color:rgba(255,255,255,.8)}@media (hover:hover){.sb-link:hover .sb-d,.sb-link:hover .sb-num{color:rgba(255,255,255,.8)}}
-.sb-link:focus-visible .sb-link__pic img{width:120%}@media (hover:hover){.sb-link:hover .sb-link__pic img{width:120%}}
-.sb-link:focus-visible .sb-go{transform:scale(.9);opacity:.9}@media (hover:hover){.sb-link:hover .sb-go{transform:scale(.9);opacity:.9}}
 .sb-link:active{transform:scale(.96)}
 .sb-link:focus-visible{outline:2px solid var(--sb-ink);outline-offset:3px}
 
 /* цифры: карточки плывут */
 .sb-float{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:16px}
-.sb-card{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:232px;padding:32px;border-radius:var(--sb-r);background:#fff;box-shadow:var(--sb-shadow-g);box-sizing:border-box;will-change:transform}
+.sb-card{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:232px;padding:32px;border-radius:var(--sb-r);background:#fff;box-shadow:var(--sb-shadow);box-sizing:border-box;will-change:transform}
 .sb-float--w .sb-card{background:#fff;box-shadow:var(--sb-shadow)} /* 18:57 Вова: «вообще не делай их зелёными» */
 .sb-card__v{font:500 56px/72px Onest,system-ui,sans-serif;letter-spacing:-.03em;color:var(--sb-ink);white-space:nowrap}
 .sb-card__c{font:400 18px/26px Onest,system-ui,sans-serif;color:var(--sb-grey)}
@@ -858,17 +849,17 @@ html:not(:has(#gorod)) .pg-main>section.pg-hero--bare .fx__c{padding-bottom:104p
 .sb-who__ph{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#fff;font:500 16px/20px Onest,system-ui,sans-serif;color:var(--sb-grey)}
 @media (hover:hover){.sb-who:hover{transform:scale(.98)}}
 .sb-who[aria-selected="true"]{background:#429C39!important;color:#fff}
-.sb-who[aria-selected="true"] .sb-who__ph{background:rgba(255,255,255,.18);color:#fff}
+.sb-who[aria-selected="true"] .sb-who__ph{background:#fff;color:var(--sb-ink)}
 .sb-who:focus-visible{outline:2px solid var(--sb-ink);outline-offset:3px}
-.sb-people__card{position:relative;border-radius:var(--sb-r);background:var(--sb-green);overflow:hidden}
+.sb-people__card{position:relative;border-radius:var(--sb-r);background:var(--sb-soft);overflow:hidden}
 .sb-ex{display:grid;grid-template-columns:280px 1fr;gap:40px;padding:40px;height:100%;box-sizing:border-box}
 .sb-ex[hidden]{display:none}
 .sb-ex.is-on{animation:sb-in 500ms var(--sb-ease) both}
 @keyframes sb-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.sb-ex__ph{display:grid;place-items:center;width:280px;height:100%;min-height:320px;border-radius:24px;background:rgba(255,255,255,.6);font:500 48px/56px Onest,system-ui,sans-serif;color:rgba(5,20,15,.32)}
+.sb-ex__ph{display:grid;place-items:center;width:280px;height:100%;min-height:320px;border-radius:24px;background:rgba(255,255,255,.6);font:500 48px/56px Onest,system-ui,sans-serif;color:var(--sb-grey)}
 .sb-ex__n{margin:0;font:500 32px/40px Onest,system-ui,sans-serif;letter-spacing:-.02em;color:var(--sb-ink)}
-.sb-ex__r{margin:12px 0 0;font:500 18px/26px Onest,system-ui,sans-serif;color:var(--sb-ink)}
-.sb-ex__a{margin:24px 0 0;font:400 16px/24px Onest,system-ui,sans-serif;color:var(--sb-grey);max-width:560px}
+.sb-ex__tx .sb-ex__r{margin:12px 0 0;font:500 18px/26px Onest,system-ui,sans-serif;color:var(--sb-ink)}
+.sb-ex__tx .sb-ex__a{margin:24px 0 0;font:400 16px/24px Onest,system-ui,sans-serif;color:var(--sb-grey);max-width:560px}
 
 /* новости на главной: две карточки рядом */
 #novosti .fx-mrows{display:grid!important;grid-template-columns:1fr 1fr;gap:16px}
@@ -885,7 +876,7 @@ html:not(:has(#gorod)) .pg-main>section.pg-hero--bare .fx__c{padding-bottom:104p
 .sb-own>*{transition:opacity 700ms var(--sb-ease) calc(var(--i,0) * 70ms),translate 700ms var(--sb-ease) calc(var(--i,0) * 70ms)}
 .sb-js .sb-own:not(.is-in)>*{opacity:0;translate:0 32px}
 .sb-people>*{transition:none}
-@media (prefers-reduced-motion:reduce){.sb-own>*,.sb-ex.is-on{transition:none!important;animation:none!important}.sb-js .sb-own:not(.is-in)>*{opacity:1;translate:none}.sb-link__pic img{transform:translate(-50%,-50%)!important}}
+@media (prefers-reduced-motion:reduce){.sb-own>*,.sb-ex.is-on{transition:none!important;animation:none!important}.sb-js .sb-own:not(.is-in)>*{opacity:1;translate:none}}
 
 /* ===== 11.12 19:07 этапы змейкой по рефу ===== */
 .pg-title+.sb-route,.pg-head+.sb-route{margin-top:56px}
@@ -1009,7 +1000,7 @@ html[data-bar^="capsule"] .city .city__bar::before{top:calc(20px - 31px * var(--
 html[data-bar^="capsule"] .city .city__bar-in{position:relative;height:100%;padding:0 calc(4px * var(--z));border-radius:999px;background:#FFFFFF;box-shadow:0 2px 6px rgba(5,20,15,.05),0 10px 28px -4px rgba(5,20,15,.08)}
 html[data-bar^="capsule"] .city .city__bar a{z-index:1;height:calc(40px * var(--z));padding:0 calc(20px * var(--z));border-radius:999px}
 html[data-bar^="capsule"] .city .city__bar a::after{display:none}
-html[data-bar^="capsule"] .city .city__bar-tr{display:block;left:0;top:calc(4px * var(--z));width:var(--tw,0px);height:calc(40px * var(--z));border-radius:999px;background:rgba(66,156,57,.12);transform:translateX(var(--tx,0px));transition:transform 450ms var(--ease-out),width 450ms var(--ease-out)}
+html[data-bar^="capsule"] .city .city__bar-tr{display:block;left:0;top:calc(4px * var(--z));width:var(--tw,0px);height:calc(40px * var(--z));border-radius:999px;background:var(--sb-soft);transform:translateX(var(--tx,0px));transition:transform 450ms var(--ease-out),width 450ms var(--ease-out)}
 html[data-bar^="capsule"] .city .city__bar-tr b{display:none}
 /* 2. та же капсула, бегунок зелёный с белым текстом, как выбранный чип калькулятора */
 html[data-bar="capsule-green"] .city .city__bar a.is-on{color:#FFFFFF}@media (hover:hover){html[data-bar="capsule-green"] .city .city__bar a.is-on:hover{color:#FFFFFF}}
@@ -1118,3 +1109,65 @@ html .fx [data-n=vacancy__anketa],html #obyazannosti [data-n=row]{overflow:visib
 .city .hero h1{font-size:calc(64px * var(--z) * var(--hz,1));line-height:calc(82px * var(--z) * var(--hz,1))}
 .city .hero .sub{margin-top:calc(20px * var(--z) * var(--hz,1))}
 .city .hero__btns{margin-top:calc(40px * var(--z) * var(--hz,1))}
+
+
+/* Помощник SPS. Две карточки помещаются в окно, в переписке открывается один ответ за раз. */
+.bot .bot__win{container:sps-chat / size;overflow:clip;touch-action:pinch-zoom}
+.bot .bot__home{min-height:0;overflow:visible;justify-content:center;padding:16px 24px max(22px,env(safe-area-inset-bottom))}
+.bot .bot__hi{margin-bottom:clamp(16px,5cqh,32px)}
+.bot .bot__card{flex:none}
+.bot .bot__card:last-child{margin-bottom:0}
+.bot .bot__win.is-chat .bot__log{min-height:0;overflow:clip;gap:10px;padding:12px 20px;justify-content:flex-start}
+.bot .bot__log>*{flex:none}
+.bot .bot__log [hidden],.bot .bot__pages[hidden],.bot .bot__win:not(.is-chat) .bot__pages{display:none!important}
+.bot .bot__log .bot__grp{max-width:100%;gap:4px}
+.bot .bot__log .bot__msg{overflow-wrap:anywhere;padding:10px 16px;border-radius:18px;font-size:16px;line-height:22px}
+.bot .bot__log .bot__msg--me{max-width:93%}
+.bot .bot__log .bot__grp:first-child :is(.bot__who,.bot__time){display:none}
+.bot .bot__log .bot__quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@container sps-chat (min-width:590px){
+  .bot .bot__log .bot__quick{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.bot .bot__log .bot__quick .chip{width:100%;max-width:100%;min-width:0;margin:0;height:auto;min-height:40px;white-space:normal;line-height:18px;text-align:left;justify-content:flex-start;padding:7px 10px;border-radius:14px;overflow-wrap:anywhere}
+.bot .bot__pages{display:flex;align-items:center;flex:none;gap:4px;padding:0 16px 6px;color:var(--mut);font:500 14px/20px Onest,system-ui,sans-serif}
+.bot .bot__pages button{display:flex;align-items:center;justify-content:center;min-width:38px;min-height:38px;border:0;border-radius:20px;background:var(--sb-soft);color:var(--ink);font:inherit;cursor:pointer}
+.bot .bot__pages button:first-child{padding:0 14px;margin-right:auto}
+.bot .bot__pages button:disabled{opacity:.38;cursor:default}
+.bot .bot__pages button:hover:enabled{background:#e9e9e9}
+.bot .bot__pages svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bot .bot__pages span{font-variant-numeric:tabular-nums;text-align:center;min-width:48px}
+.bot .bot__win.is-chat .bot__in{flex:none;flex-direction:row;align-items:center;gap:8px;padding:6px 6px 6px 16px}
+.bot .bot__win.is-chat .bot__in input{flex:1;min-width:0}
+.bot .bot__win.is-chat .bot__in button{flex:none}
+@container sps-chat (max-width:365px) or (max-height:459px){
+  .bot .bot__bar{padding:12px 12px 0 20px}
+  .bot .bot__home{padding:8px 14px max(16px,env(safe-area-inset-bottom))}
+  .bot .bot__hi{font-size:23px;line-height:29px;margin:0 6px 15px}
+  .bot .bot__card{padding:14px 16px;gap:8px;margin-bottom:8px}
+  .bot .bot__log .bot__msg{font-size:15px;line-height:20px;padding:8px 12px}
+  .bot .bot__log .bot__time,.bot .bot__log .bot__who{display:none}
+  .bot .bot__win.is-chat .bot__log{padding:8px 12px}
+  .bot .bot__win.is-chat .bot__bar{padding:6px 10px}
+  .bot .bot__win.is-chat .bot__bar>.bot__ava{display:none}
+  .bot .bot__win.is-chat .bot__title{font-size:16px;line-height:20px}
+}
+@container sps-chat (max-height:356px){
+  .bot .bot__card{padding:9px 14px}
+  .bot .bot__hi{font-size:21px;line-height:26px;margin-bottom:10px}
+  .bot .bot__card small{font-size:13px;line-height:16px}
+  .bot .bot__win.is-chat .bot__bar{padding-block:2px}
+  .bot .bot__win.is-chat .bot__in{margin:0 10px 6px;padding:2px 4px 2px 12px}
+  .bot .bot__pages{padding:0 10px 4px}
+}
+@container sps-chat (max-height:299px){
+  .bot .bot__card small,.bot .bot__hi span{display:none}
+}
+@media(max-height:540px){
+  .bot.is-open .bot__win,.bot.is-open .bot__win.is-wide{height:calc(100dvh - 48px)}
+}
+
+/* Заголовки разделов и пояснение команды */
+.pg-sec .pg-team-intro{margin-top:20px;max-width:850px}
+.fx h2[data-n="chapter__title"]{margin:0}
+
+.fx-form #consent-error:not([hidden]){display:block;margin-top:4px;white-space:normal}

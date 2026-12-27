@@ -1,0 +1,67 @@
+/* Общий расчёт смен и подбора */
+html:not(:has(#gorod)) body .pg-main>#raschet.sp-est{
+  height:auto!important;box-sizing:border-box;padding:68px 64px 118px!important;overflow:visible;
+  background:var(--white)!important;color:var(--color-text-primary)
+}
+#raschet.sp-est>.es-inner{width:auto!important;max-width:1312px;height:auto!important;margin:0 auto;padding:0!important;display:block}
+.sp-est p,.sp-est h2{margin:0}
+.sp-est .mono{font-size:14px;line-height:18px;letter-spacing:.1em;display:flex;align-items:center;gap:10px}
+.es-layout{margin-top:38px;display:grid;grid-template-columns:1.05fr 1fr;gap:86px;align-items:start}
+.es-controls{display:grid;gap:23px}
+.es-row{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0}
+.es-label{font:500 18px/23px Onest,sans-serif;letter-spacing:-.012em}
+#raschet .es-row .fx-group{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+#raschet .es-row .es-role{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+#raschet .es-row .es-place{grid-template-columns:1.28fr .8fr 1fr 1.04fr}
+#raschet .es-row .es-count{grid-template-columns:repeat(5,1fr) 1.7fr}
+#raschet .es-row .fx-chip{position:static;min-height:48px;height:auto!important;padding:8px;font:400 18px/24px Onest,sans-serif;white-space:normal;text-align:center}
+.es-input{border-radius:var(--radius-16);background:var(--white);box-shadow:0 2px 6px rgba(5,20,15,.05),0 8px 20px -4px rgba(5,20,15,.08);display:flex;align-items:center;padding:4px 8px;min-width:0}
+#raschet .es-input input{box-shadow:none!important;background-color:transparent!important;border-radius:0;width:0;min-width:0;flex:1;padding:0 14px;height:44px;border:0;color:inherit;font:500 20px/24px Onest,sans-serif;outline:none;font-variant-numeric:tabular-nums}
+.es-input:focus-within{outline:2px solid var(--color-border);outline-offset:2px}
+.es-input button{display:grid;place-items:center;min-width:44px;min-height:44px;font:400 26px/1 Onest,sans-serif;text-align:center;border-radius:50%;transition:transform var(--dur-state) var(--ease-out),color var(--dur-state)}
+.es-input>span{font-size:20px;color:var(--color-text-secondary);padding-right:16px}
+.es-output{background:var(--white);padding:40px;border-radius:var(--radius-24);box-shadow:0 2px 6px rgba(5,20,15,.05),0 8px 24px rgba(5,20,15,.08);min-width:0;align-self:stretch;display:flex;flex-direction:column}
+.es-output .mono{color:var(--color-text-secondary)}
+.es-amount{margin:18px 0 6px;font:500 64px/1.05 Onest,sans-serif;letter-spacing:-.055em;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.es-amount span+span{font-size:.59em;letter-spacing:-.04em}
+.es-amount #pb-cost{font-size:.88em}
+.es-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:26px;margin:30px 0 32px}
+.es-stat{min-width:0}
+.es-stat>span{display:block;font:500 34px/1.18 Onest,sans-serif;letter-spacing:-.04em;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.es-values p{font:400 17px/24px Onest,sans-serif;color:var(--color-text-secondary);text-wrap:pretty;overflow-wrap:anywhere}
+.es-stat p{font-size:16px;line-height:22px}
+.es-output .es-send{align-self:flex-start;margin-top:auto;max-width:100%;text-align:center}
+.es-output .es-help{font:400 14px/20px Onest,sans-serif;margin-top:18px;color:var(--color-text-secondary);text-wrap:pretty}
+.sp-est :is(button,a,input){scroll-margin-block:105px 130px}
+#raschet .es-layout :is(button,a):focus-visible{outline:2px solid var(--color-border);outline-offset:3px}
+#raschet .es-layout button:active{transform:scale(.95)}
+@media(hover:hover){.es-input button:hover{color:var(--color-text-accent);transform:scale(.95)}}
+@media(max-width:899px){
+ html:not(:has(#gorod)) body .pg-main>#raschet.sp-est{padding:44px 20px 92px!important}
+ #raschet.sp-est>.es-inner{max-width:620px}
+ .sp-est .mono{font-size:12px;line-height:17px}
+ .es-layout{grid-template-columns:100%;gap:26px;margin:24px 0 0}
+ .es-controls{gap:18px}
+ .es-label{font-size:16px;line-height:22px}
+ .es-row{gap:8px}
+ #raschet .es-row .fx-group{gap:6px}
+ #raschet .es-row .fx-chip{font-size:15px;line-height:19px;min-height:44px;padding:7px 4px}
+ #raschet .es-row .es-region{grid-template-columns:1fr 1.4fr .8fr}
+ #raschet .es-row .es-place{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+ .es-input input{font-size:18px}
+ .es-output{padding:24px 20px}
+ .es-amount{font-size:clamp(38px,10.5vw,54px);column-gap:8px;margin:15px 0 7px}
+ .es-values p{font-size:16px;line-height:22px}
+ .es-stats{grid-template-columns:1fr;gap:16px;margin:23px 0}
+ .es-stat>span{font-size:27px;margin-bottom:4px}
+ .es-stat p{font-size:15px;line-height:21px}
+ .pg .es-output .es-send{padding:0 16px;font-size:17px}
+ .es-output .es-help{font-size:14px;line-height:19px;margin-top:14px}
+}
+@media(max-width:389px){
+ #raschet .es-row .es-count{grid-template-columns:repeat(3,1fr);grid-auto-flow:row}
+ #raschet .es-row .fx-group:not(.es-role,.es-place,.es-count){grid-auto-columns:auto}
+ #raschet .es-row .fx-chip{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){#raschet .es-row .fx-chip,.es-input button,.pg .es-send{transition:none;transform:none!important}}
+

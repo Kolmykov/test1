@@ -630,8 +630,23 @@
     }
     function human(text) {
       say('me', text || 'Связаться с менеджером');
-      say('bot', 'Оставьте телефон в заявке: менеджер перезвонит за 30 минут в рабочее время. Ваш вопрос я перенёс в заявку.', ['К заявке', ZV]);
-      var m = $('#f-msg'); if (m && text) m.value = text;
+      var field = $('#f-msg'), sent = field && field.disabled;
+      if (sent) {
+        say('bot', 'Заявку уже заполнили. Чтобы задать ещё один вопрос, свяжитесь с нами по телефону или почте.', ['Контакты', '#footer']);
+      } else {
+        say('bot', 'Оставьте телефон в заявке. Менеджер перезвонит за 30 минут в рабочее время.', [text ? 'Перенести вопрос в заявку' : 'К заявке', ZV]);
+        if (text) {
+          var link=log.lastElementChild.querySelector('a');
+          link.addEventListener('click',function(ev){
+            if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+            var event=new CustomEvent('sps:question',{cancelable:true,detail:text});
+            if (document.dispatchEvent(event)) {
+              ev.preventDefault();
+              say('bot','Скопируйте вопрос и вставьте его в поле «Задача».',['К заявке',ZV]);
+            }
+          });
+        }
+      }
       quick();
     }
     function ask(text, x) {
@@ -649,7 +664,7 @@
     // 17:15: кнопка видна сразу кругом 56 справа внизу, подпись по наведению
     $('.bot__x', bot).addEventListener('click', function () { toggle(false); open.focus(); });
     form.addEventListener('submit', function (ev) { ev.preventDefault(); var t = inp.value.trim(); if (!t) return; inp.value = ''; ask(t); });
-    log.addEventListener('click', function (ev) { if (ev.target.closest('a[href="#zayavka"]')) toggle(false); });
+    log.addEventListener('click', function (ev) { if (!ev.defaultPrevented && ev.target.closest('a[href="#zayavka"],a[href="#footer"]')) toggle(false); });
   }
   // ---------- движение 08.12 18:00 (документ «SPS: дизайн-система и движение»): блоки появляются один раз, когда видны.
   // Скрытое состояние включает класс rv-on, поэтому без скрипта и при «уменьшить движение» всё стоит на месте.

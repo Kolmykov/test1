@@ -30,8 +30,8 @@
   if (z && 'IntersectionObserver' in window) {
     bar = document.createElement('a'); bar.className = 'm-cta'; bar.href = '#zayavka'; bar.textContent = 'Оставить заявку'; bar.tabIndex = -1;
     document.body.appendChild(bar);
-    // 14.12 15:48 «мелькает»: прячется только у формы, у подвала, в городке и пока на экране кнопка заявки первого экрана; у кнопок блоков ниже не мигает
-    var own = [z, $('#footer'), $('.ms')].concat($$('a[href="#zayavka"]').filter(function (a) { return a !== bar && !a.closest('.hdr') && !a.closest('.menu') && !a.closest('.bot') && !a.closest('.ms') && a.getBoundingClientRect().top + scrollY < innerHeight; })).filter(Boolean);
+    // 14.12 15:48 «мелькает»: прячется только у формы, у подвала, в городке и пока на экране кнопка заявки первого экрана; у групп с карточками прячется один раз на весь блок
+    var own = [z, $('#footer'), $('.ms'), $('#raschet.sp-est'), $('#sezon .season-action'), $('.svc-deck'), $('.sb-people'), $('.research-choices'), $('.benefits'), $('#kejsy.fx-cases'), $('.sb-route'), $('.pg-roles'), $('#obyazannosti'), $('#kuda .wk-grid'), $('#napravleniya')].concat($$('a[href="#zayavka"]').filter(function (a) { return a !== bar && !a.closest('.hdr') && !a.closest('.menu') && !a.closest('.bot') && !a.closest('.ms') && a.getBoundingClientRect().top + scrollY < innerHeight; })).filter(Boolean);
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { seen[own.indexOf(e.target)] = e.isIntersecting; }); cta(); }, { rootMargin: '0px 0px -40px 0px' });
     own.forEach(function (el) { io.observe(el); });
     addEventListener('scroll', cta, { passive: true });
@@ -105,6 +105,13 @@
       }
     }
   }
+  // В узкой колонке этапа длинная пара слов не помещается. Снимаем только лишние склейки.
+  function wrapLists() { $$('.sb-route__step, .pg-roles__col li').forEach(loose); }
+  if (document.fonts) document.fonts.ready.then(wrapLists); else wrapLists();
+  var listWidth = innerWidth;
+  addEventListener('resize', function () {
+    if (innerWidth !== listWidth) { listWidth = innerWidth; wrapLists(); }
+  });
   $$('.fx-cases,.fx--kejsy,.fx--raschet,.bot').forEach(function (sec) {
     var busy = false;
     function run() { if (busy) return; busy = true; loose(sec); setTimeout(function () { busy = false; }, 0); }

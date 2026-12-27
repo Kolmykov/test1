@@ -29,6 +29,31 @@
   });
 
   // ---------- заявка: темы, согласие, телефон ----------
+  // Одинаковая маска телефона в заявке и анкете. Каретку привязываем к цифре.
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t.matches('.fx-form input[name="tel"], .pg-anketa input[name="tel"]')) return;
+    var original = t.value, pos = t.selectionStart;
+    var digits = original.replace(/\D/g, ''), count = original.slice(0, pos).replace(/\D/g, '').length;
+    if (digits[0] === '8') digits = '7' + digits.slice(1);
+    if (digits && digits[0] !== '7') { digits = '7' + digits; count++; }
+    digits = digits.slice(0, 11);
+    var value = digits ? '+7' : '';
+    [1, 4, 7, 9].forEach(function (start, j, bounds) {
+      if (digits.length > start) value += (j < 2 ? ' ' : '-') + digits.slice(start, bounds[j + 1]);
+    });
+    if (value === original) return;
+    t.value = value;
+    if (pos === null || pos === original.length || !value) return;
+    var cursor = 0;
+    while (cursor < value.length && count > 0) {
+      if (/\d/.test(value[cursor])) count--;
+      cursor++;
+    }
+    if (e.inputType === 'deleteContentForward' && /[ -]/.test(value[cursor])) cursor++;
+    t.setSelectionRange(cursor, cursor);
+  }, true);
+
   var forms = $$('.fx-form');
   function chipsIn(f) { return $$('.fx-chip', f); }
   forms.forEach(function (f) {
@@ -36,21 +61,59 @@
       c.addEventListener('click', function () { var on = !c.classList.contains('is-on'); c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on); });
     });
     var chk = $('.fx-check', f), cons = $('[data-n=consent__text]', f);
-    function setChk(v) { chk.setAttribute('aria-checked', v); chk.classList.remove('is-bad'); }
+    var note = document.createElement('strong');
+    note.id = 'consent-error';
+    note.setAttribute('role','alert');
+    note.hidden = true;
+    if (cons && chk) {
+      cons.appendChild(note);
+      chk.setAttribute('aria-required','true');
+      chk.setAttribute('aria-describedby',note.id);
+    }
+    function setChk(v) {
+      if (chk.disabled) return;
+      chk.setAttribute('aria-checked', v);
+      chk.classList.remove('is-bad');
+      chk.removeAttribute('aria-invalid');
+      note.hidden = true;
+      note.textContent = '';
+    }
+    // После подтверждения заявки следующий явный переход начинает новую.
+    var label = $('.fx-submit [data-n=button__label]', f);
+    var initialLabel = label && label.textContent;
+    var initialTopics = chipsIn(f).filter(function (c) { return c.classList.contains('is-on'); });
+    function newRequest() {
+      if (!f.classList.contains('is-sent')) return;
+      f.reset();
+      f.classList.remove('is-sent');
+      $$('input,textarea,.fx-chip,.fx-check,.fx-submit', f).forEach(function (x) { x.disabled = false; });
+      if (label) label.textContent = initialLabel;
+      if (chk) setChk(false);
+      chipsIn(f).forEach(function (c) {
+        var on = initialTopics.indexOf(c) >= 0;
+        c.classList.toggle('is-on', on);
+        c.setAttribute('aria-pressed', on);
+      });
+      var task = $('#f-msg', f);
+      if (task) { task._suggested = ''; task.dispatchEvent(new Event('input',{bubbles:true})); }
+    }
+    document.addEventListener('click', function (ev) {
+      if (ev.button || ev.ctrlKey || ev.metaKey || ev.altKey || ev.shiftKey) return;
+      if (ev.target.closest('a[href="#zayavka"],[data-req-text],[data-calc-go],[data-case-go]')) newRequest();
+    }, true);
+    document.addEventListener('sps:question', newRequest);
     if (chk) chk.addEventListener('click', function () { setChk(chk.getAttribute('aria-checked') !== 'true'); });
     if (cons && chk) cons.addEventListener('click', function () { setChk(chk.getAttribute('aria-checked') !== 'true'); });
     var tel = $('input[name=tel]', f);
     if (tel) tel.addEventListener('input', function () {
-      var d = tel.value.replace(/\D/g, ''); if (d.charAt(0) === '8') d = '7' + d.slice(1); if (d && d.charAt(0) !== '7') d = '7' + d; d = d.slice(0, 11);
-      var s = d ? '+7' : ''; if (d.length > 1) s += ' ' + d.slice(1, 4); if (d.length > 4) s += ' ' + d.slice(4, 7); if (d.length > 7) s += '-' + d.slice(7, 9); if (d.length > 9) s += '-' + d.slice(9, 11);
-      tel.value = s; tel.parentNode.classList.remove('is-bad');
+      tel.removeAttribute('aria-invalid'); tel.parentNode.classList.remove('is-bad');
     });
     f.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var btn = $('.fx-submit', f); if (btn.disabled) return;
       var ok = true;
-      if (tel && tel.value.replace(/\D/g, '').length < 11) { ok = false; tel.parentNode.classList.add('is-bad'); tel.focus(); tel.setCustomValidity('Нужен телефон: +7 и 10 цифр'); tel.reportValidity(); setTimeout(function () { tel.setCustomValidity(''); }, 0); }
-      else if (chk && chk.getAttribute('aria-checked') !== 'true') { ok = false; chk.classList.add('is-bad'); chk.focus(); }
+      if (tel && tel.value.replace(/\D/g, '').length < 11) { ok = false; tel.parentNode.classList.add('is-bad'); tel.setAttribute('aria-invalid','true'); tel.focus(); tel.setCustomValidity('Нужен телефон: +7 и 10 цифр'); tel.reportValidity(); setTimeout(function () { tel.setCustomValidity(''); }, 0); }
+      else if (chk && chk.getAttribute('aria-checked') !== 'true') { ok = false; chk.classList.add('is-bad'); chk.setAttribute('aria-invalid','true'); note.hidden = false; note.textContent = 'Для отправки нужно согласие'; chk.focus(); }
       if (!ok) return;
       var lab = $('[data-n=button__label]', btn); if (lab) lab.textContent = 'Заявка отправлена';
       btn.disabled = true; f.classList.add('is-sent');
@@ -59,8 +122,48 @@
   });
   // кнопки «в заявку»: тема переносится в поле «Задача» и в темы
   function toRequest(text, chip) {
-    var m = $('#f-msg'); if (m && text) { m.value = text; if (m._grow) m._grow(); }
+    var m = $('#f-msg');
+    if (m && text && !m.disabled) {
+      // Повторный расчёт обновляет свою часть. Сохраняем всё, что клиент написал сам.
+      var draft = m.value, previous = m._suggested;
+      var paragraphs = draft.split('\n'), pos = previous ? paragraphs.lastIndexOf(previous) : -1;
+      m._suggested = text;
+      if (pos !== -1) {
+        paragraphs[pos] = text;
+        m.value = paragraphs.join('\n');
+      } else m.value = (draft ? draft + '\n\n' : '') + text;
+      m.dispatchEvent(new Event('input', {bubbles:true}));
+    }
     if (chip) $$('.fx-form .fx-chip').forEach(function (c) { if (clean(c.textContent) === chip) { c.classList.add('is-on'); c.setAttribute('aria-pressed', 'true'); } });
+  }
+  // Сохраняем вопрос только по явному переходу из чата к заявке.
+  var field = $('#f-msg'), key = 'sps.question';
+  document.addEventListener('sps:question',function(e){
+    var question=e.detail;
+    if (!question) return;
+    if (field && !field.disabled) {
+      if (!field.value.split('\n').includes(question)) {
+        field.value += (field.value ? '\n\n' : '') + question;
+        field.dispatchEvent(new Event('input',{bubbles:true}));
+      }
+      e.preventDefault();
+    } else if (!field) {
+      try {
+        sessionStorage.setItem(key,JSON.stringify({text:question,at:Date.now()}));
+        e.preventDefault();
+      } catch (err) { /* Браузер запретил хранилище. Ссылка останется доступной. */ }
+    }
+  });
+  if (field) {
+    try {
+      var pending = sessionStorage.getItem(key);
+      if (pending) {
+        sessionStorage.removeItem(key);
+        var saved = JSON.parse(pending);
+        if (location.hash === '#zayavka' && Date.now()-saved.at<60000 && typeof saved.text === 'string')
+          document.dispatchEvent(new CustomEvent('sps:question',{detail:saved.text}));
+      }
+    } catch(err) { /* У обычной заявки нет зависимости от хранилища. */ }
   }
   $$('[data-req-text]').forEach(function (a) { a.addEventListener('click', function () { toRequest(a.dataset.reqText, ''); }); });
 
@@ -73,7 +176,22 @@
     var F = sec.getAttribute('data-first'), fc = F !== null ? all[+F] : null; /* 11.12: на подстранице первым её кейс */
     if (fc && list.indexOf(fc) > 0) { list.splice(list.indexOf(fc), 1); list.unshift(fc); }
     var i = 0, cnt = $('.fx-cnt', sec);
-    if (list.length) sec.setAttribute('data-case-k', all.indexOf(list[0])); /* 12.12: фигура кейса (figury.js) */
+    var picture = $('[data-case-fig]', sec);
+    function setCaseArt(item) {
+      var key = all.indexOf(item);
+      sec.setAttribute('data-case-k', key);
+      if (!picture) return;
+      var prev = $('.sps-object', picture), name = (picture.dataset.art || '').split(' ')[key];
+      if (!prev || !name || prev.dataset.scene === name) return;
+      var library = picture.querySelector('template.case-library');
+      var next = library && library.content.querySelector('[data-scene="' + name + '"]');
+      if (!next) return;
+      prev.replaceWith(next);
+      library.content.appendChild(prev);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && next.animate)
+        next.animate([{opacity:.35},{opacity:1}],{duration:230,easing:'ease-out'});
+    }
+    if (list.length) setCaseArt(list[0]);
     var CHIP = { podbor: 'Подбор персонала', prom: 'Подбор персонала', hr: 'HR-консалтинг' };
     function two(t) { var m = /^(.+?[.!?])\s+(.+)$/.exec(t || ''); return m ? esc(m[1]) + ' <span class="fx-soft">' + esc(m[2]) + '</span>' : esc(t || ''); }
     function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -103,14 +221,14 @@
     }
     function fill() {
       var c = list[i];
-      sec.setAttribute('data-case-k', all.indexOf(c));
+      setCaseArt(c);
       if (TAGS) { var dd = c.ind || c.dir; $('.c-dir', sec).textContent = dd.charAt(0).toUpperCase() + dd.slice(1); }
       else $('.c-dir', sec).innerHTML = esc(c.dir) + (c.ind ? ' <span style="color:#5E6863">' + esc(c.ind) + '</span>' : '');
       $('.c-q', sec).textContent = c.q;
       $('.c-task', sec).innerHTML = two(c.task);
       $('.c-did', sec).innerHTML = two(c.did);
-      $('.c-num', sec).textContent = c.num;
-      $('.c-res', sec).innerHTML = esc(c.unit) + '. <span class="fx-soft">' + esc(c.res) + '</span>';
+      $('.c-num', sec).textContent = c.measure ? c.num + ' ' + c.measure : c.num;
+      $('.c-res', sec).textContent = c.summary || (c.measure ? c.res : c.unit + '. ' + c.res);
     }
     function show(dir) {
       fill();
@@ -119,7 +237,7 @@
     }
     $('.fx-prev', sec).addEventListener('click', function () { i = (i + list.length - 1) % list.length; show(-1); });
     $('.fx-next', sec).addEventListener('click', function () { i = (i + 1) % list.length; show(1); });
-    if (TAGS && list.length) fill();
+    if (list.length) fill();
     var go = $('[data-case-go]', sec);
     if (go) go.addEventListener('click', function () { var c = list[i]; toRequest('Кейс «' + clean(c.q) + '»: хочу обсудить похожую задачу.', CHIP[c.tag] || ''); });
   }
@@ -134,6 +252,14 @@
         c.addEventListener('click', function () { $$('.fx-chip', g).forEach(function (o) { o.classList.toggle('is-on', o === c); o.setAttribute('aria-pressed', o === c); }); upd(); });
       });
     });
+    // В калькуляторе после перехода с главной сохраняем выбранный срок.
+    if (groups[3] && new URLSearchParams(location.search).get('period') === 'season') {
+      $$('.fx-chip', groups[3]).forEach(function (choice) {
+        var on = clean(choice.textContent) === 'Сезон';
+        choice.classList.toggle('is-on', on);
+        choice.setAttribute('aria-pressed', String(on));
+      });
+    }
     function pick(k) { var c = $('.fx-chip.is-on', groups[k]); return c ? clean(c.textContent) : ''; }
     function num(s) { var m = /\d+/.exec(s); return m ? +m[0] : 0; }
     function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
@@ -150,7 +276,12 @@
       $('#calc-hours-u').innerHTML = plural(hrs, 'час', 'часа', 'часов') + ' в' + NB + 'месяц: ' + m(ppl + NB + plural(ppl, 'человек', 'человека', 'человек') + ' по' + NB + len + NB + plural(len, 'час', 'часа', 'часов') + ', 30' + NB + 'дней');
       /* 17.12 ставки Славы без НДС, от: ₽ за человеко-час по объекту */
       var rate = RATE[pick(0)] || RATE['Производство'], c = money(hrs * rate), ce = $('#calc-cost');
-      if (ce) { ce.textContent = c[0]; $('#calc-cost-u').innerHTML = m(c[1] + NB + '₽ в' + NB + 'месяц') + ' без НДС: по' + NB + 'ставке от' + NB + rate + NB + '₽ за' + NB + 'человеко-\u2060час'; costTxt = c[0] + ' ' + c[1] + ' ₽'; }
+      if (ce) {
+        ce.textContent = c[0];
+        $('#calc-cost-scale').textContent = c[1] + NB + '₽';
+        $('#calc-cost-u').innerHTML = 'в' + NB + 'месяц без' + NB + 'НДС по' + NB + 'ставке от' + NB + m(rate + NB + '₽ за' + NB + 'человеко-\u2060час');
+        costTxt = c[0] + ' ' + c[1] + ' ₽';
+      }
     }
     upd();
     calc.addEventListener('input', function () { calc.value = calc.value.replace(/\D/g, '').slice(0, 3); if (calc.value) upd(); });
@@ -190,13 +321,17 @@
         dU.innerHTML = pm(plural(d1, 'день', 'дня', 'дней')) + (n === 1 ? ' в' + NB + 'среднем на' + NB + 'поиск одного ' + G1[w] : ' на' + NB + 'поиск ' + n + NB + G2[w] + ': ищем параллельно');
         lastDays = dd + ' ' + plural(d1, 'день', 'дня', 'дней');
       }
+      $('#pb-cost-scale').textContent = '';
       if (cs === 'Более 5') { cN.textContent = '—'; cU.innerHTML = pm('Назовём в' + NB + 'предложении') + ': для команды считаем отдельно'; lastCost = ''; }
       else if (z < 10000) { cN.textContent = '—'; cU.innerHTML = pm('Укажите зарплату') + ': покажем вилку стоимости'; lastCost = ''; }
       else {
         var lo = r5k(z * 1.0 * n), hi = r5k(z * 12 * 0.1 * n)   /* 17.12: от месячной зарплаты до 10% годовой */, mln = hi >= 1e6;
-        var f = function (v) { return mln ? String(Math.round(v / 1e5) / 10).replace('.', ',') : pfmt(v / 1000); };
+        // Если обе границы округлились в одну, показываем точную вилку в тысячах.
+        if (lo === hi) { lo = z * n; hi = Math.round(lo * 1.2); }
+        var f = function (v) { return mln ? String(Math.round(v / 1e5) / 10).replace('.', ',') : pfmt(v / 1000).replace('.', ','); };
         cN.textContent = f(lo) + '–' + f(hi);
-        cU.innerHTML = pm((mln ? 'млн' : 'тыс.') + NB + '₽') + ' за' + NB + 'проект при зарплате ' + pfmt(z) + NB + '₽: ориентир стоимости';
+        $('#pb-cost-scale').textContent = (mln ? 'млн' : 'тыс.') + NB + '₽';
+        cU.innerHTML = 'за' + NB + 'проект при зарплате ' + pm(pfmt(z) + NB + '₽');
         lastCost = f(lo) + '–' + f(hi) + ' ' + (mln ? 'млн' : 'тыс.') + ' ₽';
       }
     }
@@ -206,6 +341,7 @@
       });
     });
     sal.addEventListener('input', function () { var d = sal.value.replace(/\D/g, '').slice(0, 7); sal.value = d ? pfmt(+d) : ''; pupd(); });
+    pupd();
     var pgo = $('[data-calc-go]', psec);
     if (pgo) pgo.addEventListener('click', function () {
       pupd();
@@ -255,6 +391,34 @@
     addEventListener('resize', onAcc); onAcc();
   }
 
+  // Кнопка чата уступает место карточкам, калькулятору и полям форм только в нижней полосе экрана.
+  var root = document.documentElement;
+  var both = '.fx-form, .pg-anketa .pg-fs__f, .pg-anketa .pg-send, #raschet.sp-est .es-layout, #kejsy .fx-case';
+  var narrow = '#footer .m-fg, .svc-deck, .wk-grid, .sb-people, .research-choices, .benefits-list, .sb-route__list, .pg-roles, #obyazannosti .work-inner';
+  var controls = $$(root.classList.contains('is-m') ? both + ', ' + narrow : both);
+  if (bot && controls.length && 'IntersectionObserver' in window) {
+    var controlView;
+    function watchControls() {
+      if (controlView) controlView.disconnect();
+      var visible = new Set();
+      controlView = new IntersectionObserver(function (entries) {
+        entries.forEach(function (item) {
+          if (item.isIntersecting) visible.add(item.target);
+          else visible.delete(item.target);
+        });
+        root.classList.toggle('over-controls', visible.size > 0);
+      }, {rootMargin: '-' + Math.max(0, innerHeight - 100) + 'px 0px 0px 0px'});
+      controls.forEach(function (el) { controlView.observe(el); });
+    }
+    // Меню подвала создаётся в m.js после fx.js.
+    if (root.classList.contains('is-m')) document.addEventListener('DOMContentLoaded', function () {
+      controls = $$(both + ', ' + narrow);
+      watchControls();
+    });
+    else watchControls();
+    addEventListener('resize', watchControls);
+  }
+
   // ---------- движение: блоки появляются один раз, когда видны ----------
   if (RM || !('IntersectionObserver' in window)) return;
   var DEEP = /^(row|tasks__grid|guarantees|economy|steps|duties|duties__list|news__list|vacancy__list|calc__form|calc__group|calc__result|calc__head|calc__stats|calc__cost|footer__box|sectors__pills|kuda__objects|case__head|task__text|task|fx-form)$/;
@@ -271,11 +435,14 @@
   }
   $$('.fx > .fx__c').forEach(collect);
   $$('.fx-mq').forEach(function (m) { items.push(m); });
+  // При входе по ссылке на заявку поля и заголовок должны быть видны сразу.
+  function needsReveal(el) { return location.hash !== '#zayavka' || !el.closest('#zayavka'); }
+  items = items.filter(needsReveal);
   items.forEach(function (el) { el.classList.add('fx-rv'); });
   // глава поднимается из-под строки
-  var rise = $$('.fx [data-n=chapter__title]');
+  var rise = $$('.fx [data-n=chapter__title]').filter(needsReveal);
   rise.forEach(function (t) { t.innerHTML = '<span>' + t.innerHTML + '</span>'; t.classList.add('fx-rise'); });
-  var waits = $$('.fx .fx-pic, .fx .fx-draw, .fx .fx-pop');
+  var waits = $$('.fx .fx-pic:not([data-case-fig]), .fx .fx-draw, .fx .fx-pop').filter(needsReveal);
   waits.forEach(function (el) { el.classList.add('fx-wait'); });
   var queue = [], raf = 0;
   function flush() {
@@ -459,13 +626,22 @@
   win.insertBefore(home, win.firstChild); win.insertBefore(bar, win.firstChild);
   var wide = bar.querySelector('.bot__wide');
   function chat(on) { win.classList.toggle('is-chat', on); if (on && inp) inp.focus(); }
-  open.addEventListener('click', function () { chat(false); });
-  bar.querySelector('.bot__close').addEventListener('click', function () { x.click(); });
-  bar.querySelector('.bot__back').addEventListener('click', function () { chat(false); });
+  var ask = home.querySelector('.bot__ask');
+  function greeting() { chat(false); ask.focus({preventScroll:true}); }
+  open.addEventListener('click', greeting);
+  function closeChat() {
+    x.click();
+    // На телефоне кнопка становится видимой только после снятия блокировки страницы.
+    if (document.documentElement.classList.contains('is-m')) requestAnimationFrame(function () {
+      if (win.hidden) open.focus({preventScroll:true});
+    });
+  }
+  bar.querySelector('.bot__close').addEventListener('click', closeChat);
+  bar.querySelector('.bot__back').addEventListener('click', greeting);
   wide.addEventListener('click', function () { var on = win.classList.toggle('is-wide'); wide.setAttribute('aria-label', on ? 'Свернуть окно' : 'Развернуть окно'); });
   home.querySelector('.bot__ask').addEventListener('click', function () { chat(true); });
   home.querySelector('.bot__req').addEventListener('click', function () { x.click(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !win.hidden) x.click(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !win.hidden) closeChat(); });
 })();
 /* 10.12 10:58 переписка помощника как на exactly.ai: знак SPS в шапке, у сообщений помощника имя и время, кнопка отправки внутри поля. */
 (function () {
@@ -489,12 +665,152 @@
     var tm = document.createElement('time'); tm.className = 'bot__time'; tm.textContent = hm(); g.appendChild(tm);
   }
   Array.prototype.slice.call(log.children).forEach(function (n) { if (n.classList.contains('bot__msg--bot')) wrap(n); });
-  new MutationObserver(function (ms) {
-    var did = false;
-    ms.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, function (n) {
-      if (n.nodeType === 1 && n.parentNode === log && n.classList.contains('bot__msg--bot')) { wrap(n); did = true; } }); });
-    if (did) log.scrollTop = log.scrollHeight;
-  }).observe(log, { childList: true });
+  // Колесо над помощником не двигает городок. Масштаб браузера доступен.
+  var win = bot.querySelector('.bot__win');
+  win.addEventListener('wheel',function(e){if(!e.ctrlKey && !e.metaKey)e.preventDefault();},{passive:false});
+  var nav = document.createElement('div');
+  nav.className = 'bot__pages';
+  nav.innerHTML = '<button type="button">Все вопросы</button>'+
+    '<button type="button" aria-label="Предыдущая страница"><svg viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></button>'+
+    '<span aria-live="polite"></span>'+
+    '<button type="button" aria-label="Следующая страница"><svg viewBox="0 0 20 20"><path d="M8 4l6 6-6 6"/></svg></button>';
+  win.insertBefore(nav, form);
+  var topics=nav.children[0], prev=nav.children[1], info=nav.children[2], next=nav.children[3];
+  var pages=[], current=0, dirty=true, recent=true, pending=0;
+  function display(i){
+    if(!pages.length)return;
+    current=Math.max(0,Math.min(i,pages.length-1));
+    Array.from(log.children).forEach(function(n){n.hidden=pages[current].indexOf(n)<0;});
+    var quick=log.querySelector('.bot__quick');
+    if(!quick.hidden)Array.from(quick.children).forEach(function(n){n.hidden=pages[current].indexOf(n)<0;});
+    nav.hidden=pages.length===1;
+    topics.textContent=quick.hidden?'Все вопросы':'К ответу';
+    topics.style.visibility=quick.hidden||pages[pages.length-1].indexOf(quick)<0?'visible':'hidden';
+    prev.disabled=current===0; next.disabled=current===pages.length-1;
+    info.textContent=(current+1)+' / '+pages.length;
+  }
+  topics.onclick=function(){display(log.querySelector('.bot__quick').hidden?0:pages.length-1);};
+  prev.onclick=function(){display(current-1);};
+  next.onclick=function(){display(current+1);};
+  function layout(){
+    pending=0;
+    if(!dirty||!log.clientHeight)return;
+    var quick=log.querySelector('.bot__quick');
+    if(!quick)return;
+    dirty=false;
+    var wanted=pages[current]&&pages[current][0],tail=recent||current===pages.length-1;
+    var first=recent&&!log.querySelector('.bot__msg--me');
+    recent=false;
+    nav.hidden=false;
+    var nodes=Array.from(log.children).filter(function(n){return n!==quick;});
+    // Измеряем только видимое окно. Длинный текст делим на страницы по границам слов.
+    observer.disconnect();
+    log.querySelectorAll('[data-part]').forEach(function(n){n.remove();});
+    nodes=nodes.filter(function(n){return !n.hasAttribute('data-part');});
+    nodes.forEach(function(n){n.hidden=true;});
+    var buttons=Array.from(quick.children);
+    if(nodes.length===1){
+      nav.hidden=true;nodes[0].hidden=false;quick.hidden=false;
+      buttons.forEach(function(n){n.hidden=false;});
+      if(fits()){
+        pages=[[nodes[0],quick].concat(buttons)];
+        observer.observe(log,{childList:true});display(0);return;
+      }
+      nav.hidden=false;nodes[0].hidden=true;
+    }
+    buttons.forEach(function(n){n.hidden=true;});
+    var group=[];
+    pages=[];
+    function closePage(){
+      if(group.length)pages.push(group);
+      group.forEach(function(n){n.hidden=true;});group=[];
+    }
+    function fits(){return log.scrollHeight<=log.clientHeight+1;}
+    // Убираем необходимость прокрутки даже при большом масштабе и длинном вопросе.
+    function message(n){
+      n.hidden=false;
+      if(!fits()&&group.length){closePage();}
+      if(fits()){group.push(n);return;}
+      n.hidden=true;
+      var bubble=n.querySelector('.bot__msg')||n;
+      var rest=bubble.firstChild.textContent, link=bubble.querySelector('a');
+      while(rest.length){
+        var part=bubble.cloneNode(false);
+        part.dataset.part='';part.hidden=false;
+        log.insertBefore(part,n);
+        var lo=1,hi=rest.length;
+        while(lo<hi){
+          var mid=Math.ceil((hi+lo)/2);
+          part.textContent=rest.slice(0,mid);
+          if(fits())lo=mid;else hi=mid-1;
+        }
+        if(lo<rest.length){
+          var end=Math.max(rest.lastIndexOf(' ',lo),rest.lastIndexOf('\u00a0',lo));
+          if(end>lo*.55)lo=end+1;
+          if(lo>1&&/[\uD800-\uDBFF]/.test(rest[lo-1]))lo--;
+        }
+        part.textContent=rest.slice(0,lo);rest=rest.slice(lo);group.push(part);
+        if(rest)closePage();
+      }
+      if(link){
+        var more=link.cloneNode(true);more.dataset.part='';log.insertBefore(more,n);
+        if(!fits())closePage();
+        group.push(more);
+      }
+    }
+    quick.hidden=true;
+    if(nodes[0])message(nodes[0]);
+    quick.hidden=false;group.push(quick);
+    buttons.forEach(function(b){
+      b.hidden=false;
+      if(!fits()){
+        b.hidden=true;
+        if(group.length===2&&group[1]===quick)group.pop();
+        closePage();quick.hidden=false;group.push(quick);b.hidden=false;
+      }
+      group.push(b);
+    });
+    closePage();
+    nodes.slice(1).forEach(function(n){
+      if(n.classList.contains('bot__msg--me'))closePage();
+      message(n);
+    });
+    closePage();
+    observer.observe(log,{childList:true});
+    var keep=pages.findIndex(function(page){return page.indexOf(wanted)>=0;});
+    display(first?0:tail?pages.length-1:Math.max(0,keep));
+  }
+  function queue(){
+    dirty=true;
+    if(!pending)pending=requestAnimationFrame(layout);
+  }
+  var observer=new MutationObserver(function(ms){
+    ms.forEach(function(m){Array.from(m.addedNodes).forEach(function(n){
+      if(n.nodeType===1&&n.parentNode===log&&n.classList.contains('bot__msg--bot'))wrap(n);
+    });});
+    recent=true;queue();
+  });
+  observer.observe(log,{childList:true});
+  new ResizeObserver(queue).observe(win);
+  // В мобильном браузере экранная клавиатура может уменьшать только видимую область.
+  if(window.visualViewport){
+    var viewport=window.visualViewport;
+    function fitKeyboard(){
+      if(viewport.scale!==1)return;
+      if(innerWidth<900 && !win.hidden && innerHeight-viewport.height>90){
+        win.style.height=Math.floor(viewport.height)+'px';
+        win.style.top=Math.round(viewport.offsetTop)+'px';
+      }else{
+        win.style.removeProperty('height');
+        win.style.removeProperty('top');
+      }
+    }
+    viewport.addEventListener('resize',fitKeyboard);
+    viewport.addEventListener('scroll',fitKeyboard);
+    new MutationObserver(fitKeyboard).observe(win,{attributes:true,attributeFilter:['hidden']});
+  }
+  win.querySelector('.bot__ask').addEventListener('click',function(){recent=true;queue();});
+  document.fonts.ready.then(queue);
 })();
 
 /* 10.12 11:21 разделы 02–09: комната «было → стало» при прокрутке и линия этапов (gen/build.py) */
@@ -569,9 +885,7 @@
     var i = ev.target; i.classList.remove('is-bad');
     var nm = i.name.replace(/_\d+$/, '');
     if (nm === 'tel') {
-      var d = i.value.replace(/\D/g, ''); if (d.charAt(0) === '8') d = '7' + d.slice(1); if (d && d.charAt(0) !== '7') d = '7' + d; d = d.slice(0, 11);
-      var s = d ? '+7' : ''; if (d.length > 1) s += ' ' + d.slice(1, 4); if (d.length > 4) s += ' ' + d.slice(4, 7); if (d.length > 7) s += '-' + d.slice(7, 9); if (d.length > 9) s += '-' + d.slice(9, 11);
-      i.value = s;
+      i.removeAttribute('aria-invalid');
     } else if (nm === 'birth') {
       var b = digits(i.value, 8); i.value = b.replace(/^(\d{2})(\d{1,2})?(\d{1,4})?$/, function (m, a, c, e) { return a + (c ? '.' + c : '') + (e ? '.' + e : ''); });
     } else if (/_(from|to)$/.test(nm)) {
@@ -667,7 +981,8 @@
     rs.forEach(function (r) {
       var st = r.querySelectorAll('.sb-route__step'), line = r.querySelector('.sb-route__line');
       if (!st.length) return;
-      var a = st[0].offsetTop + 46, b = st[st.length - 1].offsetTop + 46;
+      var center = document.documentElement.classList.contains('is-m') ? 10 : 46;
+      var a = st[0].offsetTop + center, b = st[st.length - 1].offsetTop + center;
       line.style.setProperty('--lt', a + 'px'); line.style.setProperty('--lh', (b - a) + 'px');
     });
   }
@@ -678,7 +993,7 @@
       var d = RM ? 1 : Math.min(Math.max((mark - q.top) / Math.max(q.height, 1), 0), 1);
       line.style.setProperty('--d', d.toFixed(3));
       [].forEach.call(r.querySelectorAll('.sb-route__step'), function (s) {
-        var y = s.getBoundingClientRect().top + 46;
+        var y = s.getBoundingClientRect().top + (document.documentElement.classList.contains('is-m') ? 10 : 46) * (q.height / Math.max(line.offsetHeight,1));
         s.classList.toggle('is-on', RM || y <= mark + 1);
       });
     });
@@ -793,4 +1108,37 @@
 /* 17.12 клик мышью по зданию не ставит фокус (рамка на Mac), переход по ссылке остаётся */
 (function () {
   document.addEventListener('mousedown', function (e) { var a = e.target.closest && e.target.closest('.w-veil a, a.mark__lab'); if (a) e.preventDefault(); }, true);
+})();
+
+// Полноэкранное меню и чат не должны передавать Tab странице под ними.
+(function () {
+  var menu = document.getElementById('menu'), opener = document.querySelector('.hdr__menu');
+  var chat = document.querySelector('.bot__win');
+  if (menu && opener) {
+    menu.setAttribute('role','dialog');
+    menu.setAttribute('aria-label','Меню');
+    menu.setAttribute('aria-modal','true');
+    new MutationObserver(function () {
+      if (!menu.hidden) menu.querySelector('.menu__x').focus({preventScroll:true});
+    }).observe(menu, {attributes:true,attributeFilter:['hidden']});
+    function restore() { opener.focus({preventScroll:true}); }
+    menu.querySelector('.menu__x').addEventListener('click',restore);
+    document.addEventListener('keydown',function (e) {
+      if (e.key === 'Escape' && !menu.hidden) restore();
+    },true);
+  }
+  document.addEventListener('keydown',function (e) {
+    if (e.key !== 'Tab') return;
+    var box = menu && !menu.hidden ? menu : chat && !chat.hidden ? chat : null;
+    if (!box) return;
+    var keys = Array.from(box.querySelectorAll('a[href],button,input,textarea,[tabindex]')).filter(function (el) {
+      return el.tabIndex >= 0 && !el.disabled && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden';
+    });
+    if (!keys.length) return;
+    var next = keys.indexOf(document.activeElement) + (e.shiftKey ? -1 : 1);
+    if (next < 0 || next >= keys.length || !box.contains(document.activeElement)) {
+      e.preventDefault();
+      keys[e.shiftKey ? keys.length-1 : 0].focus();
+    }
+  });
 })();

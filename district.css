@@ -1,0 +1,163 @@
+/* SPS. В первом кадре город под заголовком. Следующие главы проходят в этой же сцене. */
+:root{--mist:#fff}
+body:has(.journey.start) .hdr{background:var(--mist);box-shadow:none}
+#gorod.journey{height:var(--trip,600vh)!important;position:relative;background:var(--mist);overflow:visible}
+#gorod .city__pin{height:calc(100svh - var(--hdr,80px));min-height:480px;position:sticky;top:var(--hdr,80px);max-width:none;display:block;isolation:isolate}
+.journey canvas.district,.journey .city__pin::before,.journey .city__pin::after{position:absolute;inset:0;width:100%;height:100%;display:block}
+.journey .city__pin::before,.journey .city__pin::after{content:'';pointer-events:none;z-index:1}
+.journey .city__pin::before{background:linear-gradient(90deg,var(--mist) 0%,rgba(255,255,255,.96) 19%,rgba(255,255,255,.95) 33%,transparent 52%),linear-gradient(0deg,var(--mist) 0%,rgba(255,255,255,.98) 70px,transparent 152px);opacity:var(--cover,0)}
+.journey .city__pin::after{background:linear-gradient(180deg,var(--mist) 0%,transparent 16%)}
+.journey.poster .city__pin{background:var(--mist) var(--frame) center/100% 100% no-repeat}
+.journey.poster canvas.district{display:none}
+#gorod .hero,#gorod .city__case{opacity:var(--alpha,0)!important;will-change:transform,opacity;transition:none!important;z-index:2}
+#gorod .hero{position:absolute;inset:0 0 auto;padding-top:clamp(9px,2.9vh,42px);transform:translateY(var(--rise,0));align-items:center;text-align:center;pointer-events:none}
+#gorod .hero a{pointer-events:auto}
+#gorod .hero h1{font-size:clamp(46px,min(5vw,8.62vh),84px);line-height:1.065;letter-spacing:-.038em;font-weight:500}
+#gorod .hero .sub{margin-top:clamp(14px,2.7vh,26px);color:var(--mut)}
+#gorod .hero__btns{justify-content:center;margin-top:clamp(19px,3.3vh,34px)}
+#gorod .hero .btn2,#gorod .city__go{background:#fff;box-shadow:0 4px 15px #18372c16}
+#gorod .city__case{position:absolute;top:44%;margin:0;transform:translateY(calc(-50% + var(--rise,0px)))!important;pointer-events:auto;max-width:35vw}
+#gorod .city__case .case__unit{color:#354e45}
+#gorod .city__bar{opacity:var(--steps,0);z-index:3}
+#gorod .city__bar::before,#gorod .sb-hint::before{display:none}
+#gorod .sb-hint{color:#324e47}
+#gorod .city__bar a{color:#4b655e}
+#gorod .city__bar a.is-on{color:#071e17}
+#gorod .city__bar a:focus-visible{outline:2px solid #205d3c;outline-offset:4px}
+@media(max-width:899px){
+ #gorod .city__pin{height:100svh;top:0;overflow:hidden;min-height:540px}
+ #gorod .hero{padding:18px 20px 0}
+ #gorod .hero h1{font-size:clamp(30px,8.7vw,46px);line-height:1.12}
+ #gorod .hero .sub{font-size:clamp(16px,4.4vw,19px);line-height:1.36;text-wrap:balance;max-width:31em}
+ #gorod .hero__btns{margin-top:20px;max-width:560px;margin-inline:auto;width:100%}
+ #gorod .hero__btns a{height:50px}
+ #gorod .city__case{width:auto;left:var(--mp);right:var(--mp);padding:0;top:auto;bottom:max(24px,env(safe-area-inset-bottom));transform:translateY(var(--rise,0px))!important;max-width:none;height:260px;display:block}
+ #gorod .city__case .case__q{font-size:22px;line-height:1.18;margin-top:10px}
+ #gorod .city__case .case__num{font-size:36px;line-height:1.08;margin-top:9px}
+ #gorod .city__case .case__unit{font-size:16px;line-height:1.37;margin-top:5px}
+ #gorod .city__case .city__go,#gorod .city__case .btn{height:46px;font-size:16px;padding:0 17px;display:inline-flex}
+ #gorod .city__bar{position:absolute;display:block;left:var(--mp);bottom:calc(282px + max(24px,env(safe-area-inset-bottom)));width:calc(100% - var(--mp)*2);height:44px}
+ #gorod .city__bar-in{display:flex;align-items:center;gap:5px;width:100%;height:100%}
+ #gorod .city__bar a{position:relative;left:auto;display:flex;align-items:center;height:44px;flex:1;letter-spacing:0;font-size:13px;justify-content:center;text-transform:none}
+ #gorod .city__bar a[data-bar=h],#gorod .city__bar a[data-bar=f],#gorod .city__bar .dot7{display:none}
+ #gorod .city__bar a .mono{display:none}
+ #gorod .city__bar a:before{content:attr(data-no)}
+ #gorod .city__bar a.is-on{flex:4}
+ #gorod .city__bar a.is-on .mono{display:block;white-space:nowrap;font:500 14px Onest,sans-serif}
+ #gorod .city__bar a.is-on:before{display:none}
+ #gorod .city__bar a:after{top:40px}
+ #gorod .city__pin::before{background:linear-gradient(0deg,var(--mist) 0%,var(--mist) 339px,transparent 460px)}
+ #gorod .city__pin::after{background:linear-gradient(180deg,var(--mist),transparent 13%)}
+}
+@media(max-height:720px) and (max-width:899px){
+ #gorod .hero__btns a{height:45px}
+ #gorod .hero__btns{margin-top:14px}
+ #gorod .hero{padding-top:10px}
+ #gorod .hero .sub{margin-top:12px}
+ #gorod .city__case{height:224px;bottom:14px}
+ #gorod .city__case .case__q{font-size:20px}
+ #gorod .city__case .case__unit{font-size:15px;line-height:1.29}
+ #gorod .city__case .case__num{font-size:31px}
+ #gorod .city__bar{bottom:252px}
+ #gorod .city__pin::before{background:linear-gradient(0deg,var(--mist) 0%,var(--mist) 286px,transparent 357px)}
+}
+
+html.on-tour:has(#gorod) .hdr{background-color:var(--mist);box-shadow:none}
+html.on-tour .m-cta{display:none!important}
+#gorod .sb-hint{background:none}
+@media(max-width:899px){
+ #gorod .city__bar{display:block!important;visibility:visible!important;opacity:var(--steps,0)!important}
+ #gorod .city__bar-in{flex-wrap:nowrap}
+ #gorod .city__bar a{padding:0}
+}
+
+#gorod .sb-hint::before{display:block;background:radial-gradient(closest-side,#fff 35%,#ffffff00 98%);inset:-16px -48px}
+#gorod .sb-hint,#gorod .sb-hint.is-step{left:50%;right:auto;transform:translateX(-50%);gap:6px}
+@media(max-width:899px){
+ #gorod.start .sb-hint{display:flex!important;bottom:calc(32px + var(--hdr,64px));left:50%}
+ #gorod .city__bar a.is-on .mono{font-size:13px}
+ #gorod .city__case .city__go,#gorod .city__case .btn{margin-top:15px}
+ #gorod .city__case .case__num{margin-top:8px}
+ #gorod .city__case .city__go{font-size:15px}
+}
+@media(max-height:720px) and (max-width:899px){
+ #gorod .city__case{height:232px}
+ #gorod .city__case .city__go,#gorod .city__case .btn{font-size:14px;padding:0 12px;margin-top:10px}
+ #gorod .city__case .case__q{font-size:19px;line-height:1.16;margin-top:6px}
+ #gorod .city__case .case__unit{margin-top:3px}
+ #gorod .city__case .case__num{font-size:29px;margin-top:5px}
+ #gorod.start .sb-hint{bottom:calc(12px + var(--hdr,64px))}
+}
+
+@media(max-width:374px){
+ #gorod #m-c3 .city__go{max-width:calc(100vw - 110px);text-align:left;line-height:1.16;white-space:normal}
+ #gorod #m-c3 .city__go span{white-space:normal;text-wrap:balance}
+}
+#gorod .city__bar[inert]{pointer-events:none}
+#gorod .city__pin{overflow:clip}
+#gorod .sb-hint.is-step{bottom:calc(55px * var(--z) + clamp(30px,4.6vh,48px))}
+#gorod .sb-hint.is-step .sb-hint__l{height:21px}
+@media(max-width:899px){
+ #gorod:not(.start) .sb-hint.is-step{display:flex!important;bottom:calc(334px + max(24px,env(safe-area-inset-bottom)));gap:3px}
+ #gorod .sb-hint.is-step .sb-hint__t{font-size:12px;line-height:16px}
+ #gorod .sb-hint.is-step .sb-hint__l{height:14px}
+ #gorod .city__pin::before{background:linear-gradient(0deg,#fff 0%,#fff 365px,transparent 438px)}
+}
+@media(max-height:720px) and (max-width:899px){
+ #gorod:not(.start) .sb-hint.is-step{bottom:298px}
+ #gorod .city__pin::before{background:linear-gradient(0deg,#fff 0%,#fff 305px,transparent 350px)}
+}
+#gorod.poster .city__pin{background-size:var(--f-size);background-position:var(--f-pos)}
+
+#gorod .city__case[hidden]{display:none!important}
+#gorod .city__bar[inert]{visibility:hidden!important}
+@media(min-width:900px) and (max-height:635px){
+ #gorod .hero{padding-top:9px}
+ #gorod .hero .sub{margin-top:12px}
+ #gorod .hero__btns{margin-top:15px}
+}
+@media (prefers-reduced-motion:reduce){
+ #gorod .city__pin *{transition:none!important;animation:none!important}
+}
+
+/* Кнопка останавливает жесты. Прокрутка и навигация продолжают работать. */
+/* Берём поля макета из .city в fx.css. Центр строки меню от низа = 24 + 31 − 17/2.
+   Кнопка остаётся 42 px при любом масштабе макета. */
+#gorod .people-pause{position:absolute;bottom:calc(46.5px * var(--z) - 21px);left:calc(var(--cl) + 64px * var(--z));z-index:4;width:42px;height:42px;border-radius:50%;background:#ffffffed;display:grid;place-items:center;color:#354e45;border:1px solid #dedede;cursor:pointer;padding:0}
+#gorod .people-pause:before{content:"";box-sizing:border-box;display:block;width:10px;height:13px;border-inline:3px solid currentColor}
+#gorod .people-pause.stopped:before{width:0;height:0;margin-left:3px;border:7px solid transparent;border-right:0;border-left:11px solid currentColor}
+#gorod .people-pause:focus-visible{outline:2px solid #327b2c;outline-offset:3px}
+#gorod .people-pause:hover{color:#286d23;border-color:#549d4c}
+#gorod .people-pause[hidden],#gorod.poster .people-pause{display:none}
+@media(max-width:899px){
+ #gorod .people-pause{left:var(--mp);bottom:calc(330px + max(24px,env(safe-area-inset-bottom)))}
+ #gorod.start .people-pause{bottom:calc(24px + var(--hdr,64px))}
+}
+@media(max-height:720px) and (max-width:899px){
+ #gorod:not(.start) .people-pause{bottom:294px}
+}
+
+@media(min-width:900px){
+ #gorod:not(.start) .city__pin::after{background:linear-gradient(180deg,#fff,transparent 16%),linear-gradient(0deg,#fff 70px,rgba(255,255,255,.82) 105px,transparent 148px)}
+}
+@media(max-width:899px){
+ #gorod.start .sb-hint::before{inset:-32px -66px;background:radial-gradient(closest-side,#fff 38%,#ffffff00)}
+}
+
+/* Сезонные смены. Действующие условия временного персонала. */
+html:has(#gorod) main>section#sezon.fx:not(#napravleniya){
+  height:auto!important;padding:72px 64px 114px!important;box-sizing:border-box;
+  background:var(--white)!important;color:var(--color-text-primary)
+}
+#sezon .season-inner{max-width:1312px;margin:auto;display:grid;grid-template-columns:1fr 1fr;column-gap:64px;align-items:start;text-align:left}
+#sezon p{margin:0;font:400 22px/1.35 Onest,system-ui,sans-serif;text-wrap:pretty}
+#sezon p+p{margin-top:16px;color:var(--color-text-secondary)}
+@media(min-width:900px){#sezon .season-info{grid-row:1/3;grid-column:2}#sezon .season-action{margin-top:28px}}
+#sezon .season-action{justify-self:start;font:500 20px/26px Onest,sans-serif;height:56px;color:var(--white)}
+@media(max-width:899px){
+ html:has(#gorod) main>section#sezon.fx:not(#napravleniya){padding:46px 20px 86px!important}
+ #sezon .season-inner{grid-template-columns:1fr;gap:20px;max-width:620px}
+ #sezon p{font-size:17px;line-height:23px}
+ #sezon p+p{margin-top:12px}
+ #sezon .season-action{font-size:17px;line-height:24px;padding:0 24px;margin-top:4px}
+}
