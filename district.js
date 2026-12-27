@@ -22,11 +22,55 @@ window.createSpsTown = function(city,jump){
     b.setAttribute('aria-label',b.querySelector('.mono').textContent.trim());
   });
   buttons.forEach((b,i)=>b.addEventListener('click',ev=>{ev.preventDefault();visit(i-1)}));
+  // На телефоне заголовок этапа одновременно служит переходом к нему.
+  const descriptions=[
+    'Для компании в сфере связи собрали 50 специалистов в едином центре отчётности.',
+    'Больше 130 человек на сменах ежедневно. Замена за 5 часов. Пустую смену не оплачиваете.',
+    'Убираем по чек‑листу на 20+ объектах. Если есть замечания, переделываем.',
+    'За 1⁠–⁠2 недели подготовили для завода рекомендации по окладам и премиям.'
+  ];
+  const list=document.createElement('nav');
+  list.className='tour-list';list.setAttribute('aria-label','Направления SPS');
+  const rows=descriptions.map((text,i)=>{
+    const row=document.createElement('div'),button=document.createElement('button');
+    const details=document.createElement('div'),copy=document.createElement('p');
+    const link=cards[i].querySelector('.city__go').cloneNode(true);
+    const name=buttons[i+1].getAttribute('aria-label');
+    button.type='button';button.className='tour-label';
+    button.textContent=i===0?'Подбор персонала':name;
+    button.dataset.no=buttons[i+1].dataset.no;
+    button.addEventListener('click',()=>{if(Math.round(last)!==i+1)visit(i)});
+    details.id='tour-detail-'+i;details.className='tour-detail';details.hidden=true;
+    button.setAttribute('aria-controls',details.id);
+    copy.textContent=text;
+    link.className='tour-link';
+    link.setAttribute('aria-label',link.textContent.trim());
+    link.querySelector('span').textContent='Подробнее';
+    details.append(copy,link);row.append(button,details);list.append(row);
+    return {button,details};
+  });
+  const stableSize=document.createElement('i');stableSize.className='tour-size';stableSize.setAttribute('aria-hidden','true');
+  pin.append(list,stableSize);
+  let currentRow=-1,dock=0;
+  function highlight(n){
+    if(n===currentRow)return;
+    currentRow=n;
+    list.inert=n<1||n>4;
+    rows.forEach(({button,details},i)=>{
+      const active=n===i+1;
+      button.setAttribute('aria-expanded',String(active));
+      details.hidden=!active;
+    });
+  }
   function size(){
     wheelY=null;
     mobile=window.innerWidth<900;W=pin.clientWidth;H=pin.clientHeight;
     top=city.offsetTop-(parseFloat(getComputedStyle(pin).top)||0);
-    heroHeight=hero.offsetHeight;step=motion.matches?Math.min(400,H):Math.round(clamp(H*.74,380,mobile?640:520));
+    heroHeight=hero.offsetHeight;
+    dock=mobile?list.offsetHeight+60:0;
+    // Адресная строка меняет доступную высоту, но не границы шагов.
+    const stable=mobile?stableSize.offsetHeight||H:H;
+    step=motion.matches?Math.min(400,stable):Math.round(clamp(stable*.74,380,mobile?640:520));
     city.style.setProperty('--trip',(5*step+H)+'px');
     last=-1; if(draw)draw.resize(); request();
   }
@@ -54,11 +98,12 @@ window.createSpsTown = function(city,jump){
       show(hero,f,-42*(1-f));
       city.classList.toggle('start',u<.23);
       let n=Math.round(u);
+      highlight(mobile?n:0);
       cards.forEach((c,i)=>{
         const d=u-i-1;
         if(mobile){
           // При свайпе сохраняем текущую услугу до смены активного номера.
-          const active=Math.max(1,n)===i+1;
+          const active=n===5&&i===4;
           const edge=smooth(.29,.5,Math.abs(d));
           show(c,active?smooth(.235,.45,u)*(1-.12*edge):0,-Math.sign(d)*6*edge);
         }else show(c,1-smooth(.16,.44,Math.abs(d)),clamp(-d*50,-16,16));
@@ -73,18 +118,19 @@ window.createSpsTown = function(city,jump){
   new IntersectionObserver(l=>{seen=l[0].isIntersecting;if(seen)request()},{rootMargin:'180px'}).observe(city);
   addEventListener('scroll',request,{passive:true});addEventListener('resize',size);
   document.addEventListener('visibilitychange',request);motion.addEventListener('change',size);
+  if(typeof ResizeObserver==='function')new ResizeObserver(()=>{if(pin.clientWidth!==W||pin.clientHeight!==H)size()}).observe(pin);
   if(document.fonts)document.fonts.ready.then(size);
   size();
   function poster(u){
       const portrait=mobile&&(u!==0||W<575);
-      const w=u===0?Math.min(W,portrait?W:H*1.93):mobile?Math.min(W,(H-(H<=720?340:395))*.98):Math.min(W,(H-145)*3.05);
+      const w=u===0?Math.min(W,portrait?W:H*1.93):mobile?Math.min(W,(Math.max(135,H-dock))*1.16):Math.min(W,(H-145)*3.05);
       const h=w*(portrait?844/390:820/1440);
       const x=(W-w)*(mobile||u===0?.5:.697);
       const y=u===0?heroHeight+(portrait?26:21)-h*(portrait?.446:.43):
-        mobile?Math.min(H*.285,H-(H<=720?340:395)-4.08*w/8.45)-h*.285:
+        mobile?Math.min(H*.285,Math.max(135,H-dock)-4.08*w/8.45)-h*.285:
           Math.min(H*.447,H-142-4.08*w/21.64)-h*.447;
       pin.style.setProperty('--frame','url("img/district/'+(portrait?'m':'')+u+'.webp")');
-      pin.style.setProperty('--f-size',w+'px '+h+'px');
+      pin.style.setProperty('--poster-w',w+'px');pin.style.setProperty('--f-size',w+'px '+h+'px');
       pin.style.setProperty('--f-pos',x+'px '+y+'px');
   }
   function fallback(){
@@ -198,7 +244,7 @@ window.createSpsTown = function(city,jump){
     draw={resize(){},halt,schedule,render(u){
       if(!ready&&worker&&Math.round(u)!==Math.round(shown)){poster(Math.round(u));shown=u}
       if(hover>=0&&u>.12){canvas.title='';canvas.style.cursor='';hover=-1}
-      submit({kind:'view',u,W,H,mobile,heroHeight});
+      submit({kind:'view',u,W,H,mobile,heroHeight,dock});
     }};
     last=-1;request();
   }catch(e){problem(e.message)}
@@ -206,7 +252,7 @@ window.createSpsTown = function(city,jump){
 };
 function districtRenderer(canvas){
     'use strict';
-    let W,H,heroHeight,mobile,last=-1,box2=null,actors=[];
+    let W,H,heroHeight,mobile,dock,last=-1,box2=null,actors=[];
     const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a+(b-a)*t;
     const smooth=(a,b,x)=>{let t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
     const T=globalThis.THREE,pi=Math.PI,dirY=new T.Vector3(0,1,0),V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
@@ -270,7 +316,7 @@ function districtRenderer(canvas){
     const shade=new T.ShaderMaterial({transparent:true,depthWrite:false,
       vertexShader:`varying vec2 xy;varying vec3 prm;void main(){xy=uv*2.-1.;prm=color;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
       fragmentShader:`varying vec2 xy;varying vec3 prm;
-      void main(){vec2 k=max(abs(xy)-prm.xy,vec2(0.))/(1.-prm.xy);
+      void main(){vec2 k=max(abs(xy)-prm.xy,vec2(0.))/max(1.-prm.xy,vec2(.0001));
       float a=1.-smoothstep(.0,1.,length(k));
       gl_FragColor=vec4(.181,.234,.216,prm.z*a*a);}`,vertexColors:true});
     const floor=new T.Mesh(new T.PlaneGeometry(480,480),new T.MeshBasicMaterial({color:tint}));
@@ -279,7 +325,7 @@ function districtRenderer(canvas){
     function group(parent,x=0,y=0,z=0,yaw=0){
       let g=new T.Group();g.position.set(x,y,z);g.rotation.y=yaw;parent.add(g);return g;
     }
-    const cubes=new Map(),sph=new T.SphereGeometry(1,14,10),tube=new T.CylinderGeometry(1,1,1,24),plane=new T.PlaneGeometry(1,1);
+    const cubes=new Map(),sph=new T.SphereGeometry(1,14,10),tube=new T.CylinderGeometry(1,1,1,24),shadowPlanes=new Map();
     function rounded(w,h,d,r){
       r=Math.min(r,w*.49,h*.49,d*.49);
       const key=[w,h,d,r].join('/');
@@ -313,7 +359,16 @@ function districtRenderer(canvas){
     }
     function shadow(g,x,z,w,d,opacity=.25,spread=.82,y=.004){
       const k=w+2*spread,l=d+2*spread;
-      let a=mesh(g,plane,[w/k,d/l,opacity],x,y,z,k,l,1,shade);a.rotation.x=-pi/2;return a;
+      // Вне batch() Three.js подставляет белый цвет при отсутствии атрибута.
+      // Даже отдельная тень стопы или площадки должна иметь свои параметры.
+      const params=[w/k,d/l,opacity],key=params.join('/');
+      let plane=shadowPlanes.get(key);
+      if(!plane){
+        plane=new T.PlaneGeometry(1,1);
+        plane.setAttribute('color',new T.Float32BufferAttribute([...params,...params,...params,...params],3));
+        shadowPlanes.set(key,plane);
+      }
+      let a=mesh(g,plane,params,x,y,z,k,l,1,shade);a.rotation.x=-pi/2;return a;
     }
     function base(g,w,d,h){
       shadow(g,0,0,w*.98,d*.98,.195,.64);
@@ -1181,7 +1236,7 @@ function districtRenderer(canvas){
 
     function render(u){
       const i=clamp(Math.floor(u),0,4),a=smooth(.012,.988,u-i);
-      const span=mobile?Math.max(8.45,W/65,W*7.51/(H-(H<=720?328:389))):Math.max(21.64,W/85,W*6.72/(H-160));
+      const span=mobile?Math.max(8.45,W/65,W*7.51/Math.max(135,H-dock)):Math.max(21.64,W/85,W*6.72/(H-160));
       const heroWidth=mobile?Math.min(32,Math.max(24,W/19)):Math.max(37,Math.min(48,39.8*W/H/2.09));
       const elev=mix(angles[i],angles[i+1],a)+(i===0?.522:.216)*Math.sin(pi*a);
       const width=mix(i===0?heroWidth:span,span,a)*(1+(i===0?.067:.51)*Math.sin(pi*a));
@@ -1195,8 +1250,8 @@ function districtRenderer(canvas){
       const factor=(i===0?a:1)*(1-travel*.81);
       const s=mobile?.50:.697;
       const right=(s-.5)*width*factor;
-      const clearH=H-(mobile?(H<=720?340:395):142);
-      const center=mobile?clamp((clearH-4.08*W/span)/H,.155,.285):clamp((clearH-4.08*W/span)/H,.336,.447);
+      const clearH=mobile?Math.max(135,H-dock):H-142;
+      const center=mobile?clamp((clearH-4.08*W/span)/H,.07,.32):clamp((clearH-4.08*W/span)/H,.336,.447);
       const front=((.5-center)*height-1.088)/Math.sin(elev);
       const startZ=mobile?12-(clamp((heroHeight+93)/H,.55,.84)-.5)*height/Math.sin(elev)-2.77:
         10.5-((heroHeight+Math.max(113,H*.193)+10)/H-.5)*height/Math.sin(elev)-3.9;
@@ -1298,7 +1353,7 @@ function districtRenderer(canvas){
         if(!box2)cache();
         if(box2)paint(msg.dt);
       }else{
-        ({W,H,mobile,heroHeight}=msg);box2=null;last=msg.u;
+        ({W,H,mobile,heroHeight,dock}=msg);box2=null;last=msg.u;
         resize();render(last);
       }
       return {kind:'drawn',u:last};
