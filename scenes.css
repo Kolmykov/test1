@@ -33,16 +33,16 @@ html .sb-link .sb-link__pic[data-fig] img.sps-object{width:100%;transform:none;t
 .svc-company .sb-link .sb-go{top:27px;right:18px}
 /* Сама ссылка не уходит из-под указателя, даже если он стоит у края. */
 .svc-deck .sb-link:active{transform:none}
-.svc-company .svc-face{display:contents}
+.svc-deck .svc-face{display:contents}
 @media (min-width:900px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- .svc-company .sb-link{overflow:visible;background:none}
- .svc-company .svc-face{
+ .svc-deck .sb-link{overflow:visible;background:none}
+ .svc-deck .svc-face{
   position:relative;display:flex;flex:1;flex-direction:column;min-width:0;
   border-radius:inherit;overflow:hidden;background:var(--sb-soft);pointer-events:none;
   transition:transform 150ms var(--ease-out);
  }
- .svc-company .sb-link:hover .svc-face{transform:rotate(1.1deg)}
- .svc-company .sb-link:active .svc-face{transform:rotate(1.1deg) scale(.985);transition-duration:90ms}
+ .svc-deck .sb-link:hover .svc-face{transform:rotate(1.1deg)}
+ .svc-deck .sb-link:active .svc-face{transform:rotate(1.1deg) scale(.985);transition-duration:90ms}
 }
 .svc-illustration{display:block;width:80%;max-width:476px;height:auto;margin:12px auto 8px;align-self:center;pointer-events:none}
 @media(hover:hover) and (pointer:fine){.svc-deck .sb-link:hover{--active:1;transform:none}}
