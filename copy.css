@@ -492,8 +492,14 @@ html .ed-clean-art[data-case-fig] .svc-illustration{margin:0;max-width:none}
 html .ed-clean-split .ed-clean-art.art-live[data-case-fig]{--active:1}
 .ed-clean-shifts article:nth-child(n+3){padding:10px 0 0;background:transparent}
 .ed-clean-shifts article:nth-child(n+3)>span{background:#f3f3f3}
-.ed-clean-replies{gap:40px}
-.ed-clean-replies article{border-top:2px solid #429c39;padding-top:23px}
+.ed-clean-help{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,54fr);column-gap:6%;align-items:start}
+.ed-help-head [data-motion]{width:77%;max-width:420px;margin-top:20px}
+.ed-help-head svg.sps-object{display:block;width:100%;height:auto;position:static}
+.ed-clean-replies{display:grid;gap:31px}
+.ed-clean-replies article{display:grid;grid-template-columns:40px 1fr;gap:18px;align-items:start}
+.ed-clean-replies article>span{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:#fff;color:#307a29}
+.ed-clean-replies svg{width:54%;height:auto;stroke-width:2.6}
+.ed .ed-clean-replies p{max-width:41ch;margin-top:10px}
 html.is-m .ed-clean-split{grid-template-columns:minmax(0,1fr);gap:24px}
 html.is-m .ed-clean-list article>span{font-size:16px}
 html.is-m .ed-clean-list article,html.is-m .ed-clean-checks article{gap:13px}
@@ -504,11 +510,16 @@ html.is-m .ed-clean-objects summary{font-size:19px;gap:16px}
 html.is-m .ed-clean-objects details p{margin-top:-6px;padding-bottom:18px}
 html.is-m .ed .ed-clean-extra{font-size:16px;margin-top:26px;padding-top:20px}
 html.is-m .ed-clean-num{font-size:32px;margin-bottom:12px}
-html.is-m .ed-clean-facts,html.is-m .ed-clean-facts .ed-clean-checks,html.is-m .ed-clean-replies{gap:24px}
+html.is-m .ed-clean-facts,html.is-m .ed-clean-facts .ed-clean-checks{gap:24px}
 html.is-m .ed-clean-checks article>span{width:23px;height:23px}
 html.is-m .ed-clean-checks svg{width:15px;height:15px}
 html.is-m .ed-clean-split .ed-clean-art[data-case-fig]{height:154px!important;margin-top:22px}
-html.is-m .ed-clean-replies article{padding-top:18px}
+html.is-m .ed-clean-help{display:block}
+html.is-m .ed-help-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:22px}
+html.is-m .ed-help-head [data-motion]{width:32%;max-width:180px;flex:none;margin:0}
+html.is-m .ed-clean-replies{gap:22px}
+html.is-m .ed-clean-replies article{grid-template-columns:27px 1fr;gap:12px}
+html.is-m .ed .ed-clean-replies p{margin-top:8px}
 
 /* Вакансии 01. Подпись и переход к анкете без разделителя. */
 .ed-jobs .ed-grid .wk-art{height:212px;max-height:none;margin-bottom:22px}
