@@ -54,7 +54,6 @@
 .ed-cookie button:hover{background:#429c39;color:white}
 }
 /* Белая кнопка с тем же нажатием, что и у других ссылок SPS. */
-.ed-audit .btn2:hover{transform:none!important;opacity:1}
 .ed-audit:focus-visible .btn2{outline:3px solid var(--green-600);outline-offset:4px}
 .ed-audit:active .btn2{transform:scale(.95)!important;opacity:.8}
 @media (prefers-reduced-motion:no-preference){
@@ -241,7 +240,6 @@ body:has(.ed-cookie:not([hidden])) .sb-hint{visibility:hidden!important;pointer-
 }
 
 .ed-show .sb-ex[hidden] *{animation:none!important}
-.ed-show .ed-story .ed-btn:hover{color:#307a29}
 .ed-show .ed-story .ed-btn:focus-visible{outline:3px solid #307a29;outline-offset:3px}
 
 html.is-m .ed:has(.ed-show){padding-bottom:76px}
@@ -328,10 +326,6 @@ html.is-m .ed .ed-payment p{font-size:16px;line-height:1.38;margin-top:6px;max-w
 .ed-tasks a:hover{background:white}
 .ed-tasks a:hover h3{color:#307a29}
 .ed-tasks a:hover>span{background:#307a29;color:white}
-}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
-.ed-tasks a>span::after{transition:transform .24s}
-.ed-tasks a:hover>span::after{transform:rotate(45deg)}
 }
 html.is-m .ed-tasks{gap:12px}
 html.is-m .ed-tasks__group{grid-template-rows:auto auto auto;gap:0;padding:10px;border-radius:20px}

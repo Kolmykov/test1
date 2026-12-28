@@ -20,7 +20,7 @@
   for(const frame of frames){
     function replay(){
       if(!hover.matches||still.matches||!frame.classList.contains('art-live'))return;
-      if(frame.getAnimations?.({subtree:true}).length)return;
+      if((frame.querySelector('svg') || frame).getAnimations?.({subtree:true}).length)return;
       frame.classList.remove('art-live');
       requestAnimationFrame(()=>requestAnimationFrame(()=>{
         if(!still.matches && !navigator.connection?.saveData && frame.getBoundingClientRect().bottom>0 && frame.getBoundingClientRect().top<innerHeight)frame.classList.add('art-live');
