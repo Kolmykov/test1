@@ -1,8 +1,8 @@
 /* Текстовые блоки SPS. Высоту задаёт содержимое. */
 .ed,.ed-cookie{font:400 20px/1.45 Onest,system-ui,sans-serif;color:#05140f;overflow-wrap:anywhere}
 .ed{position:relative;zoom:var(--z);width:1312px;margin:0 auto;padding:66px 0;scroll-margin-top:110px}
-.ed h1,.ed h2,.ed h3,.ed p,.ed ul,.ed fieldset,.ed-cookie p{margin:0;padding:0}
-.ed h1,.ed h2{font:500 56px/1.15 Onest,system-ui,sans-serif;letter-spacing:-.03em;text-wrap:balance}
+.fx--cifry h2,.ed h1,.ed h2,.ed h3,.ed p,.ed ul,.ed fieldset,.ed-cookie p{margin:0;padding:0}
+.ed h1,.ed h2,.fx--cifry h2{font:500 56px/1.15 Onest,system-ui,sans-serif;letter-spacing:-.03em;text-wrap:balance}
 .ed h3,.ed summary{font:500 26px/1.24 Onest,system-ui,sans-serif;letter-spacing:-.02em}
 .ed h2:not(:first-child){margin-top:56px}
 .ed h2+.ed-grid,.ed h2+.ed-accordion{margin-top:40px}
@@ -74,7 +74,7 @@ html .pg-hero .pg-hero__l{min-width:0}
 html #napravleniya .fx-lead-r{white-space:normal;width:640px}
 #raschet #pb-cost{overflow-wrap:anywhere}
 html.is-m .ed{width:auto;zoom:1;margin:0 20px;padding:36px 0;scroll-margin-top:80px}
-html.is-m .ed h1,html.is-m .ed h2{font-size:30px;line-height:36px}
+html.is-m .ed h1,html.is-m .ed h2,html.is-m .fx--cifry h2{font-size:30px;line-height:36px}
 html.is-m .ed h3,html.is-m .ed summary{font-size:21px}
 html.is-m .ed .ed-numbers h3,html.is-m .ed .ed-history h3{font-size:32px}
 html.is-m .ed p,html.is-m .ed li,html.is-m .ed-note,html.is-m .ed-form label{font-size:16px}
