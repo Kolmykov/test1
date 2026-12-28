@@ -568,7 +568,6 @@ html.is-jump main,html.is-jump .ftr{opacity:0}
 .mega__case{display:block;margin-top:16px;padding:0!important}
 .mega__case img{display:block;width:100%;height:auto;aspect-ratio:2/1;border-radius:8px}
 .mega__q{display:block;margin-top:16px;font-size:18px;line-height:23px;font-weight:500;color:var(--ink)}
-@media (hover:hover){.mega__case:hover .mega__q{color:var(--gtext)}}
 .mega__meta{display:flex;flex-direction:column;gap:16px;margin-top:16px}
 .mega__case .mega__meta .mono{display:block;margin:0;line-height:17px}
 .mega__case .mega__meta .mono.soft{color:var(--mut)}

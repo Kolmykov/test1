@@ -339,8 +339,8 @@ a.fx-cloud__w:focus-visible{outline:2px solid var(--fx-ink);outline-offset:3px}
 .fx-mrow:active .fx-mrow__go{transform:scale(.85)}
 @media (prefers-reduced-motion: reduce){.fx-mrow,.fx-mrow *,.fx-mrow::after{transition:none!important}}
 /* 10.12 09:58 Вова: «была анимация вжатия, как я кидал» (exactly.ai, разбор 09.12 17:38). Все кнопки сайта при наведении и нажатии вжимаются до 95% и бледнеют до 80% за 250 мс, цвет не меняется. Кнопка чата и шаги калькулятора не тронуты. */
-.fx-btn,.btn,.btn2,.hdr__cta,.city .city__go{transition:transform 250ms var(--ease-out),opacity 250ms var(--ease-out)!important}
-.fx-btn:focus-visible,.fx-btn:active,.btn:focus-visible,.btn:active,.btn2:focus-visible,.btn2:active,.hdr__cta:focus-visible,.hdr__cta:active,.city .city__go:focus-visible,.city .city__go:active{transform:scale(.95)!important;opacity:.8}@media (hover:hover){.fx-btn:hover,.btn:hover,.btn2:hover,.hdr__cta:hover,.city .city__go:hover{transform:scale(.95)!important;opacity:.8}}
+.fx-btn,.btn,.btn2,.hdr__cta,.city .city__go,.mega__project{transition:transform 250ms var(--ease-out),opacity 250ms var(--ease-out)!important}
+.fx-btn:focus-visible,.fx-btn:active,.btn:focus-visible,.btn:active,.btn2:focus-visible,.btn2:active,.hdr__cta:focus-visible,.hdr__cta:active,.city .city__go:focus-visible,.city .city__go:active,.mega__case:is(:active,:focus-visible) .mega__project{transform:scale(.95)!important;opacity:.8}@media (hover:hover){.fx-btn:hover,.btn:hover,.btn2:hover,.hdr__cta:hover,.city .city__go:hover,.mega__case:hover .mega__project{transform:scale(.95)!important;opacity:.8}}
 @media (hover:hover){.fx .fx-btn--outline:hover,.fx .fx-btn--round:hover,.fx .fx-btn--flow:hover,.city .hero .btn2:hover,.city .city__go:hover{background-color:rgba(5,20,15,.06)!important;color:var(--fx-ink)!important}}
 @media (hover:hover){.fx--sezon .fx-btn--outline:hover{background-color:rgba(5,20,15,.08)!important}}
 @media (hover:hover){.fx .fx-btn--outline:hover .t,.fx .fx-btn--round:hover .t{color:var(--fx-ink)!important}}
@@ -348,7 +348,7 @@ a.fx-cloud__w:focus-visible{outline:2px solid var(--fx-ink);outline-offset:3px}
 @media (hover:hover){.fx-glow:hover,.btn:not(.btn--dark):not(.btn--line):hover,.hdr__cta.req:hover{background-color:#429C39!important;border-color:#429C39!important;color:#FAFBF8!important}}
 @media (hover:hover){.fx .fx-btn--ink:hover{background-color:var(--fx-ink)!important}}@media (hover:hover){.fx .fx-btn--ink:hover .t{color:var(--fx-page)!important}}@media (hover:hover){.fx .fx-btn--ink:hover svg path{stroke:var(--fx-page)!important}}
 @media (hover:hover){.fx-btn--ico:hover [data-n=button__icon],.fx-btn--flow:hover svg,.city .city__go:hover svg{transform:none!important}}
-@media (prefers-reduced-motion: reduce){.fx-btn,.btn,.btn2,.hdr__cta,.city .city__go{transition:none!important}}
+@media (prefers-reduced-motion: reduce){.fx-btn,.btn,.btn2,.hdr__cta,.city .city__go,.mega__project{transition:none!important}}
 
 /* 10.12 10:05 листы-разделы: лист = сам цветной раздел, без белой подложки */
 .fx-stack .fx-stack__under{position:relative;transform-origin:50% 50%;will-change:transform}
