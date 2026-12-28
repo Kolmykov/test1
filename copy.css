@@ -271,3 +271,5 @@ html.is-m .ed-projects .ed-story h3{font-size:18px;line-height:1.2}
 html.is-m .ed-projects .ed-story p{font-size:15px;line-height:1.35;margin-top:6px}
 html.is-m .ed-projects a h3{padding-right:16px}
 html.is-m .ed-projects a h3:after{right:2px;width:7px;height:7px}
+
+html.fx-stack .fx-stack__under::after{border-radius:inherit}

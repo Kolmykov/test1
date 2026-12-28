@@ -575,27 +575,54 @@
   document.documentElement.classList.add('fx-stack');
   if (document.documentElement.classList.contains('is-m')) return;
   var raf = 0;
+  // Геометрию берём до сдвига листов. На прокрутке меняется только одна пара.
+  var active = null;
+  function reset() {
+    if (!active) return;
+    active.under.style.transform = '';
+    active.under.style.removeProperty('--shade');
+    active = null;
+  }
   function measure() {
+    reset();
+    var y = window.scrollY;
     pairs.forEach(function (q) {
-      q.under.style.transform = '';
-      var h = q.under.getBoundingClientRect().height;
-      q.H = h; q.k = q.under.offsetHeight ? h / q.under.offsetHeight : 1;
+      var a = q.under.getBoundingClientRect(), b = q.sheet.getBoundingClientRect();
+      q.k = a.height && q.under.offsetHeight ? a.height / q.under.offsetHeight : 1;
+      q.start = b.top + y;
+      // Держим верхний край нижнего листа за экраном, включая скругления и масштаб.
+      var guard = 64 * Math.max(1, q.k, b.height / (q.sheet.offsetHeight || 1));
+      q.end = q.start + guard;
+      q.travel = Math.min(innerHeight / 2, b.top - a.top - guard - a.height * .02, b.height - guard);
     });
+    draw();
   }
-  function upd() {
-    raf = 0; var vh = innerHeight;
-    pairs.forEach(function (q) {
-      var top = q.sheet.getBoundingClientRect().top, S0 = Math.min(vh * 0.5, q.H); /* 10.12 10:56 «слишком рано идёт наезд»: раздел докручивается до конца, лист закрывает его с середины экрана */
-      var t = Math.min(Math.max(S0 - top, 0), S0), p = S0 ? t / S0 : 0;
-      if (p <= 0) { q.under.style.transform = ''; q.under.style.setProperty('--shade', 0); return; }
-      q.under.style.transform = 'translateY(' + (t / q.k) + 'px) scale(' + (1 - 0.04 * p) + ')';
-      q.under.style.setProperty('--shade', (0.08 * p).toFixed(3));
-    });
+  function draw() {
+    var y = window.scrollY, next = null;
+    if (!document.documentElement.classList.contains('is-m')) {
+      pairs.forEach(function (q) {
+        if (q.travel >= 80 && y > q.start - q.travel && y < q.end &&
+            (!next || next.start < q.start)) next = q;
+      });
+    }
+    if (active !== next) reset();
+    if (!next) return;
+    active = next;
+    var t = Math.min(next.travel, y - next.start + next.travel), p = t / next.travel;
+    next.under.style.transform = 'translateY(' + (t / next.k) + 'px) scale(' + (1 - 0.04 * p) + ')';
+    next.under.style.setProperty('--shade', (0.08 * p).toFixed(3));
   }
-  addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
-  addEventListener('resize', function () { measure(); upd(); });
-  addEventListener('load', function () { measure(); upd(); });
-  measure(); upd();
+  addEventListener('scroll', function () {
+    if (!raf) raf = requestAnimationFrame(function () { raf = 0; draw(); });
+  }, { passive: true });
+  addEventListener('resize', measure);
+  addEventListener('load', measure);
+  if (window.ResizeObserver) {
+    var observer = new ResizeObserver(measure);
+    pairs.forEach(function (q) { observer.observe(q.under); observer.observe(q.sheet); });
+    observer.observe(document.body);
+  }
+  measure();
 })();
 /* 10.12 10:45 окно помощи как на exactly.ai: приветствие, две карточки, «развернуть», чат по кнопке «Задать вопрос». */
 (function () {
