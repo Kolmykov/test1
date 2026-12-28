@@ -624,3 +624,19 @@ html.is-m .ed-hr-issues .ed-accordion summary{font-size:20px;padding:18px 0}
 html.is-m .ed-hr-issues .ed-accordion details:first-child summary{padding-top:7px}
 html.is-m .ed-hr-issues .ed-accordion details[open] summary{padding-bottom:10px}
 html.is-m .ed-hr-issues .ed-accordion details p{margin-bottom:18px}
+/* SPS. Более тёмный зелёный только под светлыми подписями действий. */
+html .hdr .req.hdr__cta,html .m-cta,html .btn:not(:disabled),html .fx--raschet .fx-chip--light.is-on{background-color:#307a29!important}
+.ed-projects .ed-brief{display:inline-block;background:#edf5eb;color:#276922;padding:5px 12px;margin-bottom:10px;border-radius:20px;font:500 15px/1.35 Onest,sans-serif}
+.ed-projects article .ed-visual{pointer-events:none}
+html #zayavka .fx-submit:disabled,html .pg-form .pg-btn:disabled{background:#e3e8e2!important;color:#49554c!important;box-shadow:none!important;opacity:1!important;cursor:not-allowed;transform:none!important}
+#zayavka .fx-submit:disabled [data-n=button__label]{position:static!important;color:inherit!important;font-size:18px!important;white-space:nowrap}
+#zayavka .fx-form button.fx-submit:disabled{display:flex;align-items:center;justify-content:center}
+#zayavka .fx-form [data-n=consent__text]{cursor:default}
+html.is-m #zayavka .fx-form{--consent-width:calc(100vw - var(--mp) - var(--mp))}
+html.is-m #zayavka .fx-form>.fx-check{grid-column:1;align-self:stretch;justify-self:start;height:auto!important;min-height:44px;width:var(--consent-width)!important;margin-top:20px;background:none!important}
+html.is-m #zayavka .fx-form>.fx-check:before{content:"";position:absolute;top:3px;left:0;width:24px;height:24px;border-radius:4px;background:#fafbf8}
+html.is-m #zayavka .fx-form>.fx-check:after{content:none}
+html.is-m #zayavka .fx-form>.fx-check svg{top:5px;left:2px}
+html.is-m #zayavka .fx-form>[data-n=consent__text]{grid-column:2 / -1;pointer-events:none;z-index:1}
+html.is-m .ed-projects .ed-brief{margin-bottom:6px;padding:4px 10px;font-size:13px}
+html.is-m .ed-accordion summary{scroll-margin-block:90px}

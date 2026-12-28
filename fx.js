@@ -1123,18 +1123,17 @@
     },true);
   }
   document.addEventListener('keydown',function (e) {
-    if (e.key !== 'Tab') return;
+    if (e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
     var box = menu && !menu.hidden ? menu : chat && !chat.hidden ? chat : null;
     if (!box) return;
     var keys = Array.from(box.querySelectorAll('a[href],button,input,textarea,[tabindex]')).filter(function (el) {
       return el.tabIndex >= 0 && !el.disabled && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden';
     });
     if (!keys.length) return;
-    var next = keys.indexOf(document.activeElement) + (e.shiftKey ? -1 : 1);
-    if (next < 0 || next >= keys.length || !box.contains(document.activeElement)) {
-      e.preventDefault();
-      keys[e.shiftKey ? keys.length-1 : 0].focus();
-    }
+    var index = keys.indexOf(document.activeElement);
+    var next = index < 0 ? (e.shiftKey ? keys.length-1 : 0) : (index + (e.shiftKey ? -1 : 1) + keys.length) % keys.length;
+    e.preventDefault();
+    keys[next].focus();
   });
 })();
 
