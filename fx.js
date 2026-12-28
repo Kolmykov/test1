@@ -919,7 +919,25 @@
 
     function openLinked() {
       var k = tabs.findIndex(function(t){return '#'+t.id===location.hash});
-      if (k>=0) pick(k);
+      if (k<0) return;
+      pick(k);
+      var section = p.closest('#kejsy');
+      if (section && tabs[k].id === 'view-6-3') {
+        var hash = location.hash;
+        function showProject() {
+          if (location.hash !== hash || tabs[k].getAttribute('aria-selected') !== 'true') return;
+          var header = document.querySelector('.hdr');
+          var offset = header ? header.getBoundingClientRect().height : 0;
+          // Измеряем положение до сдвига секции при прокрутке.
+          var transform = section.style.transform;
+          section.style.transform = 'none';
+          var top = section.getBoundingClientRect().top;
+          section.style.transform = transform;
+          window.scrollBy({top:top - offset,behavior:'instant'});
+        }
+        if (document.readyState === 'complete') requestAnimationFrame(showProject);
+        else window.addEventListener('load',function(){requestAnimationFrame(showProject);},{once:true});
+      }
     }
     openLinked();
     window.addEventListener('hashchange',openLinked);
