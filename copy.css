@@ -243,9 +243,7 @@ body:has(.ed-cookie:not([hidden])) .sb-hint{visibility:hidden!important;pointer-
 .ed-show .ed-story .ed-btn:focus-visible{outline:3px solid #307a29;outline-offset:3px}
 
 html.is-m .ed:has(.ed-show){padding-bottom:76px}
-#zayavka .fx-form>[data-n=label]{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;white-space:normal!important}
-#zayavka .ed-multi{font:400 16px/1.15 Onest,sans-serif;letter-spacing:normal;text-transform:none}
-html.is-m #zayavka .ed-multi{font-size:14px}
+#zayavka .fx-form>[data-n=label]{display:block;white-space:normal!important;text-wrap:balance}
 
 html.is-m .ed-show .ed-story p,html.is-m #zayavka .fx-form [data-n=lead]{text-wrap:balance}
 .ed-picker{display:none}
@@ -311,7 +309,7 @@ html.is-m .ed .ed-payment p{font-size:16px;line-height:1.38;margin-top:6px;max-w
 /* Выбор задачи на главной. В каждой группе две независимые ссылки. */
 .ed-tasks{gap:22px}
 .ed-tasks__group{display:grid;grid-template-rows:auto 1fr 1fr;gap:9px;background:#f3f3f3;border-radius:26px;padding:19px 13px 13px}
-.ed-tasks img{display:block;width:100%;height:173px;object-fit:contain}
+.ed-tasks svg{display:block;width:100%;height:173px;object-fit:contain}
 .ed-tasks a{display:flex;align-items:flex-start;gap:6px;padding:17px 14px 17px 19px;border-radius:20px;transition:background-color .2s}
 .ed-tasks a>div{flex:1;min-width:0}
 .ed .ed-tasks h3{font-size:22.4px;line-height:1.22;letter-spacing:-.025em;text-wrap:balance;transition:color .2s}
@@ -329,7 +327,7 @@ html.is-m .ed .ed-payment p{font-size:16px;line-height:1.38;margin-top:6px;max-w
 }
 html.is-m .ed-tasks{gap:12px}
 html.is-m .ed-tasks__group{grid-template-rows:auto auto auto;gap:0;padding:10px;border-radius:20px}
-html.is-m .ed-tasks img{height:106px}
+html.is-m .ed-tasks svg{height:106px}
 html.is-m .ed-tasks a{align-items:center;padding:12px 9px;gap:10px;border-radius:16px}
 html.is-m .ed .ed-tasks h3{font-size:18px;line-height:1.23;text-wrap:pretty}
 html.is-m .ed .ed-tasks p{font-size:15px;line-height:1.32;margin-top:5px}
@@ -474,7 +472,7 @@ html.is-m .ed-outcomes p{margin-bottom:20px}
 .ed-clean-band{--ed-surface:#f3f3f3}
 .ed-clean-list article,.ed-clean-checks article{display:flex;align-items:flex-start;gap:20px}
 .ed-clean-list article+article{border-top:1px solid #dadeda;margin-top:21px;padding-top:21px}
-.ed-clean-list article>span,.ed-clean-path li>span{color:#307a29;font-weight:500;flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ed-clean-list article>span{color:#307a29;font-weight:500;flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ed-clean-list p,.ed-clean-checks p{font-size:19px}
 .ed-clean-objects{align-items:start;gap:24px}
 .ed-clean-objects details{background:#f3f3f3;border-radius:26px;padding-inline:29px}
@@ -494,12 +492,6 @@ html .ed-clean-art[data-case-fig] .svc-illustration{margin:0;max-width:none}
 html .ed-clean-split .ed-clean-art.art-live[data-case-fig]{--active:1}
 .ed-clean-shifts article:nth-child(n+3){padding:10px 0 0;background:transparent}
 .ed-clean-shifts article:nth-child(n+3)>span{background:#f3f3f3}
-.ed .ed-clean-path{padding-left:8px;list-style:none}
-.ed-clean-path li{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:16px;padding:0 0 34px 32px}
-.ed-clean-path li:last-child{padding-bottom:0}
-.ed-clean-path li:before{content:"";width:14px;height:14px;position:absolute;top:10px;left:-7px;border-radius:50%;background:#429c39;box-shadow:0 0 0 5px white;z-index:1}
-.ed-clean-path li:not(:last-child):after{content:"";position:absolute;top:10px;left:-1px;width:2px;height:100%;background:#429c39}
-.ed-clean-path p{margin-top:5px}
 .ed-clean-replies{gap:40px}
 .ed-clean-replies article{border-top:2px solid #429c39;padding-top:23px}
 html.is-m .ed-clean-split{grid-template-columns:minmax(0,1fr);gap:24px}
@@ -516,8 +508,6 @@ html.is-m .ed-clean-facts,html.is-m .ed-clean-facts .ed-clean-checks,html.is-m .
 html.is-m .ed-clean-checks article>span{width:23px;height:23px}
 html.is-m .ed-clean-checks svg{width:15px;height:15px}
 html.is-m .ed-clean-split .ed-clean-art[data-case-fig]{height:154px!important;margin-top:22px}
-html.is-m .ed-clean-path li{gap:10px;padding-left:22px}
-html.is-m .ed-clean-path li:not(:last-child){padding-bottom:22px}
-html.is-m .ed-clean-path li:before{width:12px;height:12px;left:-6px;top:7px}
-html.is-m .ed-clean-path li:not(:last-child):after{top:7px}
 html.is-m .ed-clean-replies article{padding-top:18px}
+.sb-route__pic[data-fig="clean-team"]{--active:0}
+.sb-route__pic[data-fig="clean-team"].art-live{--active:1}
