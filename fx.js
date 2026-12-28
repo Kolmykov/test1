@@ -1137,3 +1137,55 @@
     }
   });
 })();
+
+// Одна группа на раздел. В клининге обе колонки входят в одну группу.
+// Имя в HTML сохраняет переключение без JS в браузерах с поддержкой details[name].
+(function () {
+  const groups = new Map();
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const easing = 'cubic-bezier(.22,1,.36,1)';
+  const pending = new WeakMap();
+  const height = d => parseFloat(getComputedStyle(d).height);
+
+  function stop(d) {
+    const motion = pending.get(d);
+    if (!motion) return;
+    motion.box.onfinish = null;
+    motion.box.cancel();
+    if (motion.text) motion.text.cancel();
+    d.style.removeProperty('overflow');
+    pending.delete(d);
+  }
+
+  function resize(d, from, to, opening, text) {
+    if (reduced.matches || !d.animate || Math.abs(from - to) < 1) return;
+    d.style.overflow = 'clip';
+    const box = d.animate({ height: [from + 'px', to + 'px'] }, {duration: opening ? 450 : 300, easing});
+    pending.set(d, {box, text: text && text.animate(
+      {opacity:[0,1], transform:['translateY(8px)','none']}, {duration:390, delay:60, easing, fill:'backwards'}
+    )});
+    box.onfinish = () => stop(d);
+  }
+
+  function change(d, opening) {
+    const from = height(d);
+    stop(d);
+    d.open = opening;
+    resize(d, from, height(d), opening, opening && d.querySelector('p'));
+  }
+
+  document.querySelectorAll('.ed-accordion > details[name]').forEach(d => {
+    const name = d.getAttribute('name');
+    if (!groups.has(name)) groups.set(name, []);
+    const group = groups.get(name);
+    group.push(d);
+    d.querySelector('summary').addEventListener('click', event => {
+      event.preventDefault();
+      const opening = !d.open;
+      if (opening) group.forEach(peer => {
+        if (peer !== d && peer.open) change(peer, false);
+      });
+      change(d, opening);
+    });
+  });
+})();
