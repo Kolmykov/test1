@@ -17,7 +17,7 @@
 .ed-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ed-grid>*{min-width:0;position:relative}
 .ed-tile>*{background:#f3f3f3;border-radius:24px;padding:30px}
-.ed-grid>a{display:block;transition:box-shadow .18s}
+.ed-grid>a{display:block;transition:color .18s}
 .ed-grid>a h3{padding-right:28px;position:relative;transition:color .18s}
 .ed-grid>a h3:after{content:"";position:absolute;width:10px;height:10px;right:4px;top:.43em;transform:rotate(45deg);border:solid currentColor;border-width:2px 2px 0 0}
 .ed-copy,.ed-numbers{column-gap:48px;row-gap:40px}
@@ -50,7 +50,7 @@
 .ed-audit .svc-illustration,.ed-grid .wk-art{display:block;max-width:100%;width:100%;height:auto;position:static}
 .ed-grid .wk-art{margin-bottom:24px;max-height:175px}
 @media(hover:hover){
-.ed-grid>a:hover{box-shadow:0 0 0 2px #429c39 inset}
+
 .ed-grid>a:hover h3,.ed-accordion summary:hover{color:#307a29}
 .ed-audit:hover .btn2,.ed-cookie button:hover{background:#429c39;color:white}
 }
@@ -66,9 +66,6 @@
 .ed .law,.ed .mp{margin-top:24px}
 .ed .mp{width:100%;font-size:16px}
 .ed .mp td,.ed .mp th{padding:8px;text-align:left;vertical-align:top}
-.ed-cookie{position:fixed;z-index:200;left:20px;bottom:20px;width:min(510px,calc(100% - 40px));border-radius:24px;box-shadow:0 6px 36px #05140f21;background:white;padding:24px;font-size:16px}
-.ed-cookie button{margin:16px 8px 0 0;font-size:16px;padding:10px 20px;min-height:44px;background:#f3f3f3;box-shadow:none}
-.ed-cookie[hidden]{display:none}
 .pg-hero .ed-acts{margin-top:24px}
 .pg-hero .ed-when{font:500 22px/1.3 Onest;margin-top:16px}
 html .pg-hero .pg-h1,html .pg-sec .pg-title{overflow-wrap:anywhere;text-wrap:balance;white-space:normal}
@@ -90,7 +87,6 @@ html.is-m .ed-accordion summary{padding:18px 0}
 html.is-m #napravleniya .fx-lead-r{width:auto}
 html.is-m .ed .mp tr,html.is-m .ed .mp td{display:block;width:auto}
 html.is-m .ed .mp tr:first-child{display:none}
-@media(max-width:520px){.ed-cookie{padding:16px;font-size:14px;left:12px;bottom:12px;width:calc(100% - 24px)}.ed-cookie button{font-size:14px;padding:10px 13px}}
 @media(prefers-reduced-motion:reduce){.ed *{transition:none!important}}
 
 html .fx-main>.ed{box-sizing:border-box;width:100%;max-width:100%;margin:0;padding-inline:max(64px,calc((100% - 1312px)/2));background:white!important}
@@ -104,13 +100,6 @@ html:not(.is-m) .pg-hero .pg-hero__row{grid-template-columns:658px 590px}
 html:not(.is-m) #napravleniya .fx-lead-r{left:0;max-width:none;width:955px;top:0!important}
 html:not(.is-m) #napravleniya [data-n=row]{top:136px!important}
 html:not(.is-m) #napravleniya .fx-dirs{margin-top:-20px}
-html .ed-cookie{z-index:130}
-html .ed-cookie button{margin:0}
-.ed-cookie>div{display:flex;gap:10px;margin-top:16px}
-.ed-cookie>div button{flex:1}
-html.is-m .ed-cookie{bottom:12px;top:auto;max-height:calc(100dvh - 96px);overflow:auto}
-html .ed-cookie p{font-size:inherit;margin:0}
-html .ed-cookie small{display:block;margin-top:8px}
 html .ed>p+ .ed-grid{margin-top:32px}
 html .ed .ed-grid.ed-1 p{max-width:84ch}
 html .ed-audit .btn2{white-space:normal}
@@ -125,18 +114,74 @@ html.is-m .ed-form input[type=file]{min-width:0;max-width:100%}
 html.is-m .ed-form label{min-width:0}
 html.is-m .ed .mp td{padding:5px 0}
 html.is-m .ed .mp td:first-child{margin-top:18px}
-html.is-m .ed-cookie~.m-cta{bottom:12px}
 
 html .ed>.ed-btn+.ed-btn{margin-left:12px}
 html.is-m .ed>.ed-btn+.ed-btn{margin-left:0;margin-top:12px}
 html .ed-acts .ed-btn:focus-visible{outline:3px solid #307a29;outline-offset:4px}
-html .ed-cookie{z-index:80}
 html .ed-form .ed-check input{position:static;margin:2px 0}
 html .ed-accordion summary{min-height:48px}
 html .ed-form [disabled] input,html .ed-form [disabled] textarea{opacity:1;-webkit-text-fill-color:#05140f}
 html.is-m .ed-form .ed-check{font-size:15px}
 html .ed-when{margin:0}
 
-@media(min-width:1024px){html .ed-cookie{left:auto;right:max(100px,7vw);bottom:24px;width:min(445px,40vw)}}
-html .ed-cookie button:focus-visible{outline-offset:2px}
-html .ed-cookie button{margin:0}
+/* Выбор cookie по центру, кнопки равнозначны. */
+.ed-cookie{box-sizing:border-box;position:fixed;z-index:80;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);align-items:center;width:min(738px,calc(100% - 200px));padding:14px 16px 14px 22px;border-radius:24px;background:#fff;color:#05140f;box-shadow:0 4px 28px #05140f1a,0 2px 6px #05140f08;font:400 14px/1.35 Onest,system-ui,sans-serif}
+.ed-cookie[hidden]{display:none}
+.ed-cookie p{margin:0;font:inherit}
+.ed-cookie small{display:block;margin-top:3px;color:#5e6863;font-size:13px}
+.ed-cookie>div{flex:none;display:flex;gap:8px}
+.ed-cookie button{margin:0;padding:10px 17px;min-height:44px;font:500 15px/1.2 Onest,sans-serif;background:#f3f3f3;color:#05140f;box-shadow:none}
+.ed-cookie button:focus-visible{outline-offset:2px}
+.ed-cookie{display:grid;grid-template-columns:1fr auto;gap:0 16px}
+.ed-cookie>div{grid-column:2;grid-row:1/3}
+@media(max-width:899px){
+ .ed-cookie{width:min(490px,calc(100% - 24px));bottom:calc(12px + env(safe-area-inset-bottom));grid-template-columns:1fr;padding:14px 16px;border-radius:20px}
+ .ed-cookie>div{grid-column:1;grid-row:auto;margin-top:12px}
+ .ed-cookie button{padding:9px;flex:1}
+ .ed-cookie small{font-size:12px}
+ body:has(.ed-cookie:not([hidden])) .m-cta,body:has(.ed-cookie:not([hidden])) .bot:not(.is-open){visibility:hidden!important;pointer-events:none!important}
+}
+.m-lock .ed-cookie,body:has(.bot.is-open) .ed-cookie{visibility:hidden;pointer-events:none}
+@media(max-height:380px){.ed-cookie{max-height:65dvh;overflow:auto}}
+/* Отрасли и два дополнительных направления. */
+#kuda .wk-more{margin-top:52px!important}
+#kuda .wk-description{display:block;color:var(--color-text-secondary);margin-top:10px;font:400 17px/1.35 Onest,sans-serif;letter-spacing:normal;text-wrap:pretty}
+#kuda .wk-wide .wk-title{margin-block:24px;max-width:49%}
+#kuda .wk-card:not(.wk-wide) .wk-art{margin-top:auto;padding-top:12px}
+#kuda .wk-card:not(.wk-wide) .wk-title{max-width:none}
+@media(max-width:899px){
+ #kuda .wk-more{margin-top:32px!important}
+ #kuda .wk-description{font-size:14px;line-height:1.32;margin-top:5px}
+ #kuda .wk-card .wk-title{max-width:none;margin:0}
+ #kuda .wk-card{padding-block:14px}
+ #kuda .wk-card:not(.wk-wide) .wk-art{margin-top:0;padding-top:0}
+}
+/* Форма на тестовой версии. */
+#zayavka .fx-form{border:0;padding:0;margin:0;min-width:0}
+#zayavka .fx-form :disabled{cursor:default;opacity:1}
+#zayavka .fx-form .fx-in:disabled{-webkit-text-fill-color:#05140f}
+#zayavka .fx-in:disabled::placeholder{-webkit-text-fill-color:#5e6863;opacity:1;color:#5e6863}
+#zayavka .fx-submit:disabled{cursor:not-allowed;transform:none!important}
+#zayavka .fx-form .preview-only{position:absolute;top:570px;left:1008px;max-width:320px;color:white;font:500 16px/1.35 Onest,sans-serif;margin:0}
+#zayavka .fx-form [data-n="consent__text"]{max-width:610px;white-space:normal!important}
+#zayavka .fx-form [data-n="title"]{text-wrap:balance}
+#zayavka .fx-form .fx-call{white-space:normal!important;max-width:636px}
+#zayavka .fx-form .fx-call a{white-space:nowrap}
+@media(max-width:899px){
+ #zayavka .fx-form .preview-only{position:static;order:3;margin-top:16px;font-size:14px}
+ #zayavka .fx-form [data-n="consent__text"]{max-width:none}
+ #zayavka .fx-form .fx-call{max-width:none}
+}
+
+/* Ширина подзаголовка зависит от кегля и доступного места. */
+.city .city__hero.hero .sub{max-width:min(100%,36em);margin-inline:auto;text-wrap:balance}
+html:not(.is-m) #zayavka .fx-form :is([data-n="title"],[data-n="lead"]){position:relative;top:153px!important;margin:0;max-width:538px}
+html:not(.is-m) #zayavka .fx-form [data-n="lead"]{margin-top:18px;text-wrap:balance}
+#zayavka .fx-drift--a{opacity:.34}
+
+html:not(.is-m) #zayavka .fx-form .fx-call{font-size:24px!important;line-height:34px!important}
+#zayavka .fx-form .fx-call a{font-size:1.18em;font-weight:500}
+html.is-m #zayavka .fx-form .fx-call a{display:block;width:fit-content;font-size:23px}
+html.is-m .fx--cifry>.fx__c{padding-bottom:36px!important}
+
+body:has(.ed-cookie:not([hidden])) .sb-hint{visibility:hidden!important;pointer-events:none!important}
