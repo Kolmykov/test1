@@ -103,7 +103,7 @@ html.is-m .ed .mp tr,html.is-m .ed .mp td{display:block;width:auto}
 html.is-m .ed .mp tr:first-child{display:none}
 @media(prefers-reduced-motion:reduce){.ed *{transition:none!important}}
 
-html .fx-main>.ed{box-sizing:border-box;width:100%;max-width:100%;margin:0;padding-inline:max(64px,calc((100% - 1312px)/2));background:white!important}
+html .fx-main>.ed{box-sizing:border-box;width:100%;max-width:100%;margin:0;padding-inline:max(64px,calc((100% - 1312px)/2));background:var(--ed-surface,white)!important}
 html.is-m .fx-main>.ed{padding-inline:20px}
 html .ed-form fieldset button.btn:disabled{background:#e0e0e0!important;color:#4d5550!important;box-shadow:none;cursor:not-allowed;opacity:1}
 html .ed p a{text-decoration:underline;text-underline-offset:.17em}
@@ -428,3 +428,43 @@ html.is-m .pg-main>.ed{padding-bottom:76px}
  @keyframes sp-beam{0%{transform:translateY(8px)}32%,68%{transform:translateY(-13px)}100%{transform:translateY(0)}}
  @keyframes sp-cables{0%{transform:scaleY(1.375)}32%,68%{transform:scaleY(.5)}100%{transform:scaleY(1)}}
 }
+
+/* О компании. История 05 */
+.ed-growth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:58px;align-items:start}
+.ed-growth__years article{display:grid;grid-template-columns:1fr 1.4fr;align-items:baseline;gap:34px;padding-bottom:21px}
+.ed-growth__years article+article,.ed-growth__years>p{padding-top:21px;border-top:1px solid #dadeda}
+.ed-growth__years h3{font-size:64px;line-height:1.08;letter-spacing:-.05em;color:#307a29}
+.ed-growth__years p{margin:0;font-size:19px}
+.ed-growth__years>p{font-size:22px}
+/* Подбор. Ситуации 01 */
+.ed-situations{gap:24px}
+.ed-situations article{display:flex;align-items:flex-start;gap:20px;padding:36px;border-radius:26px;background:#f3f3f3}
+.ed-situations article>span{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:17px;color:#307a29;background:#fff;margin-top:-3px}
+.ed-situations svg{width:35px;height:35px}
+.ed-situations p{font-size:19px}
+html.is-m .ed-growth{grid-template-columns:minmax(0,1fr);gap:24px}
+html.is-m .ed-growth .ed-acts{margin-top:23px;gap:9px}
+html.is-m .ed-growth__years article{grid-template-columns:minmax(0,1fr);gap:8px;padding-bottom:17px}
+html.is-m .ed-growth__years article+article,html.is-m .ed-growth__years>p{padding-top:17px}
+html.is-m .ed-growth__years h3{font-size:32px}
+html.is-m .ed-growth__years>p{font-size:17px}
+html.is-m .ed-situations{gap:18px}
+html.is-m .ed-situations article{padding:20px;gap:12px;border-radius:20px}
+html.is-m .ed-situations article>span{width:32px;height:32px;border-radius:12px;margin-top:0}
+html.is-m .ed-situations svg{width:22px;height:22px}
+html.is-m .ed-situations p{margin-top:9px}
+
+/* HR 02. Профили экспертов и результаты двух проектов */
+.ed-proof{--ed-surface:#f3f3f3}
+.ed:has(.ed-show.team):has(+.ed-proof){padding-bottom:100px}
+.ed-outcomes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.ed-outcomes article{display:flex;flex-direction:column;border-top:1px solid #dadeda;scroll-margin-top:112px}
+.ed-outcomes__time{padding:21px 0;font-size:64px;font-weight:500;letter-spacing:-.05em;line-height:1.08;color:#307a29}
+.ed-outcomes article>div:last-child{display:flex;flex-direction:column;align-items:flex-start;flex:1;border-top:1px solid #dadeda;padding-top:21px}
+.ed-outcomes p{margin-bottom:28px}
+.ed-outcomes .ed-btn{margin-top:auto}
+html.is-m .ed:has(.ed-show.team):has(+.ed-proof){padding-bottom:76px}
+html.is-m .ed-outcomes{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:24px}
+html.is-m .ed-outcomes__time{font-size:32px;padding-block:17px}
+html.is-m .ed-outcomes article>div:last-child{padding-top:17px}
+html.is-m .ed-outcomes p{margin-bottom:20px}
