@@ -191,7 +191,13 @@ body:has(.ed-cookie:not([hidden])) .sb-hint{visibility:hidden!important;pointer-
 /* Выбор эксперта или проекта и связанный с ним материал. */
 .ed-show{margin-top:40px;--sb-soft:#f3f3f3;--sb-ink:#05140f;--sb-grey:#5e6863;--sb-r:28px}
 .ed-show.sb-people{grid-template-columns:360px minmax(0,1fr);gap:24px}
-.ed-show .sb-people__list{justify-content:center}
+.ed-show .sb-people__list{justify-content:flex-start}
+.ed-show>.ed-btn{place-self:start;margin-top:4px}
+@media(min-width:900px){
+ .ed-show.sb-people:has(>.ed-btn){grid-template-rows:auto 1fr;row-gap:20px}
+ .ed-show:has(>.ed-btn)>.sb-people__card{grid-area:1/2/3/3}
+ .ed-show>.ed-btn{margin-top:0}
+}
 .ed-show .sb-who{flex:none;scroll-margin-top:128px;font-size:19px}
 .ed-show .sb-people__card{display:grid;align-content:stretch;min-width:0}
 .ed-show .sb-ex{display:grid;grid-area:1/1;grid-template-columns:minmax(0, .82fr) minmax(0,1.18fr);align-items:center;gap:32px;padding:40px;min-height:308px}
