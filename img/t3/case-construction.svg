@@ -19,13 +19,17 @@
 <rect x="178" y="110" width="48" height="46" rx="5" fill="#183f39"/>
 <path fill="#d7e4df" d="M187 117H219V143H187Z"/>
 <path fill="#fff" d="M187 117H208L187 138Z"/>
+<g class="act-trolley">
 <rect x="294" y="106" width="36" height="11" rx="3" fill="#39685c"/>
-<path fill="none" stroke="#39685c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M303 117v26M321 117v26"/>
+<g class="act-cables"><path fill="none" stroke="#39685c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M303 117v24M321 117v24"/></g>
+<g class="act-beam">
 <path fill="#f4b94b" d="M299 139H325V151L316 161H308L299 151Z"/>
 <path fill="none" stroke="#183f39" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M312 161v4q11 7 0 13q-6 1-8-6M312 178L261 204M312 178L363 204"/>
 <rect x="235" y="204" width="154" height="22" rx="2" fill="#39685c"/>
 <rect x="232" y="201" width="160" height="7" rx="1" fill="#183f39"/>
 <rect x="232" y="221" width="160" height="6" rx="1" fill="#183f39"/>
+</g>
+</g>
 <g transform="translate(116 253) rotate(-5 176 112)"><rect x="15" y="0" width="320" height="115" rx="7" fill="#183f39"/><rect x="16" y="0" width="312" height="104" rx="4" fill="#39685c"/><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M60 14H292V90H60ZM140 14V40M140 65V90M214 14V90M214 51H292M60 55H108M174 14V28M186 14V28"/><path fill="none" stroke="#89a99a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M140 40H163Q163 63 140 65M79 67v12M86 67v12M93 67v12M100 67v12M107 67v12M114 67v12"/><rect x="1" y="-3" width="39" height="111" rx="6" fill="#b7c7be"/><rect x="1" y="-3" width="30" height="111" rx="6" fill="#fff"/><rect x="301" y="-3" width="39" height="122" rx="6" fill="#c8d4ce"/><rect x="301" y="-3" width="27" height="122" rx="6" fill="#fff"/></g>
 <rect x="70" y="346" width="334" height="36" rx="16" fill="#ced9d1"/>
 <rect x="70" y="346" width="327" height="26" rx="13" fill="#fff"/>

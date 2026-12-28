@@ -45,15 +45,31 @@
 .ed .btn2,.ed-cookie button{background:white;color:#05140f;box-shadow:0 3px 16px #05140f12,0 2px 4px #05140f07}
 .ed a:focus-visible,.ed summary:focus-visible,.ed-cookie button:focus-visible{outline:3px solid #307a29;outline-offset:5px}
 .ed-audit{background:#f3f3f3;border-radius:28px;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:32px;padding:40px 48px}
-.ed-audit .btn2{margin-top:28px;transition:color .18s,background-color .18s}
+.ed-audit .btn2{margin-top:28px;background:#fff;color:var(--ink)}
 .ed-audit .svc-illustration,.ed-grid .wk-art{display:block;max-width:100%;width:100%;height:auto;position:static}
 .ed-grid .wk-art{margin-bottom:24px;max-height:175px}
 @media(hover:hover){
 
 .ed-grid>a:hover h3,.ed-accordion summary:hover{color:#307a29}
-.ed-audit:hover .btn2,.ed-cookie button:hover{background:#429c39;color:white}
+.ed-cookie button:hover{background:#429c39;color:white}
 }
-.ed-audit:active .btn2,.ed-audit:focus-visible .btn2{background:#429c39;color:white}
+/* Белая кнопка с тем же нажатием, что и у других ссылок SPS. */
+.ed-audit .btn2:hover{transform:none!important;opacity:1}
+.ed-audit:focus-visible .btn2{outline:3px solid var(--green-600);outline-offset:4px}
+.ed-audit:active .btn2{transform:scale(.95)!important;opacity:.8}
+@media (prefers-reduced-motion:no-preference){
+ .ed-audit .cl-lens,.ed-audit .cl-zoom{transition:none;transform:none}
+ .ed-audit.art-live{--draw-mark:cl-verify 1.9s ease-in-out;--fill-mark:cl-fill 1.9s ease-in-out}
+ .ed-audit.art-live .cl-lens{animation:cl-scan 1.9s ease-in-out}
+ .ed-audit.art-live .cl-zoom{animation:cl-read 1.9s ease-in-out}
+ .cl-confirm{stroke-dasharray:1.1;animation:var(--draw-mark,none)}
+ .cl-box{animation:var(--fill-mark,none)}
+ @keyframes cl-scan{0%,6%,100%{transform:translateY(0)}35%,70%{transform:translateY(51px)}}
+ @keyframes cl-read{0%,6%,100%{transform:translateY(0)}35%,70%{transform:translateY(-102px)}}
+ @keyframes cl-verify{0%,42%{stroke-dashoffset:1.1;opacity:0}45%{opacity:1}59%,100%{stroke-dashoffset:0;opacity:1}}
+ @keyframes cl-fill{0%,38%{fill:#e6e6e2}44%,100%{fill:#429c39}}
+}
+@media (prefers-reduced-motion:reduce){.ed-audit:active .btn2{transform:none!important}}
 .ed-form{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
 .ed-form>div>p:last-child{font-weight:500;color:#05140f}
 .ed-form fieldset{border:0;min-width:0;padding:32px;background:#f3f3f3;border-radius:28px;display:grid;gap:20px}
@@ -407,4 +423,14 @@ html.is-m .pg-main>.ed{padding-bottom:76px}
   .ed-roles{grid-template-rows:repeat(var(--role-rows),auto)}
   .ed-roles .pg-roles__col{display:grid;grid-row:1/-1;grid-template-rows:subgrid}
  }
+}
+
+/* Стройка. Тросы меняют длину от тележки до крюка, стропы и балка движутся вместе. */
+@media (prefers-reduced-motion:no-preference){
+ .art-live .act-trolley{animation:sp-trolley 1.65s ease-in-out}
+ .art-live .act-beam{animation:sp-beam 1.65s ease-in-out}
+ .art-live .act-cables{transform-box:view-box;transform-origin:312px 117px;animation:sp-cables 1.65s ease-in-out}
+ @keyframes sp-trolley{0%,21%{transform:translateX(-49px)}79%,100%{transform:translateX(0)}}
+ @keyframes sp-beam{0%{transform:translateY(8px)}32%,68%{transform:translateY(-13px)}100%{transform:translateY(0)}}
+ @keyframes sp-cables{0%{transform:scaleY(1.375)}32%,68%{transform:scaleY(.5)}100%{transform:scaleY(1)}}
 }

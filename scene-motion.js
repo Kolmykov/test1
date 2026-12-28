@@ -2,7 +2,7 @@
 (function(){
   const still=matchMedia('(prefers-reduced-motion: reduce)');
   const hover=matchMedia('(hover:hover) and (pointer:fine)');
-  const frames=document.querySelectorAll('.sb-route__pic,[data-case-fig]');
+  const frames=document.querySelectorAll('.sb-route__pic,[data-case-fig],.ed-audit');
   if(!frames.length||!('IntersectionObserver' in window))return;
   const active=new IntersectionObserver(entries=>{
     for(const e of entries){
@@ -23,10 +23,12 @@
       if(frame.getAnimations?.({subtree:true}).length)return;
       frame.classList.remove('art-live');
       requestAnimationFrame(()=>requestAnimationFrame(()=>{
-        if(!still.matches)frame.classList.add('art-live');
+        if(!still.matches && !navigator.connection?.saveData && frame.getBoundingClientRect().bottom>0 && frame.getBoundingClientRect().top<innerHeight)frame.classList.add('art-live');
       }));
     }
-    frame.addEventListener('pointerenter',replay);
+    const trigger = frame.querySelector('.ed-audit .btn2') || frame;
+    trigger.addEventListener('pointerenter',replay);
+    if(trigger!==frame)frame.addEventListener('focus',()=>{if(frame.matches(':focus-visible'))replay()});
     const step=frame.previousElementSibling;
     if(step?.classList.contains('sb-route__step'))step.addEventListener('pointerenter',replay);
   }
