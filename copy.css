@@ -1,0 +1,142 @@
+/* Текстовые блоки SPS. Высоту задаёт содержимое. */
+.ed,.ed-cookie{font:400 20px/1.45 Onest,system-ui,sans-serif;color:#05140f;overflow-wrap:anywhere}
+.ed{position:relative;zoom:var(--z);width:1312px;margin:0 auto;padding:66px 0;scroll-margin-top:110px}
+.ed h1,.ed h2,.ed h3,.ed p,.ed ul,.ed fieldset,.ed-cookie p{margin:0;padding:0}
+.ed h1,.ed h2{font:500 56px/1.15 Onest,system-ui,sans-serif;letter-spacing:-.03em;text-wrap:balance}
+.ed h3,.ed summary{font:500 26px/1.24 Onest,system-ui,sans-serif;letter-spacing:-.02em}
+.ed h2:not(:first-child){margin-top:56px}
+.ed h2+.ed-grid,.ed h2+.ed-accordion{margin-top:40px}
+.ed p,.ed-note{font:400 20px/1.43 Onest,system-ui,sans-serif;color:#5e6863}
+.ed p{max-width:68ch;margin-top:12px}
+.ed>p,.ed-form>div>p,.ed-audit p,.ed-note{font-size:23px;margin:20px 0 0}
+.ed>.ed-grid+p,.ed .ed-grid+.ed-grid{margin-top:32px}
+.ed a{color:inherit;text-decoration:none}
+.ed p a,.ed .law a{color:#307a29;white-space:nowrap}
+.ed-grid{display:grid;gap:20px}
+.ed-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ed-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ed-grid>*{min-width:0;position:relative}
+.ed-tile>*{background:#f3f3f3;border-radius:24px;padding:30px}
+.ed-grid>a{display:block;transition:box-shadow .18s}
+.ed-grid>a h3{padding-right:28px;position:relative;transition:color .18s}
+.ed-grid>a h3:after{content:"";position:absolute;width:10px;height:10px;right:4px;top:.43em;transform:rotate(45deg);border:solid currentColor;border-width:2px 2px 0 0}
+.ed-copy,.ed-numbers{column-gap:48px;row-gap:40px}
+.ed-copy h3{display:flex;align-items:baseline;gap:14px}
+.ed-copy h3:before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#429c39;align-self:flex-start;margin-top:.45em}
+.ed-copy p{margin-left:23px;max-width:47ch}
+.ed-numbers h3,.ed-history h3{color:#307a29;font-size:44px;letter-spacing:-.035em}
+.ed-history article{display:grid;grid-template-columns:1fr 2fr;align-items:baseline;gap:24px}
+.ed-history p{margin:0}
+.ed-grid ul{list-style:disc;padding-left:20px;margin-top:20px}
+.ed-grid li{margin-top:8px}
+.ed-grid li::marker{color:#429c39}
+.ed-accordion{max-width:1100px}
+.ed-accordion summary{display:flex;align-items:center;cursor:pointer;gap:16px;padding:24px 0;list-style:none}
+.ed-accordion summary::-webkit-details-marker{display:none}
+.ed-accordion summary:after{content:"";width:12px;height:12px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 6px 4px auto;flex:none}
+.ed-accordion details[open] summary:after{transform:rotate(225deg)}
+.ed-accordion details[open] summary{color:#307a29}
+.ed-accordion details p{margin:0 0 24px}
+.ed-accordion details+details{border-top:1px solid #dadeda}
+.ed-avatar{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:50%;background:#f3f3f3;font:500 18px Onest}
+.ed-acts{display:flex;flex-wrap:wrap;gap:12px}
+.ed .ed-acts,.ed>.ed-btn{margin-top:32px}
+.ed .ed-btn,.pg-hero .ed-btn,.ed button.btn,.ed-cookie button{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:56px;height:auto;white-space:normal;padding:14px 28px;border:0;border-radius:100px;font:500 19px/1.3 Onest,system-ui,sans-serif;text-align:center;cursor:pointer}
+.ed .btn,.pg-hero .ed-acts .btn{background:#429c39;color:#fff}
+.ed .btn2,.ed-cookie button{background:white;color:#05140f;box-shadow:0 3px 16px #05140f12,0 2px 4px #05140f07}
+.ed a:focus-visible,.ed summary:focus-visible,.ed-cookie button:focus-visible{outline:3px solid #307a29;outline-offset:5px}
+.ed-audit{background:#f3f3f3;border-radius:28px;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:32px;padding:40px 48px}
+.ed-audit .btn2{margin-top:28px;transition:color .18s,background-color .18s}
+.ed-audit .svc-illustration,.ed-grid .wk-art{display:block;max-width:100%;width:100%;height:auto;position:static}
+.ed-grid .wk-art{margin-bottom:24px;max-height:175px}
+@media(hover:hover){
+.ed-grid>a:hover{box-shadow:0 0 0 2px #429c39 inset}
+.ed-grid>a:hover h3,.ed-accordion summary:hover{color:#307a29}
+.ed-audit:hover .btn2,.ed-cookie button:hover{background:#429c39;color:white}
+}
+.ed-audit:active .btn2,.ed-audit:focus-visible .btn2{background:#429c39;color:white}
+.ed-form{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.ed-form>div>p:last-child{font-weight:500;color:#05140f}
+.ed-form fieldset{border:0;min-width:0;padding:32px;background:#f3f3f3;border-radius:28px;display:grid;gap:20px}
+.ed-form label{display:block;font-size:18px}
+.ed-form input:not([type=checkbox]),.ed-form textarea{width:100%;border:0;padding:14px;background:white;color:#05140f;border-radius:14px;font:inherit;display:block;margin-top:8px;resize:vertical}
+.ed-form .ed-check{display:flex;gap:12px;font-size:16px;align-items:flex-start}
+.ed-form input[type=checkbox]{appearance:auto;flex:none;width:20px;height:20px;margin:2px 0}
+.ed-form button.btn{cursor:not-allowed;background:#5e6863}
+.ed .law,.ed .mp{margin-top:24px}
+.ed .mp{width:100%;font-size:16px}
+.ed .mp td,.ed .mp th{padding:8px;text-align:left;vertical-align:top}
+.ed-cookie{position:fixed;z-index:200;left:20px;bottom:20px;width:min(510px,calc(100% - 40px));border-radius:24px;box-shadow:0 6px 36px #05140f21;background:white;padding:24px;font-size:16px}
+.ed-cookie button{margin:16px 8px 0 0;font-size:16px;padding:10px 20px;min-height:44px;background:#f3f3f3;box-shadow:none}
+.ed-cookie[hidden]{display:none}
+.pg-hero .ed-acts{margin-top:24px}
+.pg-hero .ed-when{font:500 22px/1.3 Onest;margin-top:16px}
+html .pg-hero .pg-h1,html .pg-sec .pg-title{overflow-wrap:anywhere;text-wrap:balance;white-space:normal}
+html .pg-hero .pg-hero__l{min-width:0}
+.pg-sec .ed-note+.sb-route{margin-top:40px}
+html #napravleniya .fx-lead-r{white-space:normal;width:640px}
+#raschet #pb-cost{overflow-wrap:anywhere}
+html.is-m .ed{width:auto;zoom:1;margin:0 20px;padding:36px 0;scroll-margin-top:80px}
+html.is-m .ed h1,html.is-m .ed h2{font-size:30px;line-height:36px}
+html.is-m .ed h3,html.is-m .ed summary{font-size:21px}
+html.is-m .ed .ed-numbers h3,html.is-m .ed .ed-history h3{font-size:32px}
+html.is-m .ed p,html.is-m .ed li,html.is-m .ed-note,html.is-m .ed-form label{font-size:16px}
+html.is-m .ed-grid,html.is-m .ed-history article,html.is-m .ed-form,html.is-m .ed-audit{grid-template-columns:minmax(0,1fr);gap:16px}
+html.is-m .ed-copy,html.is-m .ed-numbers{gap:24px}
+html.is-m .ed-tile>*,html.is-m .ed-form fieldset,html.is-m .ed-audit{padding:20px;border-radius:20px}
+html.is-m .ed .ed-btn,html.is-m .pg-hero .ed-btn,html.is-m .ed button.btn{font-size:16px;min-height:46px;padding:12px 20px}
+html.is-m .ed h2+.ed-grid,html.is-m .ed h2+.ed-accordion{margin-top:24px}
+html.is-m .ed-accordion summary{padding:18px 0}
+html.is-m #napravleniya .fx-lead-r{width:auto}
+html.is-m .ed .mp tr,html.is-m .ed .mp td{display:block;width:auto}
+html.is-m .ed .mp tr:first-child{display:none}
+@media(max-width:520px){.ed-cookie{padding:16px;font-size:14px;left:12px;bottom:12px;width:calc(100% - 24px)}.ed-cookie button{font-size:14px;padding:10px 13px}}
+@media(prefers-reduced-motion:reduce){.ed *{transition:none!important}}
+
+html .fx-main>.ed{box-sizing:border-box;width:100%;max-width:100%;margin:0;padding-inline:max(64px,calc((100% - 1312px)/2));background:white!important}
+html.is-m .fx-main>.ed{padding-inline:20px}
+html .ed-form fieldset button.btn:disabled{background:#e0e0e0!important;color:#4d5550!important;box-shadow:none;cursor:not-allowed;opacity:1}
+html .ed p a{text-decoration:underline;text-underline-offset:.17em}
+html .ed-check input[type=checkbox]{appearance:none;width:20px;height:20px;border:1px solid #88908d;border-radius:5px;background:white}
+html .pg-hero .ed-acts .btn2{box-shadow:0 3px 16px #05140f12,0 2px 4px #05140f07}
+html:not(.is-m) .pg-hero .pg-h1{font-size:56px;line-height:1.12;letter-spacing:-.035em}
+html:not(.is-m) .pg-hero .pg-hero__row{grid-template-columns:658px 590px}
+html:not(.is-m) #napravleniya .fx-lead-r{left:0;max-width:none;width:955px;top:0!important}
+html:not(.is-m) #napravleniya [data-n=row]{top:136px!important}
+html:not(.is-m) #napravleniya .fx-dirs{margin-top:-20px}
+html .ed-cookie{z-index:130}
+html .ed-cookie button{margin:0}
+.ed-cookie>div{display:flex;gap:10px;margin-top:16px}
+.ed-cookie>div button{flex:1}
+html.is-m .ed-cookie{bottom:12px;top:auto;max-height:calc(100dvh - 96px);overflow:auto}
+html .ed-cookie p{font-size:inherit;margin:0}
+html .ed-cookie small{display:block;margin-top:8px}
+html .ed>p+ .ed-grid{margin-top:32px}
+html .ed .ed-grid.ed-1 p{max-width:84ch}
+html .ed-audit .btn2{white-space:normal}
+html .ed-audit .btn2>span{font-size:26px;line-height:15px}
+html .ed-audit .svc-illustration{pointer-events:none}
+html .pg-hero .ed-acts{gap:12px}
+html .pg-hero .ed-btn{font-size:18px;padding-inline:22px}
+html .ed #f-msg{max-height:280px}
+html .ed a.ed-btn{white-space:normal}
+html.is-m .ed-avatar{width:40px;height:40px;font-size:14px}
+html.is-m .ed-form input[type=file]{min-width:0;max-width:100%}
+html.is-m .ed-form label{min-width:0}
+html.is-m .ed .mp td{padding:5px 0}
+html.is-m .ed .mp td:first-child{margin-top:18px}
+html.is-m .ed-cookie~.m-cta{bottom:12px}
+
+html .ed>.ed-btn+.ed-btn{margin-left:12px}
+html.is-m .ed>.ed-btn+.ed-btn{margin-left:0;margin-top:12px}
+html .ed-acts .ed-btn:focus-visible{outline:3px solid #307a29;outline-offset:4px}
+html .ed-cookie{z-index:80}
+html .ed-form .ed-check input{position:static;margin:2px 0}
+html .ed-accordion summary{min-height:48px}
+html .ed-form [disabled] input,html .ed-form [disabled] textarea{opacity:1;-webkit-text-fill-color:#05140f}
+html.is-m .ed-form .ed-check{font-size:15px}
+html .ed-when{margin:0}
+
+@media(min-width:1024px){html .ed-cookie{left:auto;right:max(100px,7vw);bottom:24px;width:min(445px,40vw)}}
+html .ed-cookie button:focus-visible{outline-offset:2px}
+html .ed-cookie button{margin:0}

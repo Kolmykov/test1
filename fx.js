@@ -115,9 +115,7 @@
       if (tel && tel.value.replace(/\D/g, '').length < 11) { ok = false; tel.parentNode.classList.add('is-bad'); tel.setAttribute('aria-invalid','true'); tel.focus(); tel.setCustomValidity('Нужен телефон: +7 и 10 цифр'); tel.reportValidity(); setTimeout(function () { tel.setCustomValidity(''); }, 0); }
       else if (chk && chk.getAttribute('aria-checked') !== 'true') { ok = false; chk.classList.add('is-bad'); chk.setAttribute('aria-invalid','true'); note.hidden = false; note.textContent = 'Для отправки нужно согласие'; chk.focus(); }
       if (!ok) return;
-      var lab = $('[data-n=button__label]', btn); if (lab) lab.textContent = 'Заявка отправлена';
-      btn.disabled = true; f.classList.add('is-sent');
-      $$('input,textarea,.fx-chip,.fx-check', f).forEach(function (x) { x.disabled = true; });
+      return;
     });
   });
   // кнопки «в заявку»: тема переносится в поле «Задача» и в темы
@@ -264,8 +262,6 @@
     function num(s) { var m = /\d+/.exec(s); return m ? +m[0] : 0; }
     function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
     function m(t) { return '<span style="font-weight:500">' + t + '</span>'; }
-    var RATE = { 'Производство': 430, 'Склад': 410, 'Торговля': 380, 'Гостиница': 450 }, costTxt = '';
-    function money(v) { if (v >= 1e6) { var x = v / 1e6; return [x >= 100 ? fmt(Math.round(x)) : String(Math.round(x * 10) / 10).replace('.', ','), 'млн']; } return [fmt(Math.round(v / 1000)), 'тыс.']; }
     function upd() {
       var per = Math.max(1, Math.min(999, parseInt(calc.value, 10) || 1));
       var sh = num(pick(1)) || 1, len = num(pick(2)) || 8;
@@ -274,15 +270,7 @@
       $('#calc-people-u').innerHTML = plural(ppl, 'человек', 'человека', 'человек') + ' в' + NB + 'сутки: ' + m(sh + NB + plural(sh, 'смена', 'смены', 'смен')) + ' по' + NB + m(per + NB + plural(per, 'человеку', 'человека', 'человек'));
       $('#calc-hours').textContent = fmt(hrs);
       $('#calc-hours-u').innerHTML = plural(hrs, 'час', 'часа', 'часов') + ' в' + NB + 'месяц: ' + m(ppl + NB + plural(ppl, 'человек', 'человека', 'человек') + ' по' + NB + len + NB + plural(len, 'час', 'часа', 'часов') + ', 30' + NB + 'дней');
-      /* 17.12 ставки Славы без НДС, от: ₽ за человеко-час по объекту */
-      var rate = RATE[pick(0)] || RATE['Производство'], c = money(hrs * rate), ce = $('#calc-cost');
-      if (ce) {
-        ce.textContent = c[0];
-        $('#calc-cost-scale').textContent = c[1] + NB + '₽';
-        $('#calc-cost-u').innerHTML = 'в' + NB + 'месяц без' + NB + 'НДС по' + NB + 'ставке от' + NB + m(rate + NB + '₽ за' + NB + 'человеко-\u2060час');
-        costTxt = c[0] + ' ' + c[1] + ' ₽';
-      }
-    }
+          }
     upd();
     calc.addEventListener('input', function () { calc.value = calc.value.replace(/\D/g, '').slice(0, 3); if (calc.value) upd(); });
     calc.addEventListener('blur', function () { if (!calc.value || +calc.value < 1) calc.value = 1; upd(); });
@@ -292,7 +280,7 @@
     var cg = $('[data-calc-go]');
     if (cg) cg.addEventListener('click', function () {
       var per = parseInt(calc.value, 10) || 1;
-      var t = 'Расчёт смен: ' + pick(0).toLowerCase() + ', ' + per + ' ' + plural(per, 'человек', 'человека', 'человек') + ' на смену, ' + pick(1) + ' по ' + pick(2) + ', срок: ' + pick(3).toLowerCase() + '. Получилось ' + clean($('#calc-people').textContent) + ' ' + plural(per * (num(pick(1)) || 1), 'человек', 'человека', 'человек') + ' в сутки и ' + clean($('#calc-hours').textContent) + ' ч в месяц' + (costTxt ? ', ориентир стоимости ' + costTxt + ' в месяц без НДС' : '') + '.';
+      var t = 'Расчёт смен: ' + pick(0).toLowerCase() + ', ' + per + ' ' + plural(per, 'человек', 'человека', 'человек') + ' на смену, ' + pick(1) + ' по ' + pick(2) + ', срок: ' + pick(3).toLowerCase() + '. Получилось ' + clean($('#calc-people').textContent) + ' ' + plural(per * (num(pick(1)) || 1), 'человек', 'человека', 'человек') + ' в сутки и ' + clean($('#calc-hours').textContent) + ' ч в месяц' + '.';
       toRequest(t, 'Временный персонал');
     });
   }
@@ -301,19 +289,23 @@
   var sal = $('#calc-sal');
   if (sal) {
     var psec = sal.closest('.fx'), pg = $$('.fx-group', psec);
-    var BASE = { 'Специалист': [14, 14], 'Руководитель': [25, 25], 'Инженер или ИТР': [25, 25], 'Линейный персонал': [4, 5] };
+    var BASE = { 'Специалист': [14, 14], 'Руководитель': [30, 60], 'Инженер или ИТР': [25, 25], 'Линейный персонал': [4, 5] };
     var G1 = { 'Специалист': 'специалиста', 'Руководитель': 'руководителя', 'Инженер или ИТР': 'инженера', 'Линейный персонал': 'сотрудника' };
     var G2 = { 'Специалист': 'специалистов', 'Руководитель': 'руководителей', 'Инженер или ИТР': 'инженеров', 'Линейный персонал': 'сотрудников' };
     var lastDays = '', lastCost = '';
     function ppick(k) { var c = $('.fx-chip.is-on', pg[k]); return c ? clean(c.textContent) : ''; }
     function pdays(b, n) { return b + Math.max(0, b - 5) * (n - 1); }
-    function r5k(x) { return Math.round(x / 5000) * 5000; }
+    function fee(z, n, percent) { return Math.round(z * 12 * n * percent / 100000) * 1000; }
     function pfmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, NB); }
     function pm(t) { return '<span style="font-weight:500">' + t + '</span>'; }
     function pupd() {
       var w = ppick(0), cs = ppick(1), n = parseInt(cs, 10), wh = ppick(2), z = parseInt((sal.value || '').replace(/\D/g, ''), 10) || 0;
       var dN = $('#pb-days'), dU = $('#pb-days-u'), cN = $('#pb-cost'), cU = $('#pb-cost-u');
-      if (cs === 'Более 5') { dN.textContent = '—'; dU.innerHTML = pm('Срок обсудим') + ': для команды больше 5' + NB + 'человек он зависит от' + NB + 'договорённостей'; lastDays = 'обсудим на переговорах'; }
+      if (w === 'Руководитель') {
+        dN.textContent = n === 1 ? '30–60' : '—';
+        dU.textContent = n === 1 ? 'дней на поиск одного руководителя' : 'Срок обсудим';
+        lastDays = n === 1 ? '30–60 дней' : 'обсудим';
+      } else if (cs === 'Более 5') { dN.textContent = '—'; dU.innerHTML = pm('Срок обсудим') + ': для команды больше 5' + NB + 'человек он зависит от' + NB + 'договорённостей'; lastDays = 'обсудим на переговорах'; }
       else if (wh === 'Вахта') { dN.textContent = '—'; dU.innerHTML = pm('Срок назовём') + ', когда узнаем регион и' + NB + 'график вахты'; lastDays = 'назовём, когда узнаем регион и график'; }
       else {
         var b = BASE[w] || BASE['Специалист'], d0 = pdays(b[0], n), d1 = pdays(b[1], n), dd = d0 === d1 ? String(d0) : d0 + '–' + d1;
@@ -325,13 +317,11 @@
       if (cs === 'Более 5') { cN.textContent = '—'; cU.innerHTML = pm('Назовём в' + NB + 'предложении') + ': для команды считаем отдельно'; lastCost = ''; }
       else if (z < 10000) { cN.textContent = '—'; cU.innerHTML = pm('Укажите зарплату') + ': покажем вилку стоимости'; lastCost = ''; }
       else {
-        var lo = r5k(z * 1.0 * n), hi = r5k(z * 12 * 0.1 * n)   /* 17.12: от месячной зарплаты до 10% годовой */, mln = hi >= 1e6;
-        // Если обе границы округлились в одну, показываем точную вилку в тысячах.
-        if (lo === hi) { lo = z * n; hi = Math.round(lo * 1.2); }
-        var f = function (v) { return mln ? String(Math.round(v / 1e5) / 10).replace('.', ',') : pfmt(v / 1000).replace('.', ','); };
+        var lo = fee(z,n,10), hi = fee(z,n,12), mln = hi >= 1000000;
+        var f = function (v) { return mln ? String(v / 1000000).replace('.', ',') : pfmt(v / 1000); };
         cN.textContent = f(lo) + '–' + f(hi);
         $('#pb-cost-scale').textContent = (mln ? 'млн' : 'тыс.') + NB + '₽';
-        cU.innerHTML = 'за' + NB + 'проект при зарплате ' + pm(pfmt(z) + NB + '₽');
+        cU.innerHTML = '10–12 % годовой зарплаты. Оклад ' + pm(pfmt(z) + NB + '₽');
         lastCost = f(lo) + '–' + f(hi) + ' ' + (mln ? 'млн' : 'тыс.') + ' ₽';
       }
     }
@@ -621,8 +611,8 @@
   if (lg) bar.querySelector('.bot__logo').appendChild(lg.cloneNode(true));
   var home = document.createElement('div'); home.className = 'bot__home';
   home.innerHTML = '<p class="bot__hi"><span>Здравствуйте</span>Чем можем помочь?</p>' +
-    '<button class="bot__card bot__ask" type="button"><span><b>Задать вопрос</b><small>Отвечаем сразу, сложное передаём менеджеру</small></span><svg class="i-chat" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-6l-4 3v-3H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg></button>' +
-    '<a class="bot__card bot__req" href="' + (document.getElementById('zayavka') ? '#zayavka' : 'index.html#zayavka') + '"><span><b>Оставить заявку</b><small>Перезвоним за 30 минут в рабочее время</small></span><svg class="i-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4"/></svg></a>';
+    '<button class="bot__card bot__ask" type="button"><span><b>Задать вопрос</b><small>Ответы на частые вопросы</small></span><svg class="i-chat" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-6l-4 3v-3H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg></button>' +
+    '<a class="bot__card bot__req" href="' + (document.getElementById('zayavka') ? '#zayavka' : 'index.html#zayavka') + '"><span><b>Оставить заявку</b><small>Тестовая версия. Отправка отключена.</small></span><svg class="i-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4"/></svg></a>';
   win.insertBefore(home, win.firstChild); win.insertBefore(bar, win.firstChild);
   var wide = bar.querySelector('.bot__wide');
   function chat(on) { win.classList.toggle('is-chat', on); if (on && inp) inp.focus(); }
@@ -851,68 +841,6 @@
   upd();
 })();
 
-// ---------- 10.12 11:58 своя анкета соискателя (anketa.html) ----------
-(function () {
-  var f = document.querySelector('.pg-anketa'); if (!f) return;
-  var done = document.querySelector('.pg-done');
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var NAMES = { job: 'Место работы', edu: 'Место обучения', add: 'Место обучения' };
-  function renum(box) {
-    $$('.pg-entry', box).forEach(function (e, k) { var h = e.querySelector('.pg-entry__h span'); if (h) h.textContent = NAMES[box.dataset.entries] + ' ' + (k + 1); });
-  }
-  var seq = 1;
-  function addEntry(btn) {
-    var box = btn.parentNode, first = box.querySelector('.pg-entry'), e = first.cloneNode(true), n = ++seq;
-    $$('input,textarea', e).forEach(function (i) { i.value = ''; i.classList.remove('is-bad'); i.id += '-' + n; i.name += '_' + n; });
-    $$('label[for]', e).forEach(function (l) { l.htmlFor += '-' + n; });
-    $$('[id^="l-"]', e).forEach(function (p) { p.id += '-' + n; });
-    $$('[aria-labelledby^="l-"]', e).forEach(function (g) { g.setAttribute('aria-labelledby', g.getAttribute('aria-labelledby') + '-' + n); });
-    $$('.pg-chip', e).forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
-    var h = document.createElement('div'); h.className = 'pg-entry__h';
-    h.innerHTML = '<span></span><button class="pg-entry__x" type="button">Убрать</button>';
-    e.insertBefore(h, e.firstChild); box.insertBefore(e, btn); renum(box);
-    var inp = e.querySelector('input'); if (inp) inp.focus({ preventScroll: true });
-  }
-  f.addEventListener('click', function (ev) {
-    var c = ev.target.closest('.pg-chip');
-    if (c) { var on = c.getAttribute('aria-pressed') !== 'true'; $$('.pg-chip', c.parentNode).forEach(function (o) { o.setAttribute('aria-pressed', 'false'); }); c.setAttribute('aria-pressed', on ? 'true' : 'false'); return; }
-    var a = ev.target.closest('.pg-add'); if (a) { addEntry(a); return; }
-    var x = ev.target.closest('.pg-entry__x'); if (x) { var box = x.closest('.pg-fs__f'); x.closest('.pg-entry').remove(); renum(box); }
-  });
-  // маски: телефон как в заявке, даты цифрами с точками, зарплата с пробелами
-  function digits(v, n) { return v.replace(/\D/g, '').slice(0, n); }
-  f.addEventListener('input', function (ev) {
-    var i = ev.target; i.classList.remove('is-bad');
-    var nm = i.name.replace(/_\d+$/, '');
-    if (nm === 'tel') {
-      i.removeAttribute('aria-invalid');
-    } else if (nm === 'birth') {
-      var b = digits(i.value, 8); i.value = b.replace(/^(\d{2})(\d{1,2})?(\d{1,4})?$/, function (m, a, c, e) { return a + (c ? '.' + c : '') + (e ? '.' + e : ''); });
-    } else if (/_(from|to)$/.test(nm)) {
-      var q = digits(i.value, 6); i.value = q.length > 2 ? q.slice(0, 2) + '.' + q.slice(2) : q;
-    } else if (nm === 'pay') {
-      var p = digits(i.value, 7); i.value = p ? (+p).toLocaleString('ru-RU').replace(/\s/g, ' ') : '';
-    }
-    if (i.tagName === 'TEXTAREA') { i.style.height = 'auto'; i.style.height = i.scrollHeight + 'px'; }
-    if (i.type === 'checkbox') i.closest('.pg-check').classList.remove('is-bad');
-    var err = f.querySelector('.pg-send__err'); if (err) err.hidden = true;
-  });
-  f.addEventListener('change', function (ev) { if (ev.target.type === 'checkbox') ev.target.closest('.pg-check').classList.remove('is-bad'); });
-  // строка вакансии на главной открывает анкету с этой вакансией
-  try { var v = new URLSearchParams(location.search).get('v'); if (v) f.querySelector('[name=vac]').value = v.slice(0, 120); } catch (e) {}
-  f.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var bad = [], fio = f.querySelector('[name=fio]'), tel = f.querySelector('[name=tel]'), ok = f.querySelector('[name=ok]');
-    if (!fio.value.trim()) bad.push(fio);
-    if (tel.value.replace(/\D/g, '').length < 11) bad.push(tel);
-    bad.forEach(function (i) { i.classList.add('is-bad'); });
-    if (!ok.checked) { ok.closest('.pg-check').classList.add('is-bad'); bad.push(ok); }
-    var err = f.querySelector('.pg-send__err');
-    if (bad.length) { err.hidden = false; bad[0].focus(); return; }
-    f.hidden = true; done.hidden = false; f.closest('.pg-anketa-grid').classList.add('is-sent');
-    var y = done.getBoundingClientRect().top + scrollY - 120; scrollTo({ top: Math.max(0, y), behavior: 'instant' }); done.focus({ preventScroll: true });
-  });
-})();
 // оглавление анкеты: подсвечен блок, который сейчас читают
 (function () {
   var links = Array.prototype.slice.call(document.querySelectorAll('.pg-anav__a')); if (!links.length) return;
