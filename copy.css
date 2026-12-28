@@ -509,3 +509,22 @@ html.is-m .ed-clean-checks article>span{width:23px;height:23px}
 html.is-m .ed-clean-checks svg{width:15px;height:15px}
 html.is-m .ed-clean-split .ed-clean-art[data-case-fig]{height:154px!important;margin-top:22px}
 html.is-m .ed-clean-replies article{padding-top:18px}
+
+/* Вакансии 01. Подпись и переход к анкете без разделителя. */
+.ed-jobs .ed-grid .wk-art{height:212px;max-height:none;margin-bottom:22px}
+.ed-jobs .ed-grid p{font-size:19px}
+.ed-jobs__note{display:flex;align-items:center;justify-content:space-between;gap:32px;margin-top:36px}
+.ed-jobs__note p{margin:0;max-width:49ch}
+.ed-jobs__note strong{color:var(--ink);font-weight:500}
+.ed-jobs__note .ed-btn{flex:none}
+.ed-jobs .act-hand{transform-origin:425px 264px}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.is-m) .ed-jobs .art-live .act-draw{animation-delay:.32s}
+ html:not(.is-m) .ed-jobs .art-live .act-pop{animation-delay:calc(.54s + var(--i)*75ms)}
+}
+html.is-m .ed-jobs .ed-grid .wk-art{height:142px;margin-bottom:16px}
+html.is-m .ed-jobs .ed-grid p{font-size:16px}
+html.is-m .ed-jobs__note{flex-direction:column;align-items:flex-start;margin-top:24px;gap:20px}
+/* Превью 02 — иллюстрация и вопрос. */
+.mega__feat .mega__case img{background:#f3f3f3;border-radius:10px;object-fit:contain}
+.mega__case .mega__q{margin-top:14px;font-size:17px;line-height:1.3;letter-spacing:-.015em;text-wrap:balance}

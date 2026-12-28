@@ -2,7 +2,7 @@
 (function(){
   const still=matchMedia('(prefers-reduced-motion: reduce)');
   const hover=matchMedia('(hover:hover) and (pointer:fine)');
-  const frames=document.querySelectorAll('.sb-route__pic,[data-case-fig],.ed-audit');
+  const frames=document.querySelectorAll('.sb-route__pic,[data-case-fig],.ed-audit,.ed-jobs article');
   if(!frames.length||!('IntersectionObserver' in window))return;
   const active=new IntersectionObserver(entries=>{
     for(const e of entries){
