@@ -509,5 +509,3 @@ html.is-m .ed-clean-checks article>span{width:23px;height:23px}
 html.is-m .ed-clean-checks svg{width:15px;height:15px}
 html.is-m .ed-clean-split .ed-clean-art[data-case-fig]{height:154px!important;margin-top:22px}
 html.is-m .ed-clean-replies article{padding-top:18px}
-.sb-route__pic[data-fig="clean-team"]{--active:0}
-.sb-route__pic[data-fig="clean-team"].art-live{--active:1}
