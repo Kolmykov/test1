@@ -560,3 +560,20 @@ html.is-m .ed-jobs__note{flex-direction:column;align-items:flex-start;margin-top
 }
 .mega__project>span:after{content:"";width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:translateX(-2px) rotate(45deg)}
 .mega .mega__case:focus-visible{outline:3px solid #307a29;outline-offset:4px}
+
+/* HR. С чем к нам приходят, вариант 04 */
+.ed-hr-issues{display:grid;grid-template-columns:38fr 57fr;column-gap:5%;align-items:start}
+.ed-hr-issues [data-motion]{width:81%;margin:18px auto 0}
+.ed-hr-issues svg.sps-object{display:block;width:100%;height:auto}
+.ed-hr-issues .ed-accordion{border-bottom:1px solid var(--line)}
+.ed-hr-issues .ed-accordion summary{padding:22px 0}
+.ed-hr-issues .ed-accordion details:first-child summary{padding-top:7px}
+.ed-hr-issues .ed-accordion details[open] summary{padding-bottom:12px}
+.ed-hr-issues .ed-accordion details p{margin:0 8% 22px 0}
+html.is-m .ed-hr-issues{display:block}
+html.is-m .ed-hr-issues [data-motion]{width:100%;max-width:240px;margin:12px auto 14px}
+html.is-m .ed-hr-issues svg.sps-object{height:148px}
+html.is-m .ed-hr-issues .ed-accordion summary{font-size:20px;padding:18px 0}
+html.is-m .ed-hr-issues .ed-accordion details:first-child summary{padding-top:7px}
+html.is-m .ed-hr-issues .ed-accordion details[open] summary{padding-bottom:10px}
+html.is-m .ed-hr-issues .ed-accordion details p{margin-bottom:18px}
