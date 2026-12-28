@@ -121,7 +121,7 @@
   // кнопки «в заявку»: тема переносится в поле «Задача» и в темы
   function toRequest(text, chip) {
     var m = $('#f-msg');
-    if (m && text && !m.disabled) {
+    if (m && text && (!m.disabled || m.readOnly)) {
       // Повторный расчёт обновляет свою часть. Сохраняем всё, что клиент написал сам.
       var draft = m.value, previous = m._suggested;
       var paragraphs = draft.split('\n'), pos = previous ? paragraphs.lastIndexOf(previous) : -1;
@@ -383,7 +383,7 @@
 
   // Кнопка чата уступает место карточкам, калькулятору и полям форм только в нижней полосе экрана.
   var root = document.documentElement;
-  var both = '.fx-form, .pg-anketa .pg-fs__f, .pg-anketa .pg-send, #raschet.sp-est .es-layout, #kejsy .fx-case';
+  var both = '.ed-projects, .ed-show, .fx-form, .pg-anketa .pg-fs__f, .pg-anketa .pg-send, #raschet.sp-est .es-layout, #kejsy .fx-case';
   var narrow = '#footer .m-fg, #footer .m-fc, .fx-dir__head, .fx-mrows, .pg-faq, .svc-deck, .wk-grid, .sb-people, .research-choices, .benefits-list, .sb-route__list, .pg-roles, #obyazannosti .work-inner';
   var controls = $$(root.classList.contains('is-m') ? both + ', ' + narrow : both);
   if (bot && controls.length && 'IntersectionObserver' in window) {
@@ -865,6 +865,7 @@
       tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === k ? 'true' : 'false'); t.tabIndex = j === k ? 0 : -1; });
       cards.forEach(function (c, j) { c.hidden = j !== k; c.classList.toggle('is-on', j === k); });
       if (focus) tabs[k].focus();
+      if (rail) align(k);
     }
     tabs.forEach(function (t, k) {
       t.addEventListener('click', function () { pick(k); });
@@ -874,6 +875,27 @@
       });
     });
     pick(0);
+    var rail = p.querySelector('.sb-people__list');
+    var menu = document.createElement('label');
+    menu.className = 'ed-picker';
+    var select = document.createElement('select');
+    select.setAttribute('aria-label', rail.getAttribute('aria-label'));
+    tabs.forEach(function(t, j) {
+      select.add(new Option(t.lastElementChild.textContent, String(j)));
+    });
+    select.addEventListener('change', function(){ pick(select.selectedIndex); });
+    menu.appendChild(select);
+    p.insertBefore(menu, rail);
+    function align(k) {
+      select.selectedIndex = k;
+    }
+
+    function openLinked() {
+      var k = tabs.findIndex(function(t){return '#'+t.id===location.hash});
+      if (k>=0) pick(k);
+    }
+    openLinked();
+    window.addEventListener('hashchange',openLinked);
   });
   if (!own.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.documentElement.classList.add('sb-js');
