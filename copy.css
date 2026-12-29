@@ -350,8 +350,12 @@ html.is-m .ed-tasks a>span{width:30px;height:30px}
 .ed-services a:is(:hover,:focus-visible){color:#307a29}
 .ed-services a b{color:inherit}
 .ed-roles i,.ed-rows .pg-mrow .fx-mrow__num,.ed-rows .pg-mrow--static:hover .fx-mrow__num{color:#5e6863}
-.ed-rows a:focus-visible,.ed-rows a:focus-visible .fx-mrow__num{color:white}
-@media(hover:hover){.ed-rows a:hover,.ed-rows a:hover .fx-mrow__num{color:white}}
+.ed-rows a.pg-mrow:focus-visible{background-color:#307a29;color:white}
+.ed-rows a.pg-mrow:focus-visible :is(.fx-mrow__num,.pg-mrow__d){color:white}
+@media(hover:hover){
+ .ed-rows a.pg-mrow:hover{background-color:#307a29;color:white}
+ .ed-rows a.pg-mrow:hover :is(.fx-mrow__num,.pg-mrow__d){color:white}
+}
 .ed-pair,.ed-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .ed-pair article{background:var(--sb-soft);padding:32px 36px;border-radius:var(--sb-r)}
 .ed-pair article:first-child{background:white;box-shadow:var(--sb-shadow)}
@@ -457,7 +461,7 @@ html.is-m .ed-situations p{margin-top:9px}
 .ed:has(.ed-show.team):has(+.ed-proof){padding-bottom:100px}
 .ed-outcomes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
 .ed-outcomes article{display:flex;flex-direction:column;padding-top:1px;scroll-margin-top:112px}
-.ed-outcomes__time{padding:21px 0;font-size:64px;font-weight:500;letter-spacing:-.05em;line-height:1.08;color:#307a29}
+.ed-outcomes__time{padding:21px 0;font-size:64px;font-weight:500;letter-spacing:-.05em;line-height:1.08;color:#05140f}
 .ed-outcomes article>div:last-child{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding-top:22px}
 .ed-outcomes p{margin-bottom:28px}
 .ed-outcomes .ed-btn{margin-top:auto}
@@ -643,14 +647,12 @@ html.is-m .ed-accordion summary{scroll-margin-block:90px}
 
 /* SPS-ПРОМ. Результаты 01 */
 .ed-prom-results{gap:36px}
-.ed-prom-results .ed-prom-value{font-size:48px;line-height:1.12;color:#307a29;letter-spacing:-.04em}
+.ed-prom-results .ed-prom-value{font-size:48px;line-height:1.12;color:#05140f;letter-spacing:-.04em}
 .ed-prom-results p{font-size:19px;line-height:1.43;text-wrap:pretty}
 .ed-prom-results+p{margin-top:36px}
 html.is-m .ed-prom-results{gap:24px}
 html.is-m .ed-prom-results .ed-prom-value{font-size:30px}
 html.is-m .ed-prom-results p{margin-top:6px}
 
-/* Выгода для клиента. Соседние значения и исходный срок остаются нейтральными. */
-.ed-prom-results .ed-prom-value:not([data-benefit]){color:#05140f}
-main [data-benefit]{color:#307a29!important}
-main span[data-benefit]{font-weight:500}
+/* Акцент только на результате в явном сравнении. */
+main span[data-benefit="comparison"]{color:#307a29;font-weight:500}
