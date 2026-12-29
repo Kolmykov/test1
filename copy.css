@@ -58,9 +58,9 @@
 .ed-audit:active .btn2{transform:scale(.95)!important;opacity:.8}
 @media (prefers-reduced-motion:no-preference){
  .ed-audit .cl-lens,.ed-audit .cl-zoom{transition:none;transform:none}
- :is(.ed-audit,[data-motion=hero]).art-live{--draw-mark:cl-verify 1.9s ease-in-out;--fill-mark:cl-fill 1.9s ease-in-out}
- :is(.ed-audit,[data-motion=hero]).art-live .cl-lens{animation:cl-scan 1.9s ease-in-out}
- :is(.ed-audit,[data-motion=hero]).art-live .cl-zoom{animation:cl-read 1.9s ease-in-out}
+ :is(.ed-audit,[data-motion=hero],[data-motion=clean-case]).art-live{--draw-mark:cl-verify 1.9s ease-in-out;--fill-mark:cl-fill 1.9s ease-in-out}
+ :is(.ed-audit,[data-motion=hero],[data-motion=clean-case]).art-live .cl-lens{animation:cl-scan 1.9s ease-in-out}
+ :is(.ed-audit,[data-motion=hero],[data-motion=clean-case]).art-live .cl-zoom{animation:cl-read 1.9s ease-in-out}
  .cl-confirm{stroke-dasharray:1.1;animation:var(--draw-mark,none)}
  .cl-box{animation:var(--fill-mark,none)}
  @keyframes cl-scan{0%,6%,100%{transform:translateY(0)}35%,70%{transform:translateY(51px)}}
@@ -656,3 +656,25 @@ html.is-m .ed-prom-results p{margin-top:6px}
 
 /* Акцент только на результате в явном сравнении. */
 main span[data-benefit="comparison"]{color:#307a29;font-weight:500}
+
+/* Клининг. Четыре ситуации, вариант 03. */
+.ed-grid.ed-clean-cases{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px}
+.ed-clean-cases article>svg{display:block;width:100%;height:172px;margin:0 auto 22px}
+.ed-clean-cases h3{text-wrap:balance}
+.ed-clean-cases p{text-wrap:pretty}
+html:not(.is-m) .ed-clean-cases h3{max-width:15ch;min-height:2.48em}
+html:not(.is-m) .ed-clean-cases article:last-child h3{max-width:12ch}
+html.is-m .ed-grid.ed-clean-cases{gap:32px}
+html.is-m .ed-clean-cases article>svg{height:150px;margin-bottom:12px}
+@media (min-width:660px){
+ html.is-m .ed-grid.ed-clean-cases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:no-preference){
+ .ed-clean-cases .art-live .cl-cart{animation:clean-arrive .78s var(--ease-out)}
+ .ed-clean-cases .art-live .cl-glint{transform-box:fill-box;transform-origin:center;animation:sp-pop .6s var(--ease-out) .22s backwards}
+ @keyframes clean-arrive{from{transform:translateX(18px)}}
+ html:not(.is-m) .ed-clean-cases .art-live :is(.cl-lens,.cl-zoom,.cl-confirm,.cl-box){animation-delay:.18s}
+ html:not(.is-m) .ed-clean-cases .art-live .cl-cart{animation-delay:.36s}
+ html:not(.is-m) .ed-clean-cases .art-live .cl-glint{animation-delay:.58s}
+ html:not(.is-m) .ed-clean-cases .art-live .act-draw{animation-delay:.54s}
+}
