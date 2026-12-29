@@ -640,3 +640,12 @@ html.is-m #zayavka .fx-form>.fx-check svg{top:5px;left:2px}
 html.is-m #zayavka .fx-form>[data-n=consent__text]{grid-column:2 / -1;pointer-events:none;z-index:1}
 html.is-m .ed-projects .ed-brief{margin-bottom:6px;padding:4px 10px;font-size:13px}
 html.is-m .ed-accordion summary{scroll-margin-block:90px}
+
+/* SPS-ПРОМ. Результаты 01 */
+.ed-prom-results{gap:36px}
+.ed-prom-results .ed-prom-value{font-size:48px;line-height:1.12;color:#307a29;letter-spacing:-.04em}
+.ed-prom-results p{font-size:19px;line-height:1.43;text-wrap:pretty}
+.ed-prom-results+p{margin-top:36px}
+html.is-m .ed-prom-results{gap:24px}
+html.is-m .ed-prom-results .ed-prom-value{font-size:30px}
+html.is-m .ed-prom-results p{margin-top:6px}
