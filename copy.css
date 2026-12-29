@@ -649,3 +649,8 @@ html.is-m .ed-accordion summary{scroll-margin-block:90px}
 html.is-m .ed-prom-results{gap:24px}
 html.is-m .ed-prom-results .ed-prom-value{font-size:30px}
 html.is-m .ed-prom-results p{margin-top:6px}
+
+/* Выгода для клиента. Соседние значения и исходный срок остаются нейтральными. */
+.ed-prom-results .ed-prom-value:not([data-benefit]){color:#05140f}
+main [data-benefit]{color:#307a29!important}
+main span[data-benefit]{font-weight:500}
